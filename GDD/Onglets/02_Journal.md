@@ -4,6 +4,10 @@ Chaque décision tranchée, avec sa date et sa raison, de la plus récente à la
 
 | Date | Décision | Raison | Onglet |
 |---|---|---|---|
+| 14/12/2026 | HUD : main en bas à moitié cachée, viande en bas à gauche, classement en haut à droite, pioche réduite en haut ; plateau explorable avec éléments diégétiques et caméra animée | Garder l'écran lisible et mettre le plateau en avant | Interface et HUD |
+| 14/12/2026 | Partie en ligne par salon avec code ; les places vides sont prises par des bots | Simple à mettre en place, et facile de jouer entre amis | Version numérique |
+| 14/12/2026 | Bots à 2 niveaux : Facile (au hasard) et Normal (vise le meneur, joue ses meilleures cartes) | Assez pour compléter les tables sans trop de développement | Version numérique |
+| 14/12/2026 | Chaque Évènement de zone a une taille fixe ; ses cases sont tirées au hasard en début de partie | Le plateau change à chaque partie | Version numérique, Cartes Évènement |
 | 14/12/2026 | Plateau numérique généré : un tronçon par joueur (Départ + 12 cases), gains +12 et pertes -5 par tronçon, au plus une case +3 | Des plateaux variés mais équitables, quel que soit le nombre de joueurs | Version numérique |
 | 14/12/2026 | La case Crâne fait perdre 3 steaks au lieu de 4 (perte moyenne : 2) | Équilibrer les tronçons du plateau | Plateau et cases, Phases et élimination |
 | 14/12/2026 | 3 modes de jeu pour le rythme des Évènements : Équilibré (7 par partie), Chaotique (11), N'importe quoi (16) | Varier les parties ; N'importe quoi utilise tout le paquet de 16 | Version numérique |

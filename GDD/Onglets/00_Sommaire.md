@@ -32,7 +32,8 @@ Quatre chasseurs sont largués par de riches milliardaires sur une île infesté
 | Viande et affrontements | Les points, les jetons, les affrontements |
 | Phases et élimination | Fin de phase, Steak en or, fin de partie |
 | Direction artistique | Style, couleurs et liste des visuels |
-| Version numérique | La version Unity : plateformes, modes, ce qui change |
+| Version numérique | La version Unity : plateformes, modes, plateau généré, bots, partie en ligne |
+| Interface et HUD | Sous-onglet : HUD, plateau, caméra et animations |
 | Questions ouvertes | Ce qui reste à trancher |
 
 ## Sources

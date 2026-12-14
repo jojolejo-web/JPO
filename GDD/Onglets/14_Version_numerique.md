@@ -9,7 +9,7 @@ Jurassic Hunter existe en deux versions : le **prototype physique** (plateau imp
 | Moteur | Unity (projet du dépôt JPO, rendu URP) |
 | Plateformes | Web (navigateur), PC, Mobile |
 | Joueurs | 4 à 6 chasseurs par partie |
-| Modes | En ligne ; des **bots** complètent la table s'il manque des joueurs humains |
+| Modes | En ligne, par **salon avec code** ; des **bots** complètent la table s'il manque des joueurs humains |
 | Modes de jeu | Équilibré, Chaotique, N'importe quoi (rythme des Évènements) |
 
 ## Ce qui change par rapport au jeu physique
@@ -65,9 +65,34 @@ Exemple de tronçon : Départ, +1, -1, +2, +1, Crâne, +3, +1, +1, -1, +2, +1, -
 - Gains : 1 + 2 + 1 + 3 + 1 + 1 + 2 + 1 = **+12**
 - Pertes : -1 + Crâne (-2) - 1 - 1 = **-5**
 
+## Évènements de zone
+
+Chaque Évènement de zone (coulée de lave, raptor, troupeau de stégosaures, nid de tricératops) a une **taille** fixe : le nombre de cases qu'il touche.
+
+1. Au début de la partie, le jeu tire les cartes Évènement de la partie et les place sur la frise, prêtes à être retournées.
+2. Pendant ce tirage, chaque Évènement de zone reçoit ses cases, choisies au hasard sur le plateau.
+
+La taille de chaque Évènement est à fixer (voir Questions ouvertes).
+
+## Partie en ligne
+
+1. Un joueur crée un **salon** et choisit le mode de jeu.
+2. Le jeu lui donne un **code**, qu'il partage à ses amis.
+3. Les amis rejoignent le salon avec ce code.
+4. Au lancement, les places vides (jusqu'à 4 chasseurs au minimum) sont prises par des bots.
+
+## Bots
+
+| Niveau | Comportement |
+|---|---|
+| **Facile** | Joue au hasard. |
+| **Normal** | Vise le joueur qui a le plus de viande et joue ses meilleures cartes. |
+
+## Interface
+
+Le HUD, le plateau et la caméra sont décrits dans le sous-onglet Interface et HUD.
+
 ## À définir
 
-- Comportement et niveaux des bots.
-- Lancement d'une partie en ligne : salon, invitation, matchmaking.
 - Contrôles tactiles sur mobile.
-- Place des zones centrales (pioche, défausse, cartes face visible) sur une boucle plus grande.
+- Nombre de places maximum dans un salon (6) et choix du niveau des bots.

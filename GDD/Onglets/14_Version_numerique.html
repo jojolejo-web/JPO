@@ -4,7 +4,7 @@ table{border-collapse:collapse;margin:8px 0}td{border:1px solid #999;padding:4px
 <body><h1>Version numérique</h1>
 <p>Jurassic Hunter existe en deux versions : le <b>prototype physique</b> (plateau imprimé, 4 joueurs) et la <b>version numérique</b>, développée avec Unity. La version numérique reprend les règles du jeu physique et les étend.</p>
 <h2>Fiche</h2>
-<table><tr><td><b>Élément</b></td><td><b>Valeur</b></td></tr><tr><td>Moteur</td><td>Unity (projet du dépôt JPO, rendu URP)</td></tr><tr><td>Plateformes</td><td>Web (navigateur), PC, Mobile</td></tr><tr><td>Joueurs</td><td>4 à 6 chasseurs par partie</td></tr><tr><td>Modes</td><td>En ligne ; des <b>bots</b> complètent la table s'il manque des joueurs humains</td></tr><tr><td>Modes de jeu</td><td>Équilibré, Chaotique, N'importe quoi (rythme des Évènements)</td></tr></table>
+<table><tr><td><b>Élément</b></td><td><b>Valeur</b></td></tr><tr><td>Moteur</td><td>Unity (projet du dépôt JPO, rendu URP)</td></tr><tr><td>Plateformes</td><td>Web (navigateur), PC, Mobile</td></tr><tr><td>Joueurs</td><td>4 à 6 chasseurs par partie</td></tr><tr><td>Modes</td><td>En ligne, par <b>salon avec code</b> ; des <b>bots</b> complètent la table s'il manque des joueurs humains</td></tr><tr><td>Modes de jeu</td><td>Équilibré, Chaotique, N'importe quoi (rythme des Évènements)</td></tr></table>
 <h2>Ce qui change par rapport au jeu physique</h2>
 <table><tr><td><b>Sujet</b></td><td><b>Jeu physique</b></td><td><b>Version numérique</b></td></tr><tr><td>Nombre de joueurs</td><td>4</td><td>4 à 6, bots compris</td></tr><tr><td>Plateau</td><td>Boucle fixe avec 4 Départs</td><td>Boucle générée : un tronçon de 12 cases par joueur (voir plus bas)</td></tr><tr><td>Phases</td><td>3 phases (5 / 3 / 3 tours), 1 éliminé par fin de phase</td><td>Mêmes phases ; à 5 ou 6 joueurs, certaines fins de phase éliminent 2 joueurs</td></tr><tr><td>Évènements</td><td>Rythme fixe de la frise</td><td>3 modes de jeu au choix</td></tr><tr><td>Cartes</td><td>38 Action, 16 Évènement, 6 Mort</td><td>Même base, de nouvelles cartes s'ajouteront</td></tr><tr><td>Comptage de la viande</td><td>Jetons Steak, Entrecôte, Méga Cuisse</td><td>Compteur automatique</td></tr></table>
 <h2>Éliminations selon le nombre de joueurs</h2>
@@ -34,13 +34,31 @@ table{border-collapse:collapse;margin:8px 0}td{border:1px solid #999;padding:4px
 </li>
 <li>Pertes : -1 + Crâne (-2) - 1 - 1 = <b>-5</b>
 </li></ul>
+<h2>Évènements de zone</h2>
+<p>Chaque Évènement de zone (coulée de lave, raptor, troupeau de stégosaures, nid de tricératops) a une <b>taille</b> fixe : le nombre de cases qu'il touche.</p>
+<ol>
+<li>Au début de la partie, le jeu tire les cartes Évènement de la partie et les place sur la frise, prêtes à être retournées.
+</li>
+<li>Pendant ce tirage, chaque Évènement de zone reçoit ses cases, choisies au hasard sur le plateau.
+</li></ol>
+<p>La taille de chaque Évènement est à fixer (voir Questions ouvertes).</p>
+<h2>Partie en ligne</h2>
+<ol>
+<li>Un joueur crée un <b>salon</b> et choisit le mode de jeu.
+</li>
+<li>Le jeu lui donne un <b>code</b>, qu'il partage à ses amis.
+</li>
+<li>Les amis rejoignent le salon avec ce code.
+</li>
+<li>Au lancement, les places vides (jusqu'à 4 chasseurs au minimum) sont prises par des bots.
+</li></ol>
+<h2>Bots</h2>
+<table><tr><td><b>Niveau</b></td><td><b>Comportement</b></td></tr><tr><td><b>Facile</b></td><td>Joue au hasard.</td></tr><tr><td><b>Normal</b></td><td>Vise le joueur qui a le plus de viande et joue ses meilleures cartes.</td></tr></table>
+<h2>Interface</h2>
+<p>Le HUD, le plateau et la caméra sont décrits dans le sous-onglet Interface et HUD.</p>
 <h2>À définir</h2>
 <ul>
-<li>Comportement et niveaux des bots.
-</li>
-<li>Lancement d'une partie en ligne : salon, invitation, matchmaking.
-</li>
 <li>Contrôles tactiles sur mobile.
 </li>
-<li>Place des zones centrales (pioche, défausse, cartes face visible) sur une boucle plus grande.
+<li>Nombre de places maximum dans un salon (6) et choix du niveau des bots.
 </li></ul></body></html>

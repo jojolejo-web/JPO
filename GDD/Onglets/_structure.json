@@ -15,6 +15,7 @@
     "Phases_et_elimination": null,
     "Direction_artistique": null,
     "Version_numerique": null,
+    "Interface_HUD": "Version_numerique",
     "Questions": null
   }
 }
