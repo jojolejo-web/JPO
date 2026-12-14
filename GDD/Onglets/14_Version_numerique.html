@@ -4,18 +4,43 @@ table{border-collapse:collapse;margin:8px 0}td{border:1px solid #999;padding:4px
 <body><h1>Version numérique</h1>
 <p>Jurassic Hunter existe en deux versions : le <b>prototype physique</b> (plateau imprimé, 4 joueurs) et la <b>version numérique</b>, développée avec Unity. La version numérique reprend les règles du jeu physique et les étend.</p>
 <h2>Fiche</h2>
-<table><tr><td><b>Élément</b></td><td><b>Valeur</b></td></tr><tr><td>Moteur</td><td>Unity (projet du dépôt JPO, rendu URP)</td></tr><tr><td>Plateformes</td><td>Web (navigateur), PC, Mobile</td></tr><tr><td>Joueurs</td><td>3 à 6</td></tr><tr><td>Modes</td><td>En ligne ; contre des IA, qui complètent la table</td></tr></table>
+<table><tr><td><b>Élément</b></td><td><b>Valeur</b></td></tr><tr><td>Moteur</td><td>Unity (projet du dépôt JPO, rendu URP)</td></tr><tr><td>Plateformes</td><td>Web (navigateur), PC, Mobile</td></tr><tr><td>Joueurs</td><td>4 à 6 chasseurs par partie</td></tr><tr><td>Modes</td><td>En ligne ; des <b>bots</b> complètent la table s'il manque des joueurs humains</td></tr><tr><td>Modes de jeu</td><td>Équilibré, Chaotique, N'importe quoi (rythme des Évènements)</td></tr></table>
 <h2>Ce qui change par rapport au jeu physique</h2>
-<table><tr><td><b>Sujet</b></td><td><b>Jeu physique</b></td><td><b>Version numérique</b></td></tr><tr><td>Nombre de joueurs</td><td>4</td><td>3 à 6</td></tr><tr><td>Plateau</td><td>Boucle fixe avec 4 Départs</td><td>Plateau adapté au nombre de joueurs : un Départ par joueur</td></tr><tr><td>Phases</td><td>3 phases, 11 tours de table</td><td>Nombre et longueur des phases selon le nombre de joueurs : il en faut une de moins que de joueurs, pour qu'il n'en reste qu'un</td></tr><tr><td>Cartes</td><td>38 Action, 16 Évènement, 6 Mort</td><td>Même base, de nouvelles cartes s'ajouteront</td></tr><tr><td>Comptage de la viande</td><td>Jetons Steak, Entrecôte, Méga Cuisse</td><td>Compteur automatique</td></tr></table>
+<table><tr><td><b>Sujet</b></td><td><b>Jeu physique</b></td><td><b>Version numérique</b></td></tr><tr><td>Nombre de joueurs</td><td>4</td><td>4 à 6, bots compris</td></tr><tr><td>Plateau</td><td>Boucle fixe avec 4 Départs</td><td>Boucle générée : un tronçon de 12 cases par joueur (voir plus bas)</td></tr><tr><td>Phases</td><td>3 phases (5 / 3 / 3 tours), 1 éliminé par fin de phase</td><td>Mêmes phases ; à 5 ou 6 joueurs, certaines fins de phase éliminent 2 joueurs</td></tr><tr><td>Évènements</td><td>Rythme fixe de la frise</td><td>3 modes de jeu au choix</td></tr><tr><td>Cartes</td><td>38 Action, 16 Évènement, 6 Mort</td><td>Même base, de nouvelles cartes s'ajouteront</td></tr><tr><td>Comptage de la viande</td><td>Jetons Steak, Entrecôte, Méga Cuisse</td><td>Compteur automatique</td></tr></table>
+<h2>Éliminations selon le nombre de joueurs</h2>
+<p>Une partie dure toujours 3 phases et 11 tours de table (5 / 3 / 3). Le nombre d'éliminés à chaque fin de phase dépend du nombre de joueurs, pour qu'il ne reste qu'un gagnant :</p>
+<table><tr><td><b>Joueurs</b></td><td><b>Fin de phase 1</b></td><td><b>Fin de phase 2</b></td><td><b>Fin de partie</b></td></tr><tr><td>4</td><td>1</td><td>1</td><td>1</td></tr><tr><td>5</td><td>1</td><td>1</td><td>2</td></tr><tr><td>6</td><td>1</td><td>2</td><td>2</td></tr></table>
+<p>Quand une fin de phase élimine 2 joueurs, ce sont les 2 joueurs qui ont le moins de viande. Le Steak en or départage les égalités (voir Phases et élimination).</p>
+<h2>Modes de jeu</h2>
+<p>Le mode fixe le nombre d'Évènements retournés à chaque tour de table. Les tours 9 à 11 forment la dernière phase.</p>
+<table><tr><td><b>Mode</b></td><td><b>Rythme</b></td><td><b>Tours avec Évènement</b></td><td><b>Évènements par partie</b></td></tr><tr><td><b>Équilibré</b></td><td>Un tour sur deux, puis à chaque tour dans la dernière phase (rythme du jeu physique)</td><td>2, 4, 6, 8, 9, 10, 11</td><td>7</td></tr><tr><td><b>Chaotique</b></td><td>Un Évènement à chaque tour de table</td><td>1 à 11</td><td>11</td></tr><tr><td><b>N'importe quoi</b></td><td>Un Évènement à chaque tour, plus un 2ᵉ Évènement un tour sur deux</td><td>1 à 11, et un 2ᵉ aux tours 2, 4, 6, 8, 10</td><td>16</td></tr></table>
+<p>En mode N'importe quoi, la partie utilise tout le paquet de base de 16 cartes Évènement.</p>
+<h2>Génération du plateau</h2>
+<p>Le plateau est une boucle découpée en autant de <b>tronçons</b> que de joueurs. Chaque tronçon commence par une case <b>Départ</b>, suivie de 12 cases tirées au hasard. La boucle compte donc 13 cases par joueur : 52 à 4 joueurs, 65 à 5, 78 à 6.</p>
+<p>Règles de tirage d'un tronçon de 12 cases :</p>
+<ol>
+<li>Les cases de gain (+1, +2, +3) totalisent exactement <b>+12</b>.
+</li>
+<li>Les cases de perte (-1, -2, Crâne) totalisent exactement <b>-5</b>. Pour ce calcul, une case Crâne compte <b>-2</b> : c'est sa perte moyenne (on perd 3 steaks sur un 1, 2, 3 ou 4 au dé, soit 4 chances sur 6).
+</li>
+<li><b>Au plus une case +3</b> par tronçon.
+</li>
+<li>L'ordre des 12 cases est mélangé au hasard.
+</li></ol>
+<p>Ce que ces règles permettent : de 3 à 5 cases de perte et de 7 à 9 cases de gain par tronçon. Tous les tronçons valent donc autant ; seul l'ordre des cases change.</p>
+<p>Exemple de tronçon : Départ, +1, -1, +2, +1, Crâne, +3, +1, +1, -1, +2, +1, -1.</p>
+<ul>
+<li>Gains : 1 + 2 + 1 + 3 + 1 + 1 + 2 + 1 = <b>+12</b>
+</li>
+<li>Pertes : -1 + Crâne (-2) - 1 - 1 = <b>-5</b>
+</li></ul>
 <h2>À définir</h2>
 <ul>
-<li>Nombre de tours par phase pour 3, 5 et 6 joueurs (voir Questions ouvertes).
-</li>
-<li>Forme du plateau pour chaque nombre de joueurs.
-</li>
-<li>Comportement et niveaux des IA.
+<li>Comportement et niveaux des bots.
 </li>
 <li>Lancement d'une partie en ligne : salon, invitation, matchmaking.
 </li>
 <li>Contrôles tactiles sur mobile.
+</li>
+<li>Place des zones centrales (pioche, défausse, cartes face visible) sur une boucle plus grande.
 </li></ul></body></html>

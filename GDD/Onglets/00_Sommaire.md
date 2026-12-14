@@ -11,12 +11,12 @@ Quatre chasseurs sont largués par de riches milliardaires sur une île infesté
 | Élément | Valeur |
 |---|---|
 | Type | Jeu de société (plateau, cartes, dés), en version physique et numérique |
-| Joueurs | Physique : 4. Numérique : 3 à 6 |
+| Joueurs | Physique : 4. Numérique : 4 à 6, des bots complètent la table |
 | But | Être le dernier chasseur en jeu ; pour survivre, il faut avoir le plus de viande |
 | Public | Famille, à partir de 8 ans |
 | Durée d'une partie | Physique : 11 tours de table, en 3 phases ; durée en minutes à mesurer |
 | Cadre | Projet d'école, semestre 5 |
-| Version numérique | Unity ; Web, PC et Mobile ; en ligne et contre des IA (voir Version numérique) |
+| Version numérique | Unity ; Web, PC et Mobile ; en ligne avec des bots ; 3 modes de jeu (voir Version numérique) |
 
 ## Onglets
 

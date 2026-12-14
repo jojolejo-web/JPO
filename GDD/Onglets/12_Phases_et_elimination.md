@@ -10,13 +10,13 @@
 
 C'est le découpage du jeu physique à 4 joueurs : 1 éliminé par fin de phase, il reste exactement 1 joueur après la 3ᵉ.
 
-Règle générale : il y a **une phase de moins que de joueurs** (2 phases à 3 joueurs, 5 phases à 6 joueurs), et chaque fin de phase élimine 1 joueur. Dans la version numérique, le nombre et la longueur des phases changent donc avec le nombre de joueurs. Les tours par phase pour 3, 5 et 6 joueurs sont à fixer (voir Questions ouvertes).
+Dans la version numérique, les phases restent les mêmes (5 / 3 / 3 tours). À 5 ou 6 joueurs, certaines fins de phase éliminent 2 joueurs : voir le tableau dans Version numérique.
 
 ## Fin de phase
 
 Quand le pion indicateur de tour atteint un drapeau de fin de phase :
 
-1. Le joueur qui a le moins de viande est éliminé. En cas d'égalité, on joue un **Steak en or**.
+1. Le joueur qui a le moins de viande est éliminé (les 2 qui en ont le moins, quand la fin de phase élimine 2 joueurs). En cas d'égalité, on joue un **Steak en or**.
 2. Le joueur éliminé défausse ses cartes Action, rend toute sa viande, et son pion est retiré du plateau.
 3. Il pioche une carte **Mort** et la joue immédiatement.
 
@@ -32,7 +32,7 @@ Il départage les joueurs à égalité avec le plus faible total de viande en fi
 
 Règles spéciales :
 
-- Les cases Crâne font perdre 4 Steaks, sans lancer de dé.
+- Les cases Crâne font perdre 3 Steaks, sans lancer de dé.
 - Les cartes Action ne peuvent pas être jouées pendant le Steak en or.
 
 ## Fin de partie

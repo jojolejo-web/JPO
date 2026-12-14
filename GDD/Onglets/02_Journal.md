@@ -4,6 +4,10 @@ Chaque décision tranchée, avec sa date et sa raison, de la plus récente à la
 
 | Date | Décision | Raison | Onglet |
 |---|---|---|---|
+| 14/12/2026 | Plateau numérique généré : un tronçon par joueur (Départ + 12 cases), gains +12 et pertes -5 par tronçon, au plus une case +3 | Des plateaux variés mais équitables, quel que soit le nombre de joueurs | Version numérique |
+| 14/12/2026 | La case Crâne fait perdre 3 steaks au lieu de 4 (perte moyenne : 2) | Équilibrer les tronçons du plateau | Plateau et cases, Phases et élimination |
+| 14/12/2026 | 3 modes de jeu pour le rythme des Évènements : Équilibré (7 par partie), Chaotique (11), N'importe quoi (16) | Varier les parties ; N'importe quoi utilise tout le paquet de 16 | Version numérique |
+| 14/12/2026 | Version numérique : 4 à 6 chasseurs, des bots complètent la table ; toujours 3 phases (5 / 3 / 3), avec 2 éliminés sur certaines fins de phase à 5-6 joueurs (5 joueurs : 1/1/2, 6 joueurs : 1/2/2) | Garder la durée et le rythme du jeu physique ; le jeu à 3 est retiré | Version numérique, Phases et élimination |
 | 14/12/2026 | Sens de jeu : la moitié la plus faible au dé roule en sens horaire, les autres en antihoraire ; à nombre impair, le joueur du milieu choisit | Marche de 3 à 6 joueurs | Mise en place et tour de jeu |
 | 14/12/2026 | Carte « marche arrière » : le joueur recule du résultat des dés | Lecture la plus simple de « valeur inversée » | Cartes Action |
 | 14/12/2026 | La case Départ ne rapporte ses 5 points que si l'on s'y arrête | Même règle d'activation que les autres cases | Plateau et cases |
