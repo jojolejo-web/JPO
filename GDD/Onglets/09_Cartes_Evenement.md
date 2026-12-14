@@ -9,7 +9,7 @@ Posées face cachée sur la frise, retournées quand le pion indicateur de tour 
 | **Évènement de zone** (il touche des cases précises) | Actif jusqu'à la fin de la phase. La tuile spéciale reste sur le plateau, puis on la retire. |
 | **Évènement ponctuel** (il touche tous les joueurs) | S'applique une seule fois, au moment où la carte est retournée. |
 
-Exceptions : l'invasion de dinosaures, la panne de radio et la nuit noire sont ponctuelles mais durent un tour de table entier, jusqu'au prochain cran de la frise.
+Exceptions : l'invasion de dinosaures, la panne de radio, la nuit noire et la grande chasse sont ponctuelles mais durent un tour de table entier, jusqu'au prochain cran de la frise.
 
 Une **case infranchissable** (troupeau de stégosaures, pont effondré) : un joueur dont le déplacement la traverserait s'arrête sur la case juste avant, qui s'active normalement. Un joueur qui s'y trouve déjà quand elle apparaît est poussé jusqu'à la case libre la plus proche, sans activer la case. Seuls les déplacements « sans pouvoir être arrêté » des cartes Action (munitions oubliées, concurrent repéré) la traversent.
 
@@ -29,6 +29,7 @@ La colonne « Imprimées » donne le nombre d'exemplaires des cartes physiques a
 | Un brachiosaure s'est endormi au bord du chemin. | 4 cases | +2 steaks sur ces cases | Buffet de brachiosaure | 0 |
 | Des chasseurs ont laissé leur matériel ici. | 3 cases | Qui s'arrête dessus pioche 1 carte au hasard dans la pioche Action | Cimetière de dinosaures | 0 |
 | Une couvée sans surveillance… | 2 cases | +4 steaks sur ces cases | Œufs de dino | 0 |
+| La rivière déborde ! | 3 cases | Qui s'arrête dessus perd 1 carte au hasard de sa main | Rivière en crue | 0 |
 
 Sur les cartes imprimées, les cases sont écrites pour l'ancien plateau physique : lave 6-…, 18-… et 24-28 ; raptor 49-52 ; stégosaures 36-46 ; nid 30-35. Leurs tailles (5, 4, 11 et 6 cases) diffèrent des tailles décidées pour la version numérique : elles seront à refaire avec le nouveau plateau.
 
@@ -45,10 +46,13 @@ Sur les cartes imprimées, les cases sont écrites pour l'ancien plateau physiqu
 | Les organisateurs aident le plus faible… pour le spectacle. | Le joueur qui a le moins de viande gagne 5 steaks | 0 |
 | Un marchand louche passe sur l'île. | Chaque joueur peut échanger 1 carte de sa main contre une carte face visible | 0 |
 | Nuit noire : on n'y voit rien, on roule au pas. | Tous les lancers de dés ont -2 pendant ce tour de table | 0 |
+| Un rugissement fait trembler l'île. | Chaque joueur lance 1 dé ; le plus petit résultat perd 3 steaks | 0 |
+| La terre tremble ! Séisme. | Chaque joueur avance ou recule de 2 cases, au choix ; la case d'arrivée **s'active** | 0 |
+| Le gibier abonde : grande chasse. | Le joueur qui gagne le plus de steaks pendant ce tour de table gagne 2 steaks de plus, à la fin du tour de table | 0 |
 
 L'invasion de dinosaures remplace la « migration » du Google Doc : elle double aussi les pertes.
 
-19 Évènements différents sont écrits : 10 de zone et 9 ponctuels. Les cartes imprimées en comptent 9, en 16 exemplaires (7 de zone, 9 ponctuels). D'autres pourront s'ajouter, surtout pour les modes Chaotique et N'importe quoi.
+23 Évènements différents sont écrits : 11 de zone et 12 ponctuels. Les cartes imprimées en comptent 9, en 16 exemplaires (7 de zone, 9 ponctuels). D'autres pourront s'ajouter, surtout pour les modes Chaotique et N'importe quoi.
 
 Dans la version numérique, les cases d'un Évènement de zone sont côte à côte, tirées au hasard en début de partie, jamais sur un Départ, et deux zones ne se chevauchent pas (voir Version numérique).
 

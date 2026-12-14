@@ -21,22 +21,24 @@ table{border-collapse:collapse;margin:8px 0}td{border:1px solid #999;padding:4px
 <ol>
 <li>Les cases de gain (+1, +2, +3) totalisent exactement <b>+12</b>.
 </li>
-<li>Les cases de perte (-1, -2, Crâne) totalisent exactement <b>-5</b>. Pour ce calcul, une case Crâne compte <b>-2</b> : c'est sa perte moyenne (on perd 3 steaks sur un 1, 2, 3 ou 4 au dé, soit 4 chances sur 6).
+<li>Les cases de perte (-1, -2, Crâne) totalisent exactement <b>-6</b>. Pour ce calcul, une case Crâne compte <b>-2</b> : c'est sa perte moyenne (on perd 3 steaks sur un 1, 2, 3 ou 4 au dé, soit 4 chances sur 6).
+</li>
+<li><b>Un tronçon sur deux</b> (le 1ᵉʳ, le 3ᵉ, le 5ᵉ) a exactement <b>une case Crâne</b> ; les autres n'en ont pas.
 </li>
 <li><b>Au plus une case +3</b> par tronçon.
 </li>
 <li>L'ordre des 12 cases est mélangé au hasard.
 </li></ol>
-<p>Ce que ces règles permettent : de 3 à 5 cases de perte et de 7 à 9 cases de gain par tronçon. Tous les tronçons valent donc autant ; seul l'ordre des cases change.</p>
-<p>Exemple de tronçon : Départ, +1, -1, +2, +1, Crâne, +3, +1, +1, -1, +2, +1, -1.</p>
+<p>Ce que ces règles permettent : de 3 à 6 cases de perte et de 6 à 9 cases de gain par tronçon. Tous les tronçons valent donc autant en moyenne ; seul l'ordre des cases change.</p>
+<p>Exemple de tronçon avec Crâne : Départ, +1, +1, +2, +1, +2, +2, Crâne, -2, -1, -1, +2, +1.</p>
 <ul>
-<li>Gains : 1 + 2 + 1 + 3 + 1 + 1 + 2 + 1 = <b>+12</b>
+<li>Gains : 1 + 1 + 2 + 1 + 2 + 2 + 2 + 1 = <b>+12</b>
 </li>
-<li>Pertes : -1 + Crâne (-2) - 1 - 1 = <b>-5</b>
+<li>Pertes : Crâne (-2) - 2 - 1 - 1 = <b>-6</b>
 </li></ul>
 <h2>Évènements de zone</h2>
 <p>Chaque Évènement de zone a une <b>taille</b> fixe : le nombre de cases qu'il touche.</p>
-<table><tr><td><b>Évènement</b></td><td><b>Taille</b></td><td><b>Effet sur ces cases</b></td></tr><tr><td>Zone de raptor</td><td>3 cases</td><td>-3 steaks</td></tr><tr><td>Coulée de lave</td><td>4 cases</td><td>-4 steaks</td></tr><tr><td>Nid de tricératops</td><td>5 cases</td><td>+3 steaks</td></tr><tr><td>Troupeau de stégosaures</td><td>10 cases</td><td>Infranchissables</td></tr><tr><td>Nid de ptérodactyles</td><td>4 cases</td><td>Recul de 5 cases</td></tr><tr><td>Pont effondré</td><td>2 cases</td><td>Infranchissables</td></tr><tr><td>Geyser</td><td>3 cases</td><td>Avance de 4 cases</td></tr><tr><td>Buffet de brachiosaure</td><td>4 cases</td><td>+2 steaks</td></tr><tr><td>Cimetière de dinosaures</td><td>3 cases</td><td>Pioche 1 carte au hasard</td></tr><tr><td>Œufs de dino</td><td>2 cases</td><td>+4 steaks</td></tr></table>
+<table><tr><td><b>Évènement</b></td><td><b>Taille</b></td><td><b>Effet sur ces cases</b></td></tr><tr><td>Zone de raptor</td><td>3 cases</td><td>-3 steaks</td></tr><tr><td>Coulée de lave</td><td>4 cases</td><td>-4 steaks</td></tr><tr><td>Nid de tricératops</td><td>5 cases</td><td>+3 steaks</td></tr><tr><td>Troupeau de stégosaures</td><td>10 cases</td><td>Infranchissables</td></tr><tr><td>Nid de ptérodactyles</td><td>4 cases</td><td>Recul de 5 cases</td></tr><tr><td>Pont effondré</td><td>2 cases</td><td>Infranchissables</td></tr><tr><td>Geyser</td><td>3 cases</td><td>Avance de 4 cases</td></tr><tr><td>Buffet de brachiosaure</td><td>4 cases</td><td>+2 steaks</td></tr><tr><td>Cimetière de dinosaures</td><td>3 cases</td><td>Pioche 1 carte au hasard</td></tr><tr><td>Œufs de dino</td><td>2 cases</td><td>+4 steaks</td></tr><tr><td>Rivière en crue</td><td>3 cases</td><td>Perte d'1 carte au hasard</td></tr></table>
 <p>Le détail de chaque Évènement est dans Cartes Évènement.</p>
 <ol>
 <li>Au début de la partie, le jeu tire les cartes Évènement de la partie et les place sur la frise, prêtes à être retournées.

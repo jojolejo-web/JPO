@@ -26,7 +26,7 @@ Les couleurs aident à lire le parcours : rose pour les gains, jaune pour les pe
 - Le joueur doit vraiment se déplacer pour activer une case.
 - Les déplacements causés par une carte Action, qui ne font pas avancer le pion case par case, n'activent pas la case.
 - Une case sur laquelle un joueur reste plusieurs tours ne se déclenche pas de nouveau.
-- Exceptions écrites sur les cartes : la carte Action « jeep volée » (échange de position) et l'Évènement « geyser » activent la case d'arrivée.
+- Exceptions écrites sur les cartes : la carte Action « jeep volée » (échange de position) et les Évènements « geyser » et « séisme » activent la case d'arrivée.
 
 ## La frise des tours
 
@@ -48,16 +48,16 @@ La frise a donc 7 emplacements de carte Évènement pour un paquet de 16 cartes 
 
 ## Nouveau plateau physique
 
-Le plateau physique sera **redessiné** avec les règles de la version numérique : 4 tronçons, chacun fait d'une case Départ suivie de 12 cases, soit une boucle de 52 cases. Dans chaque tronçon, les gains font +12, les pertes -5 (une case Crâne compte -2), et il y a au plus une case +3 (voir Version numérique).
+Le plateau physique sera **redessiné** avec les règles de la version numérique : 4 tronçons, chacun fait d'une case Départ suivie de 12 cases, soit une boucle de 52 cases. Dans chaque tronçon, les gains font +12, les pertes -6 (une case Crâne compte -2), un tronçon sur deux a une case Crâne, et il y a au plus une case +3 (voir Version numérique).
 
-Proposition de tronçons, tirés selon ces règles, avec une case Crâne par tronçon (à valider) :
+Tronçons du nouveau plateau, tirés selon ces règles :
 
 | Départ | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| D1 | +3 | +1 | +1 | +2 | +1 | +1 | +1 | +1 | Crâne | -1 | -2 | +1 |
-| D2 | +1 | +1 | Crâne | -1 | +1 | -1 | +1 | +1 | -1 | +3 | +2 | +2 |
-| D3 | -1 | +1 | +1 | -1 | +2 | -1 | +2 | +1 | +1 | +3 | +1 | Crâne |
-| D4 | +2 | +1 | +2 | +1 | Crâne | +2 | -1 | +2 | +1 | -1 | +1 | -1 |
+| D1 | +1 | +1 | +2 | +1 | +2 | +2 | Crâne | -2 | -1 | -1 | +2 | +1 |
+| D2 | +2 | +1 | -1 | +1 | +2 | +1 | +3 | -2 | -1 | +2 | -1 | -1 |
+| D3 | +2 | +1 | +1 | +1 | Crâne | -1 | +2 | +1 | +1 | +3 | -2 | -1 |
+| D4 | -2 | +1 | +2 | +1 | +3 | +1 | -2 | +1 | +1 | -1 | +2 | -1 |
 
 Les cases se lisent dans le sens horaire, du Départ vers le Départ suivant.
 

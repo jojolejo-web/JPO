@@ -17,7 +17,8 @@ Le contenu de la boîte du prototype physique (4 joueurs). La version numérique
 | Tuile Bonus de viandes | 1 | Tuile spéciale |
 | Tuiles Zone de raptor | 3 | Tuile spéciale |
 | Tuile Troupeau de stégosaures | 1 | Tuile spéciale |
+| Tuiles des nouveaux Évènements de zone | 7 | 1 tuile chacun : ptérodactyles, pont effondré, geyser, brachiosaure, cimetière, œufs de dino, rivière en crue (à fabriquer) |
 | Pions blocage | 2 | Rendent une case infranchissable |
 | Pion indicateur de tour | 1 | Avance sur la frise des tours |
 
-38 / 16 / 6 est la base, d'après les cartes déjà écrites ; de nouvelles cartes s'ajouteront. La page 1 de la fiche de règles (50 / 18 / 9) est à corriger. Le nombre d'exemplaires de chaque carte reste à fixer (voir Questions ouvertes).
+38 / 16 / 6 sont les cartes imprimées ; le détail des exemplaires est dans chaque onglet de cartes. 14 nouveaux Évènements sont écrits mais pas encore imprimés : leur nombre d'exemplaires est à fixer (voir Questions ouvertes). La page 1 de la fiche de règles (50 / 18 / 9) est à corriger.

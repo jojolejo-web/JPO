@@ -4,8 +4,7 @@ Les points qui restent à trancher, classés par urgence. Une fois tranchée, un
 
 | ☐ | Question | Onglet concerné |
 |---|---|---|
-| ☐ | **Paquet Évènement** : avec 19 Évènements écrits, combien d'exemplaires de chacun, et le paquet passe-t-il au-dessus de 16 cartes ? | Cartes Évènement, Matériel |
-| ☐ | **Tuiles du jeu physique** : faut-il des tuiles pour les 6 nouveaux Évènements de zone ? | Matériel |
-| ☐ | **Tronçons du nouveau plateau physique** : valider la proposition (une case Crâne par tronçon) ou en tirer d'autres | Plateau et cases |
+| ☐ | **Paquet Évènement** : 23 Évènements différents : 9 imprimés (16 cartes) et 14 nouveaux, pas encore imprimés. Combien d'exemplaires de chaque nouvel Évènement, et combien de cartes au total ? | Cartes Évènement, Matériel |
+| ☐ | **Cartes Évènement imprimées** : refaire les numéros de cases pour le nouveau plateau, et les tailles décidées (lave 4, raptor 3, nid 5, stégosaures 10) | Cartes Évènement |
 | ☐ | **Fiche de règles** : la réécrire avec les décisions du GDD (but du jeu, nombre de cartes, case Crâne à -3, nouveau plateau, cases) | Plateau et cases |
 | ☐ | **Durée d'une partie** en minutes : à mesurer en test | Sommaire |

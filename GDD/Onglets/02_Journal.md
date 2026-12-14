@@ -4,6 +4,9 @@ Chaque décision tranchée, avec sa date et sa raison, de la plus récente à la
 
 | Date | Décision | Raison | Onglet |
 |---|---|---|---|
+| 14/12/2026 | Règles de tronçon révisées : gains +12, pertes -6, une case Crâne dans un tronçon sur deux ; nouveaux tronçons tirés pour le plateau physique | Plus de pertes et moins de Crânes, pour équilibrer | Version numérique, Plateau et cases |
+| 14/12/2026 | 1 tuile par nouvel Évènement de zone dans le jeu physique | Les zones doivent être visibles sur le plateau | Matériel |
+| 14/12/2026 | 4 Évènements de plus : rivière en crue (zone, 3 cases), rugissement du T-rex, séisme (active la case), grande chasse (+2 steaks) | Enrichir le paquet | Cartes Évènement |
 | 14/12/2026 | Un déplacement « sans pouvoir être arrêté » (munitions, concurrent) traverse tout : joueurs, cases infranchissables et pions blocage | Le texte de la carte s'applique à la lettre | Cartes Action, Cartes Évènement |
 | 14/12/2026 | La carte « pneu crevé » est gardée, à ajouter dans la version numérique | Elle n'est pas imprimée mais reste utile | Cartes Action |
 | 14/12/2026 | Paquet Action : 38 cartes, dont dodo ×3, voleur ×2, jeep volée ×2 | Compte confirmé par l'équipe | Cartes Action |

@@ -54,16 +54,17 @@ Le plateau est une boucle découpée en autant de **tronçons** que de joueurs. 
 Règles de tirage d'un tronçon de 12 cases :
 
 1. Les cases de gain (+1, +2, +3) totalisent exactement **+12**.
-2. Les cases de perte (-1, -2, Crâne) totalisent exactement **-5**. Pour ce calcul, une case Crâne compte **-2** : c'est sa perte moyenne (on perd 3 steaks sur un 1, 2, 3 ou 4 au dé, soit 4 chances sur 6).
-3. **Au plus une case +3** par tronçon.
-4. L'ordre des 12 cases est mélangé au hasard.
+2. Les cases de perte (-1, -2, Crâne) totalisent exactement **-6**. Pour ce calcul, une case Crâne compte **-2** : c'est sa perte moyenne (on perd 3 steaks sur un 1, 2, 3 ou 4 au dé, soit 4 chances sur 6).
+3. **Un tronçon sur deux** (le 1ᵉʳ, le 3ᵉ, le 5ᵉ) a exactement **une case Crâne** ; les autres n'en ont pas.
+4. **Au plus une case +3** par tronçon.
+5. L'ordre des 12 cases est mélangé au hasard.
 
-Ce que ces règles permettent : de 3 à 5 cases de perte et de 7 à 9 cases de gain par tronçon. Tous les tronçons valent donc autant ; seul l'ordre des cases change.
+Ce que ces règles permettent : de 3 à 6 cases de perte et de 6 à 9 cases de gain par tronçon. Tous les tronçons valent donc autant en moyenne ; seul l'ordre des cases change.
 
-Exemple de tronçon : Départ, +1, -1, +2, +1, Crâne, +3, +1, +1, -1, +2, +1, -1.
+Exemple de tronçon avec Crâne : Départ, +1, +1, +2, +1, +2, +2, Crâne, -2, -1, -1, +2, +1.
 
-- Gains : 1 + 2 + 1 + 3 + 1 + 1 + 2 + 1 = **+12**
-- Pertes : -1 + Crâne (-2) - 1 - 1 = **-5**
+- Gains : 1 + 1 + 2 + 1 + 2 + 2 + 2 + 1 = **+12**
+- Pertes : Crâne (-2) - 2 - 1 - 1 = **-6**
 
 ## Évènements de zone
 
@@ -81,6 +82,7 @@ Chaque Évènement de zone a une **taille** fixe : le nombre de cases qu'il touc
 | Buffet de brachiosaure | 4 cases | +2 steaks |
 | Cimetière de dinosaures | 3 cases | Pioche 1 carte au hasard |
 | Œufs de dino | 2 cases | +4 steaks |
+| Rivière en crue | 3 cases | Perte d'1 carte au hasard |
 
 Le détail de chaque Évènement est dans Cartes Évènement.
 
