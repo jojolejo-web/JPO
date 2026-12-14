@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GDD</title>
+<link rel="icon" href="logo.ico">
+<link rel="stylesheet" href="style.css">
+<script>
+// Thème : le choix enregistré, sinon celui de Windows. Posé avant l'affichage pour éviter un éclair blanc.
+(function(){
+  var t = null;
+  try { t = localStorage.getItem('gdd-theme'); } catch (e) {}
+  if (!t) t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'sombre' : 'clair';
+  document.documentElement.dataset.theme = t;
+})();
+</script>
+</head>
+<body>
+<header class="barre">
+  <img class="logo" src="logo.ico" alt="" aria-hidden="true">
+  <div class="titres">
+    <div class="doc" id="nomProjet">Dossier Game Design</div>
+    <div class="onglet-actuel" id="titreOnglet">Chargement…</div>
+  </div>
+  <div class="etat" id="etat" role="status">—</div>
+  <button id="synchro" class="synchro" type="button" hidden></button>
+  <button id="theme" class="theme" type="button"></button>
+</header>
+
+<div class="outils" role="toolbar" aria-label="Mise en forme">
+  <button data-cmd="undo" title="Annuler (Ctrl+Z)" aria-label="Annuler">↶</button>
+  <button data-cmd="redo" title="Rétablir (Ctrl+Y)" aria-label="Rétablir">↷</button>
+  <span class="sep"></span>
+  <select id="style" title="Style du paragraphe" aria-label="Style du paragraphe">
+    <option value="p">Texte normal</option>
+    <option value="h1">Titre 1</option>
+    <option value="h2">Titre 2</option>
+    <option value="h3">Titre 3</option>
+    <option value="h4">Titre 4</option>
+  </select>
+  <span class="sep"></span>
+  <button data-cmd="bold" title="Gras (Ctrl+B)" aria-label="Gras"><b>G</b></button>
+  <button data-cmd="italic" title="Italique (Ctrl+I)" aria-label="Italique"><i>I</i></button>
+  <button data-cmd="removeFormat" title="Effacer la mise en forme" aria-label="Effacer la mise en forme">T̶</button>
+  <span class="sep"></span>
+  <button data-cmd="insertUnorderedList" title="Liste à puces" aria-label="Liste à puces">• ≡</button>
+  <button data-cmd="insertOrderedList" title="Liste numérotée" aria-label="Liste numérotée">1. ≡</button>
+  <button data-cmd="outdent" title="Diminuer le retrait (Maj+Tab)" aria-label="Diminuer le retrait">⇤</button>
+  <button data-cmd="indent" title="Augmenter le retrait (Tab)" aria-label="Augmenter le retrait">⇥</button>
+  <span class="sep"></span>
+  <button data-table="inserer" title="Insérer un tableau 3 × 3" aria-label="Insérer un tableau">▦ Tableau</button>
+  <button data-table="ligne" title="Ajouter une ligne en dessous" aria-label="Ajouter une ligne">+ Ligne</button>
+  <button data-table="colonne" title="Ajouter une colonne à droite" aria-label="Ajouter une colonne">+ Colonne</button>
+  <button data-table="supLigne" title="Supprimer la ligne" aria-label="Supprimer la ligne">− Ligne</button>
+  <button data-table="supColonne" title="Supprimer la colonne" aria-label="Supprimer la colonne">− Colonne</button>
+  <span class="flex"></span>
+  <button id="enregistrer" class="primaire" title="Enregistrer (Ctrl+S)">Enregistrer</button>
+</div>
+
+<div class="corps">
+  <nav class="cote" aria-label="Onglets du GDD">
+    <input id="recherche" type="search" placeholder="Rechercher dans tout le GDD" aria-label="Rechercher dans tout le GDD">
+    <div id="resultats" hidden></div>
+    <div class="titre-cote"><span>Onglets</span><button id="nouvelOnglet" class="ajout" title="Créer un onglet sous l'onglet ouvert">+ Nouvel onglet</button></div>
+    <ul id="arbre" class="arbre"></ul>
+    <p class="aide-cote"><b>Onglet</b> en gras, <b>sous-onglets</b> en dessous, le long d'une ligne (▸ pour les déplier, le chiffre gris dit combien). Les <b>chapitres</b> de l'onglet ouvert sont à droite de la page.<br>Glisse un onglet pour le déplacer (au milieu d'un autre : il devient son sous-onglet). Clic droit ou ⋮ pour le reste.</p>
+  </nav>
+  <div id="menu" class="menu" role="menu" hidden></div>
+  <dialog id="boite" class="boite">
+    <form method="dialog">
+      <p id="boiteTexte"></p>
+      <input id="boiteChamp" type="text" aria-labelledby="boiteTexte" autocomplete="off">
+      <div class="boutons">
+        <button type="button" id="boiteNon">Annuler</button>
+        <button type="submit" id="boiteOui" class="primaire">OK</button>
+      </div>
+    </form>
+  </dialog>
+  <main class="zone" id="zone">
+    <div id="conflit" class="conflit" hidden>
+      <span>Cet onglet a été modifié ailleurs (par exemple par Claude) pendant que tu l'éditais.</span>
+      <button id="recharger">Charger leur version</button>
+      <button id="garder">Garder la mienne</button>
+    </div>
+    <article class="page" id="editeur" contenteditable="true" spellcheck="true" aria-label="Contenu de l'onglet"></article>
+  </main>
+  <aside class="chapitres" id="chapitres" aria-label="Chapitres de l'onglet ouvert">
+    <div class="titre-cote"><span>Chapitres</span></div>
+    <ul id="listeChapitres"></ul>
+    <p class="aide-cote vide-texte">Cet onglet n'a pas encore de chapitres (titres 2 et 3).</p>
+  </aside>
+</div>
+
+<script src="format.js"></script>
+<script src="app.js"></script>
+<script src="synchro.js"></script>
+<script>
+// Bouton du thème clair / sombre
+(function(){
+  var b = document.getElementById('theme');
+  function maj(){
+    var sombre = document.documentElement.dataset.theme === 'sombre';
+    b.textContent = sombre ? '☀' : '☾';
+    b.title = b.ariaLabel = sombre ? 'Passer en thème clair' : 'Passer en thème sombre';
+  }
+  b.addEventListener('click', function(){
+    var t = document.documentElement.dataset.theme === 'sombre' ? 'clair' : 'sombre';
+    document.documentElement.dataset.theme = t;
+    try { localStorage.setItem('gdd-theme', t); } catch (e) {}
+    maj();
+  });
+  maj();
+})();
+</script>
+</body>
+</html>

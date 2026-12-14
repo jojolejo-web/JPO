@@ -1,0 +1,25 @@
+# Vision
+
+## Histoire
+
+De riches milliardaires larguent quatre chasseurs sur une île infestée de dinosaures. Leur objectif : chasser le plus possible et rapporter leur viande. La compétition est organisée… et seul le meilleur chasseur remportera le prix.
+
+## Ce que le joueur fait
+
+- Il fait le tour de l'île en jeep en lançant les dés, et gagne ou perd de la viande selon la case où il s'arrête.
+- Il joue des cartes **Action** pour avancer plus vite, ralentir les autres ou leur voler de la viande.
+- Il subit les **Évènements** de l'île : coulées de lave, raptors, troupeaux qui bloquent le chemin.
+- Il survit aux **fins de phase**, où le chasseur le moins bien nourri est éliminé.
+
+## Piliers
+
+À valider avec l'équipe. Ce que les règles montrent déjà :
+
+1. **Chacun pour soi** : beaucoup de cartes visent un autre joueur (vol, blocage, changement de direction).
+2. **Élimination sous tension** : à chaque fin de phase, le dernier en viande sort de la partie.
+3. **Les éliminés jouent encore** : une carte **Mort** leur laisse un dernier coup à jouer.
+4. **Simple pour la famille** : 2 dés, des cases lisibles (icône de steak et valeur), des cartes au texte court et drôle.
+
+## Public
+
+Famille, à partir de 8 ans. Ton humoristique (« C'est l'heure de l'apéro », « Mais… c'est pas mon sac ?! »), style cartoon.

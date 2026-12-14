@@ -1,0 +1,20 @@
+{
+  "parents": {
+    "Sommaire": null,
+    "Glossaire": null,
+    "Journal": null,
+    "Vision": null,
+    "Materiel": null,
+    "Tour_de_jeu": null,
+    "Plateau_et_cases": null,
+    "Cartes": null,
+    "Cartes_Action": "Cartes",
+    "Cartes_Evenement": "Cartes",
+    "Cartes_Mort": "Cartes",
+    "Viande_et_affrontements": null,
+    "Phases_et_elimination": null,
+    "Direction_artistique": null,
+    "Version_numerique": null,
+    "Questions": null
+  }
+}

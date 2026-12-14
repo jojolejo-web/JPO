@@ -1,0 +1,5 @@
+# Éditeur du GDD (kit editeur-gdd) : fins de ligne LF, sauf les .bat et .vbs (Windows les veut en CRLF)
+GDD/**                  text=auto eol=lf
+GDD/**/*.bat            text eol=crlf
+GDD/**/*.vbs            text eol=crlf
+GDD/**/*.ico            binary

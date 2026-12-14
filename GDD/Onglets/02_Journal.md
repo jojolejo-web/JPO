@@ -1,0 +1,18 @@
+# Journal des décisions
+
+Chaque décision tranchée, avec sa date et sa raison, de la plus récente à la plus ancienne. Quand une question de l'onglet Questions ouvertes est tranchée, ajoute-la ici en haut du tableau.
+
+| Date | Décision | Raison | Onglet |
+|---|---|---|---|
+| 14/12/2026 | Sens de jeu : la moitié la plus faible au dé roule en sens horaire, les autres en antihoraire ; à nombre impair, le joueur du milieu choisit | Marche de 3 à 6 joueurs | Mise en place et tour de jeu |
+| 14/12/2026 | Carte « marche arrière » : le joueur recule du résultat des dés | Lecture la plus simple de « valeur inversée » | Cartes Action |
+| 14/12/2026 | La case Départ ne rapporte ses 5 points que si l'on s'y arrête | Même règle d'activation que les autres cases | Plateau et cases |
+| 14/12/2026 | Affrontement à égalité : on relance jusqu'à avoir un gagnant | Un affrontement a toujours un résultat | Viande et affrontements |
+| 14/12/2026 | La version numérique sort sur Web, PC et Mobile, avec Unity, en ligne et contre des IA | Toucher le plus de joueurs ; les IA complètent les tables | Version numérique |
+| 14/12/2026 | Version numérique : de 3 à 6 joueurs, avec un plateau et des phases (nombre et longueur) adaptés au nombre de joueurs | Le numérique permet ce que la boîte physique (4 Jeeps, 4 Départs) ne permet pas | Version numérique, Phases et élimination |
+| 14/12/2026 | Les Évènements de zone durent jusqu'à la fin de la phase ; les Évènements ponctuels s'appliquent une seule fois | Une règle simple pour toutes les cartes, qui règle le conflit entre la fiche et le texte des cartes | Cartes Évènement |
+| 14/12/2026 | Paquets de base : 38 Action, 16 Évènement, 6 Mort ; d'autres cartes s'ajouteront | C'est ce que l'équipe a déjà écrit | Matériel, Cartes |
+| 14/12/2026 | But du jeu : être le dernier chasseur en jeu ; on survit en ayant le plus de viande | Clarifie l'écart entre les deux pages de la fiche de règles | Mise en place et tour de jeu |
+| 14/12/2026 | Les règles de la fiche imprimée (2 pages) et les textes du Google Doc des cartes sont repris dans le GDD | Le GDD devient la référence unique ; les écarts entre les sources sont listés dans Questions ouvertes | Tous |
+| 14/12/2026 | Le GDD est rangé dans le dépôt GitHub JPO, à côté du projet Unity | Une seule copie partagée par l'équipe, synchronisée par l'éditeur | Sommaire |
+| 08/12/2026 | Le logo du jeu est le cercle vert « Jurassic Hunter » avec le crâne de T-rex, sur fond transparent | Même visuel pour les dos de cartes, l'éditeur et les documents | Direction artistique |

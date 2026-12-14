@@ -1,0 +1,38 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Phases et élimination</title>
+<style>body{font-family:Arial,sans-serif;max-width:800px;margin:24px auto;padding:0 16px;color:#000;background:#fff;line-height:1.4}
+table{border-collapse:collapse;margin:8px 0}td{border:1px solid #999;padding:4px 8px;vertical-align:top}</style></head>
+<body><h1>Phases et élimination</h1>
+<h2>Les phases</h2>
+<table><tr><td><b>Phase</b></td><td><b>Tours de table</b></td><td><b>Se termine par</b></td></tr><tr><td>Phase 1</td><td>1 à 5</td><td>Fin de phase 1</td></tr><tr><td>Phase 2</td><td>6 à 8</td><td>Fin de phase 2</td></tr><tr><td>Phase 3</td><td>9 à 11</td><td>Fin de partie</td></tr></table>
+<p>C'est le découpage du jeu physique à 4 joueurs : 1 éliminé par fin de phase, il reste exactement 1 joueur après la 3ᵉ.</p>
+<p>Règle générale : il y a <b>une phase de moins que de joueurs</b> (2 phases à 3 joueurs, 5 phases à 6 joueurs), et chaque fin de phase élimine 1 joueur. Dans la version numérique, le nombre et la longueur des phases changent donc avec le nombre de joueurs. Les tours par phase pour 3, 5 et 6 joueurs sont à fixer (voir Questions ouvertes).</p>
+<h2>Fin de phase</h2>
+<p>Quand le pion indicateur de tour atteint un drapeau de fin de phase :</p>
+<ol>
+<li>Le joueur qui a le moins de viande est éliminé. En cas d'égalité, on joue un <b>Steak en or</b>.
+</li>
+<li>Le joueur éliminé défausse ses cartes Action, rend toute sa viande, et son pion est retiré du plateau.
+</li>
+<li>Il pioche une carte <b>Mort</b> et la joue immédiatement.
+</li></ol>
+<h2>Steak en or</h2>
+<p>Il départage les joueurs à égalité avec le plus faible total de viande en fin de phase.</p>
+<ol>
+<li>Chaque joueur concerné lance les 2 dés et se déplace normalement, dans son sens de jeu.
+</li>
+<li>Une fois tous les déplacements faits, chacun applique la valeur de la case où il s'est arrêté.
+</li>
+<li>Le ou les joueurs arrivés sur la case de plus forte valeur remportent le Steak en or et restent en jeu.
+</li>
+<li>Le joueur arrivé sur la case de plus faible valeur est éliminé.
+</li>
+<li>En cas d'égalité, seuls les joueurs concernés rejouent un Steak en or, jusqu'à ce qu'un résultat les départage.
+</li></ol>
+<p>Règles spéciales :</p>
+<ul>
+<li>Les cases Crâne font perdre 4 Steaks, sans lancer de dé.
+</li>
+<li>Les cartes Action ne peuvent pas être jouées pendant le Steak en or.
+</li></ul>
+<h2>Fin de partie</h2>
+<p>La partie se termine quand il ne reste plus qu'un joueur : il gagne. Comme chaque fin de phase élimine celui qui a le moins de viande, c'est en accumulant le plus de viande qu'on reste en vie jusqu'au bout.</p></body></html>

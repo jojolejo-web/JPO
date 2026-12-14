@@ -1,0 +1,48 @@
+# Plateau et cases
+
+## Le plateau
+
+- Une île entourée d'océan. Au centre, un **volcan** avec la pioche Action et les 4 emplacements des **cartes face visible**.
+- Autour du volcan, une zone **Mort** (cartes Mort) et une zone **Défausse**.
+- Un **parcours en boucle** fait le tour de l'île. Les Jeeps y roulent dans les deux sens.
+- En bas, dans l'océan, la **frise des tours**.
+
+## Les cases du parcours
+
+| Case | Effet quand un joueur s'y arrête |
+|---|---|
+| Steak (+1, +2, +3) | Le joueur gagne autant de Steaks |
+| Steak (-1, -2) | Le joueur perd autant de Steaks |
+| Départ (D1 à D4) | Le joueur gagne 5 points (seulement s'il s'y arrête, pas en passant dessus) |
+| Crâne | Mini-jeu immédiat : le joueur lance 1 dé ; sous 5, il perd 4 Steaks |
+| Case touchée par un Évènement | L'effet de l'Évènement remplace le bonus ou le malus de la case. Si l'Évènement tombe sur la case d'un joueur, il s'applique aussi à lui. |
+| Case occupée par un autre joueur | Les deux joueurs font un **Affrontement** (voir Viande et affrontements) |
+
+Les couleurs aident à lire le parcours : rose pour les gains, jaune pour les pertes, bleu pour les Départs, noir pour les Crânes. Nombre exact de cases de chaque type : à compter sur le plateau final.
+
+## Activation des cases
+
+- Une case ne s'active que si le joueur s'y **arrête** après un déplacement fait **avec les dés**.
+- Le joueur doit vraiment se déplacer pour activer une case.
+- Les déplacements causés par une carte Action, qui ne font pas avancer le pion case par case, n'activent pas la case.
+- Une case sur laquelle un joueur reste plusieurs tours ne se déclenche pas de nouveau.
+
+## La frise des tours
+
+| Tour | Carte Évènement | Repère |
+|---|---|---|
+| 1 | Non | |
+| 2 | Oui | |
+| 3 | Non | |
+| 4 | Oui | |
+| 5 | Non | Fin de la phase 1 après ce tour |
+| 6 | Oui | |
+| 7 | Non | |
+| 8 | Oui | Fin de la phase 2 après ce tour |
+| 9 | Oui | |
+| 10 | Oui | |
+| 11 | Oui | Fin de partie après ce tour |
+
+La frise a donc 7 emplacements de carte Évènement pour un paquet de 16 cartes : on ne voit qu'une partie des Évènements à chaque partie.
+
+Ce plateau et cette frise sont ceux du jeu physique à 4 joueurs. Dans la version numérique, le plateau (nombre de Départs) et la frise (nombre et longueur des phases) s'adaptent au nombre de joueurs : voir Version numérique.
