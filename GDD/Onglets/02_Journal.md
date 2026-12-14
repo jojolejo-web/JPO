@@ -4,6 +4,9 @@ Chaque décision tranchée, avec sa date et sa raison, de la plus récente à la
 
 | Date | Décision | Raison | Onglet |
 |---|---|---|---|
+| 14/12/2026 | Un déplacement « sans pouvoir être arrêté » (munitions, concurrent) traverse tout : joueurs, cases infranchissables et pions blocage | Le texte de la carte s'applique à la lettre | Cartes Action, Cartes Évènement |
+| 14/12/2026 | La carte « pneu crevé » est gardée, à ajouter dans la version numérique | Elle n'est pas imprimée mais reste utile | Cartes Action |
+| 14/12/2026 | Paquet Action : 38 cartes, dont dodo ×3, voleur ×2, jeep volée ×2 | Compte confirmé par l'équipe | Cartes Action |
 | 14/12/2026 | Les cartes imprimées font référence : textes et nombres d'exemplaires repris des photos (Action : 20 cartes différentes ; Évènement : 9 cartes, 16 exemplaires) | Ce sont les cartes réellement jouées par l'équipe | Cartes Action, Cartes Évènement |
 | 14/12/2026 | L'invasion de dinosaures double les gains et les pertes (elle remplace la migration) ; l'échange de position de la jeep volée active les cases | Textes des cartes imprimées | Cartes Évènement, Cartes Action, Plateau et cases |
 | 14/12/2026 | 10 nouveaux Évènements : 6 de zone (ptérodactyles, pont effondré, geyser, brachiosaure, cimetière, œufs) et 4 ponctuels (panne de radio, ravitaillement, marché noir, nuit noire) ; le geyser active la case d'arrivée, le cimetière fait piocher au hasard | Varier les parties, surtout en modes Chaotique et N'importe quoi | Cartes Évènement, Version numérique |

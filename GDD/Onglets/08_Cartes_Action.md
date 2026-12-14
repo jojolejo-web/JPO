@@ -6,18 +6,18 @@ Trois familles, reconnaissables à l'icône dans les coins : steak, empreintes d
 
 | Texte | Effet | Exemplaires |
 |---|---|---|
-| Vous croisez un dodo. | +1 steak | 3 (à vérifier) |
+| Vous croisez un dodo. | +1 steak | 3 |
 | La chasse aux tricératops est un succès. | +2 steaks | 2 |
 | Vous faites un trou dans un des sacs à viande. | -1 steak au joueur sélectionné | 2 |
 | Vous décidez de faire un régime. | Votre prochain gain de steak est multiplié par 2 | 2 |
-| Votre talent de voleur s'éveille. | Volez 1 steak à un joueur | 3 (à vérifier) |
+| Votre talent de voleur s'éveille. | Volez 1 steak à un joueur | 2 |
 
 ## Cartes Déplacement
 
 | Texte | Effet | Exemplaires |
 |---|---|---|
 | Le moteur de la jeep explose. | Choisissez un joueur qui ne peut pas se déplacer durant ce tour | 2 |
-| Le pneu avant droit de la jeep crève. | Le joueur a -2 sur son prochain lancer | 0 (pas sur les photos) |
+| Le pneu avant droit de la jeep crève. | Le joueur a -2 sur son prochain lancer | 0 (pas imprimée ; à ajouter dans la version numérique) |
 | Oups, mauvais chemin. | Changez la direction du joueur choisi | 2 |
 | Vous avez tous oublié vos munitions. | Tous les joueurs retournent au point de départ le plus proche de leur position, sans pouvoir être arrêtés | 2 |
 | Un tronc bloque le chemin, impossible de passer par-dessus. | Choisissez une case à bloquer pendant un tour (pion blocage) | 2 |
@@ -42,15 +42,13 @@ Trois familles, reconnaissables à l'icône dans les coins : steak, empreintes d
 
 | Famille | Cartes différentes | Exemplaires |
 |---|---|---|
-| Steak | 5 | 12 |
-| Déplacement | 10 imprimées (+ le pneu crevé) | 17 |
+| Steak | 5 | 11 |
+| Déplacement | 10 imprimées (+ le pneu crevé, numérique) | 17 |
 | Pioche | 5 | 10 |
-| **Total** | **20** | **39** |
-
-Le compte donne 39 cartes au lieu de 38 : les piles du dodo, du voleur et de la jeep volée sont difficiles à compter sur les photos (voir Questions ouvertes).
+| **Total** | **20 imprimées** | **38** |
 
 ## Règles précisées par les cartes
 
 - **Jeep volée** : l'échange de position **active les cases** d'arrivée des deux joueurs. C'est une exception à la règle d'activation (voir Plateau et cases).
-- **Munitions oubliées**, **concurrent repéré** : le déplacement ne peut pas être arrêté (ni par un joueur, ni par une case infranchissable ?). Il est fait par une carte, donc la case d'arrivée ne s'active pas, et le Départ ne rapporte pas ses 5 points.
+- **Munitions oubliées**, **concurrent repéré** : rien n'arrête ce déplacement, ni un joueur, ni une case infranchissable (stégosaures, pont effondré), ni un pion blocage. Il est fait par une carte, donc la case d'arrivée ne s'active pas, et le Départ ne rapporte pas ses 5 points.
 - **Trou dans le sac** et **sac trop lourd** visent un joueur choisi, pas forcément soi-même.

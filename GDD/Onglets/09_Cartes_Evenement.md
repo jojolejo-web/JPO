@@ -11,7 +11,7 @@ Posées face cachée sur la frise, retournées quand le pion indicateur de tour 
 
 Exceptions : l'invasion de dinosaures, la panne de radio et la nuit noire sont ponctuelles mais durent un tour de table entier, jusqu'au prochain cran de la frise.
 
-Une **case infranchissable** (troupeau de stégosaures, pont effondré) : un joueur dont le déplacement la traverserait s'arrête sur la case juste avant, qui s'active normalement. Un joueur qui s'y trouve déjà quand elle apparaît est poussé jusqu'à la case libre la plus proche, sans activer la case.
+Une **case infranchissable** (troupeau de stégosaures, pont effondré) : un joueur dont le déplacement la traverserait s'arrête sur la case juste avant, qui s'active normalement. Un joueur qui s'y trouve déjà quand elle apparaît est poussé jusqu'à la case libre la plus proche, sans activer la case. Seuls les déplacements « sans pouvoir être arrêté » des cartes Action (munitions oubliées, concurrent repéré) la traversent.
 
 ## Évènements de zone
 
