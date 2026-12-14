@@ -17,7 +17,7 @@ La migration de dinosaures est ponctuelle mais dure un tour de table entier : to
 |---|---|---|
 | Une coulée de lave se déclare sur les cases …. – …., votre viande risque de brûler. | -4 steaks sur ces cases | Coulée de lave |
 | Un vélociraptor vous vole votre sac de viande pendant la nuit. | -3 steaks sur ces cases | Zone de raptor |
-| Un troupeau de stégosaures bloque le chemin. | Ces cases sont infranchissables | Troupeau de stégosaures |
+| Un troupeau de stégosaures bloque le chemin. | Ces cases sont infranchissables : on s'arrête juste avant ; un joueur déjà dedans est poussé à la case libre la plus proche | Troupeau de stégosaures |
 | Un nid de tricératops est repéré sur les cases …. – …. . | +3 steaks sur ces cases | Bonus de viandes |
 
 ## Évènements ponctuels

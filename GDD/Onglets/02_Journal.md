@@ -4,6 +4,9 @@ Chaque décision tranchée, avec sa date et sa raison, de la plus récente à la
 
 | Date | Décision | Raison | Onglet |
 |---|---|---|---|
+| 14/12/2026 | L'hôte du salon choisit 4, 5 ou 6 chasseurs ; les places sans joueur humain deviennent des bots | L'hôte décide de la taille de la table | Version numérique |
+| 14/12/2026 | Deux Évènements de zone ne se chevauchent jamais | Une case n'a qu'un effet à la fois, plus lisible | Version numérique |
+| 14/12/2026 | Troupeau de stégosaures : on s'arrête juste avant la zone ; un joueur déjà dedans est poussé à la case libre la plus proche, sans activer la case | Personne ne reste bloqué dans une zone infranchissable | Version numérique, Cartes Évènement |
 | 14/12/2026 | Dans un salon, l'hôte règle le niveau de chaque bot ; on peut mélanger les niveaux | Laisser les joueurs régler la difficulté | Version numérique |
 | 14/12/2026 | Sur mobile, un appui déplie la main, un appui sur une carte l'agrandit avec un bouton Jouer | Remplacer le survol de souris | Interface et HUD |
 | 14/12/2026 | Taille des Évènements de zone : raptor 3 cases, lave 4, nid de tricératops 5, stégosaures 10 ; cases côte à côte, jamais sur un Départ | Zones lisibles, qui tiennent dans un tronçon de 12 cases | Version numérique, Cartes Évènement |

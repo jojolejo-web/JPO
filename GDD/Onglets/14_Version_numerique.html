@@ -43,24 +43,28 @@ table{border-collapse:collapse;margin:8px 0}td{border:1px solid #999;padding:4px
 <li>Pendant ce tirage, chaque Évènement de zone reçoit ses cases : une suite de cases <b>côte à côte</b>, placée au hasard sur la boucle.
 </li>
 <li>Une zone ne couvre <b>jamais une case Départ</b>. Comme un tronçon a 12 cases entre deux Départs, toutes les zones y tiennent, même les 10 cases du troupeau.
+</li>
+<li>Deux zones ne se <b>chevauchent jamais</b> : chaque case n'a qu'un effet de zone à la fois.
 </li></ol>
+<h3>Troupeau de stégosaures</h3>
+<ul>
+<li>Un joueur dont le déplacement traverserait la zone <b>s'arrête sur la case juste avant</b>. Cette case s'active normalement.
+</li>
+<li>Un joueur qui se trouve déjà dans la zone quand le troupeau apparaît est <b>poussé jusqu'à la case libre la plus proche</b>. Ce déplacement n'active pas la case (il n'est pas fait avec les dés).
+</li></ul>
 <h2>Partie en ligne</h2>
 <ol>
-<li>Un joueur crée un <b>salon</b> et choisit le mode de jeu.
+<li>Un joueur crée un <b>salon</b> et choisit le mode de jeu et le nombre de chasseurs (4, 5 ou 6).
 </li>
 <li>Le jeu lui donne un <b>code</b>, qu'il partage à ses amis.
 </li>
 <li>Les amis rejoignent le salon avec ce code.
 </li>
-<li>Au lancement, les places vides (jusqu'à 4 chasseurs au minimum) sont prises par des bots.
+<li>Au lancement, les places qui ne sont pas prises par des joueurs humains deviennent des bots.
 </li>
 <li>L'hôte règle le niveau de chaque bot, un par un (Facile ou Normal) : on peut mélanger les niveaux.
 </li></ol>
 <h2>Bots</h2>
 <table><tr><td><b>Niveau</b></td><td><b>Comportement</b></td></tr><tr><td><b>Facile</b></td><td>Joue au hasard.</td></tr><tr><td><b>Normal</b></td><td>Vise le joueur qui a le plus de viande et joue ses meilleures cartes.</td></tr></table>
 <h2>Interface</h2>
-<p>Le HUD, le plateau et la caméra sont décrits dans le sous-onglet Interface et HUD.</p>
-<h2>À définir</h2>
-<ul>
-<li>Nombre de places dans un salon : de 4 à 6, choisi par l'hôte ?
-</li></ul></body></html>
+<p>Le HUD, le plateau et la caméra sont décrits dans le sous-onglet Interface et HUD.</p></body></html>

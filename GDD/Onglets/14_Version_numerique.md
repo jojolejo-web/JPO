@@ -79,13 +79,19 @@ Chaque Évènement de zone a une **taille** fixe : le nombre de cases qu'il touc
 1. Au début de la partie, le jeu tire les cartes Évènement de la partie et les place sur la frise, prêtes à être retournées.
 2. Pendant ce tirage, chaque Évènement de zone reçoit ses cases : une suite de cases **côte à côte**, placée au hasard sur la boucle.
 3. Une zone ne couvre **jamais une case Départ**. Comme un tronçon a 12 cases entre deux Départs, toutes les zones y tiennent, même les 10 cases du troupeau.
+4. Deux zones ne se **chevauchent jamais** : chaque case n'a qu'un effet de zone à la fois.
+
+### Troupeau de stégosaures
+
+- Un joueur dont le déplacement traverserait la zone **s'arrête sur la case juste avant**. Cette case s'active normalement.
+- Un joueur qui se trouve déjà dans la zone quand le troupeau apparaît est **poussé jusqu'à la case libre la plus proche**. Ce déplacement n'active pas la case (il n'est pas fait avec les dés).
 
 ## Partie en ligne
 
-1. Un joueur crée un **salon** et choisit le mode de jeu.
+1. Un joueur crée un **salon** et choisit le mode de jeu et le nombre de chasseurs (4, 5 ou 6).
 2. Le jeu lui donne un **code**, qu'il partage à ses amis.
 3. Les amis rejoignent le salon avec ce code.
-4. Au lancement, les places vides (jusqu'à 4 chasseurs au minimum) sont prises par des bots.
+4. Au lancement, les places qui ne sont pas prises par des joueurs humains deviennent des bots.
 5. L'hôte règle le niveau de chaque bot, un par un (Facile ou Normal) : on peut mélanger les niveaux.
 
 ## Bots
@@ -99,6 +105,3 @@ Chaque Évènement de zone a une **taille** fixe : le nombre de cases qu'il touc
 
 Le HUD, le plateau et la caméra sont décrits dans le sous-onglet Interface et HUD.
 
-## À définir
-
-- Nombre de places dans un salon : de 4 à 6, choisi par l'hôte ?
