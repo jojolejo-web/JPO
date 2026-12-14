@@ -45,7 +45,7 @@ Le mode fixe le nombre d'Évènements retournés à chaque tour de table. Les to
 | **Chaotique** | Un Évènement à chaque tour de table | 1 à 11 | 11 |
 | **N'importe quoi** | Un Évènement à chaque tour, plus un 2ᵉ Évènement un tour sur deux | 1 à 11, et un 2ᵉ aux tours 2, 4, 6, 8, 10 | 16 |
 
-En mode N'importe quoi, la partie utilise tout le paquet de base de 16 cartes Évènement.
+Le paquet compte 38 cartes Évènement : même en mode N'importe quoi, on n'en voit qu'une partie à chaque partie. Le jeu physique se joue seulement en mode Équilibré.
 
 ## Génération du plateau
 

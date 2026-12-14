@@ -4,6 +4,10 @@ Chaque décision tranchée, avec sa date et sa raison, de la plus récente à la
 
 | Date | Décision | Raison | Onglet |
 |---|---|---|---|
+| 14/12/2026 | Le jeu physique se joue seulement en mode Équilibré | La frise n'a que 7 emplacements ; les autres modes sont pour le numérique | Plateau et cases, Version numérique |
+| 14/12/2026 | Une tuile par carte Évènement de zone : 2 tuiles pour les Évènements en 2 exemplaires | Les deux cartes peuvent sortir dans la même phase | Matériel |
+| 14/12/2026 | Jeu physique : les cases d'une zone sont tirées aux dés (1 dé pour le tronçon, 2 dés pour la première case), personne ne choisit | Zones vraiment aléatoires, comme en numérique | Cartes Évènement, Règles du jeu |
+| 14/12/2026 | Exemplaires validés : 22 nouvelles cartes Évènement, paquet de 38 | Proposition acceptée | Cartes Évènement, Matériel |
 | 14/12/2026 | La fiche de règles du jeu physique est réécrite dans l'onglet Règles du jeu | Une fiche à jour avec toutes les décisions du GDD | Règles du jeu |
 | 14/12/2026 | Les zones des Évènements sont tirées au hasard à chaque partie, aussi dans le jeu physique ; les numéros de cases imprimés sur les cartes sont abandonnés | Le plateau et les parties varient | Cartes Évènement |
 | 14/12/2026 | Exemplaires des nouveaux Évènements selon leur impact (2 pour les légers, 1 pour les forts) ; proposition de 22 cartes, soit un paquet de 38 | Les Évènements forts restent rares | Cartes Évènement |

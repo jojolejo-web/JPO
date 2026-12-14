@@ -44,7 +44,7 @@ Les couleurs aident à lire le parcours : rose pour les gains, jaune pour les pe
 | 10 | Oui | |
 | 11 | Oui | Fin de partie après ce tour |
 
-La frise a donc 7 emplacements de carte Évènement pour un paquet de 16 cartes : on ne voit qu'une partie des Évènements à chaque partie.
+La frise a donc 7 emplacements de carte Évènement pour un paquet de 38 cartes : on ne voit qu'une partie des Évènements à chaque partie. Le jeu physique se joue toujours à ce rythme (mode Équilibré) ; les modes Chaotique et N'importe quoi sont réservés à la version numérique.
 
 ## Nouveau plateau physique
 

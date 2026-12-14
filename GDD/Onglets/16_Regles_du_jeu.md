@@ -1,6 +1,6 @@
 # Règles du jeu
 
-La fiche de règles du **jeu physique** (4 joueurs), réécrite à partir des décisions du GDD. Elle remplace la fiche imprimée de 2 pages. Les points marqués « À valider » ne sont pas encore tranchés.
+La fiche de règles du **jeu physique** (4 joueurs), réécrite à partir des décisions du GDD. Elle remplace la fiche imprimée de 2 pages.
 
 ## Histoire
 
@@ -11,11 +11,11 @@ De riches milliardaires larguent quatre chasseurs sur une île infestée de dino
 - 1 plateau de jeu (52 cases, 4 cases Départ)
 - 4 pions Jeep
 - 38 cartes Action
-- Cartes Évènement : 16 de base, plus les nouveaux Évènements (nombre à valider)
+- 38 cartes Évènement
 - 6 cartes Mort
 - 2 dés
 - Jetons viande : 16 Steaks, 16 Entrecôtes, 8 Méga Cuisses de Dino
-- Tuiles spéciales : 3 coulées de lave, 3 zones de raptor, 1 troupeau de stégosaures, 1 bonus de viandes, et 1 tuile pour chacun des 7 nouveaux Évènements de zone
+- Tuiles spéciales : 3 coulées de lave, 3 zones de raptor, 1 troupeau de stégosaures, 1 bonus de viandes, 1 nid de ptérodactyles, 1 œufs de dino, et 2 de chaque : pont effondré, geyser, buffet de brachiosaure, cimetière de dinosaures, rivière en crue
 - 2 pions blocage
 - 1 pion indicateur de tour
 
@@ -53,7 +53,7 @@ Une partie dure 11 tours de table, en 3 phases : tours 1 à 5, 6 à 8, puis 9 à
 - Si une carte Évènement s'y trouve, retournez-la et appliquez-la.
   - **Évènement de zone** : posez sa tuile sur le plateau. Elle reste jusqu'à la fin de la phase.
   - **Évènement ponctuel** : il s'applique une seule fois. L'invasion de dinosaures, la panne de radio, la nuit noire et la grande chasse durent tout le tour de table.
-- Placement d'une tuile (à valider) : le joueur qui a le moins de viande lance 1 dé pour choisir le tronçon (1 à 4 ; relancez sur 5 ou 6), puis pose la tuile où il veut dans ce tronçon, sans couvrir de Départ ni une autre tuile.
+- **Placement d'une tuile** : lancez 1 dé pour le tronçon (1 à 4 donne D1 à D4 ; relancez sur 5 ou 6), puis 2 dés : la zone commence sur la case qui porte ce numéro après le Départ du tronçon, dans le sens horaire. Si elle déborde sur le Départ suivant, reculez-la ; si elle chevauche une autre tuile, relancez.
 
 ## Les cases
 
