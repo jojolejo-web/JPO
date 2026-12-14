@@ -26,6 +26,7 @@ Les couleurs aident à lire le parcours : rose pour les gains, jaune pour les pe
 - Le joueur doit vraiment se déplacer pour activer une case.
 - Les déplacements causés par une carte Action, qui ne font pas avancer le pion case par case, n'activent pas la case.
 - Une case sur laquelle un joueur reste plusieurs tours ne se déclenche pas de nouveau.
+- Exceptions écrites sur les cartes : la carte Action « jeep volée » (échange de position) et l'Évènement « geyser » activent la case d'arrivée.
 
 ## La frise des tours
 

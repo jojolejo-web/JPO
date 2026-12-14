@@ -75,16 +75,24 @@ Chaque Évènement de zone a une **taille** fixe : le nombre de cases qu'il touc
 | Coulée de lave | 4 cases | -4 steaks |
 | Nid de tricératops | 5 cases | +3 steaks |
 | Troupeau de stégosaures | 10 cases | Infranchissables |
+| Nid de ptérodactyles | 4 cases | Recul de 5 cases |
+| Pont effondré | 2 cases | Infranchissables |
+| Geyser | 3 cases | Avance de 4 cases |
+| Buffet de brachiosaure | 4 cases | +2 steaks |
+| Cimetière de dinosaures | 3 cases | Pioche 1 carte au hasard |
+| Œufs de dino | 2 cases | +4 steaks |
+
+Le détail de chaque Évènement est dans Cartes Évènement.
 
 1. Au début de la partie, le jeu tire les cartes Évènement de la partie et les place sur la frise, prêtes à être retournées.
 2. Pendant ce tirage, chaque Évènement de zone reçoit ses cases : une suite de cases **côte à côte**, placée au hasard sur la boucle.
 3. Une zone ne couvre **jamais une case Départ**. Comme un tronçon a 12 cases entre deux Départs, toutes les zones y tiennent, même les 10 cases du troupeau.
 4. Deux zones ne se **chevauchent jamais** : chaque case n'a qu'un effet de zone à la fois.
 
-### Troupeau de stégosaures
+### Cases infranchissables (troupeau de stégosaures, pont effondré)
 
 - Un joueur dont le déplacement traverserait la zone **s'arrête sur la case juste avant**. Cette case s'active normalement.
-- Un joueur qui se trouve déjà dans la zone quand le troupeau apparaît est **poussé jusqu'à la case libre la plus proche**. Ce déplacement n'active pas la case (il n'est pas fait avec les dés).
+- Un joueur qui se trouve déjà dans la zone quand elle apparaît est **poussé jusqu'à la case libre la plus proche**. Ce déplacement n'active pas la case (il n'est pas fait avec les dés).
 
 ## Partie en ligne
 
