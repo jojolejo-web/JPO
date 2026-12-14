@@ -16,6 +16,7 @@
     "Direction_artistique": null,
     "Version_numerique": null,
     "Interface_HUD": "Version_numerique",
+    "Regles_du_jeu": null,
     "Questions": null
   }
 }
