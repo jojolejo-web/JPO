@@ -32,6 +32,6 @@ La migration de dinosaures est ponctuelle mais dure un tour de table entier : to
 
 9 cartes différentes sont écrites, pour un paquet de base de 16 cartes. À compléter : nombre d'exemplaires, cases touchées par chaque exemplaire.
 
-Dans la version numérique, chaque Évènement de zone a une taille fixe, et ses cases sont tirées au hasard en début de partie (voir Version numérique).
+Dans la version numérique, chaque Évènement de zone a une taille fixe (raptor 3 cases, lave 4, nid 5, stégosaures 10), et ses cases, côte à côte, sont tirées au hasard en début de partie (voir Version numérique).
 
 Le texte des cartes de zone dit encore « pendant ce tour » (nid de tricératops) : à corriger en « jusqu'à la fin de la phase ».

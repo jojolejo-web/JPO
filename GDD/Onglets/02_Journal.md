@@ -4,6 +4,9 @@ Chaque décision tranchée, avec sa date et sa raison, de la plus récente à la
 
 | Date | Décision | Raison | Onglet |
 |---|---|---|---|
+| 14/12/2026 | Dans un salon, l'hôte règle le niveau de chaque bot ; on peut mélanger les niveaux | Laisser les joueurs régler la difficulté | Version numérique |
+| 14/12/2026 | Sur mobile, un appui déplie la main, un appui sur une carte l'agrandit avec un bouton Jouer | Remplacer le survol de souris | Interface et HUD |
+| 14/12/2026 | Taille des Évènements de zone : raptor 3 cases, lave 4, nid de tricératops 5, stégosaures 10 ; cases côte à côte, jamais sur un Départ | Zones lisibles, qui tiennent dans un tronçon de 12 cases | Version numérique, Cartes Évènement |
 | 14/12/2026 | HUD : main en bas à moitié cachée, viande en bas à gauche, classement en haut à droite, pioche réduite en haut ; plateau explorable avec éléments diégétiques et caméra animée | Garder l'écran lisible et mettre le plateau en avant | Interface et HUD |
 | 14/12/2026 | Partie en ligne par salon avec code ; les places vides sont prises par des bots | Simple à mettre en place, et facile de jouer entre amis | Version numérique |
 | 14/12/2026 | Bots à 2 niveaux : Facile (au hasard) et Normal (vise le meneur, joue ses meilleures cartes) | Assez pour compléter les tables sans trop de développement | Version numérique |

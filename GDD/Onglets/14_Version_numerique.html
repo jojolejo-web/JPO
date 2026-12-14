@@ -35,13 +35,15 @@ table{border-collapse:collapse;margin:8px 0}td{border:1px solid #999;padding:4px
 <li>Pertes : -1 + Crâne (-2) - 1 - 1 = <b>-5</b>
 </li></ul>
 <h2>Évènements de zone</h2>
-<p>Chaque Évènement de zone (coulée de lave, raptor, troupeau de stégosaures, nid de tricératops) a une <b>taille</b> fixe : le nombre de cases qu'il touche.</p>
+<p>Chaque Évènement de zone a une <b>taille</b> fixe : le nombre de cases qu'il touche.</p>
+<table><tr><td><b>Évènement</b></td><td><b>Taille</b></td><td><b>Effet sur ces cases</b></td></tr><tr><td>Zone de raptor</td><td>3 cases</td><td>-3 steaks</td></tr><tr><td>Coulée de lave</td><td>4 cases</td><td>-4 steaks</td></tr><tr><td>Nid de tricératops</td><td>5 cases</td><td>+3 steaks</td></tr><tr><td>Troupeau de stégosaures</td><td>10 cases</td><td>Infranchissables</td></tr></table>
 <ol>
 <li>Au début de la partie, le jeu tire les cartes Évènement de la partie et les place sur la frise, prêtes à être retournées.
 </li>
-<li>Pendant ce tirage, chaque Évènement de zone reçoit ses cases, choisies au hasard sur le plateau.
+<li>Pendant ce tirage, chaque Évènement de zone reçoit ses cases : une suite de cases <b>côte à côte</b>, placée au hasard sur la boucle.
+</li>
+<li>Une zone ne couvre <b>jamais une case Départ</b>. Comme un tronçon a 12 cases entre deux Départs, toutes les zones y tiennent, même les 10 cases du troupeau.
 </li></ol>
-<p>La taille de chaque Évènement est à fixer (voir Questions ouvertes).</p>
 <h2>Partie en ligne</h2>
 <ol>
 <li>Un joueur crée un <b>salon</b> et choisit le mode de jeu.
@@ -51,6 +53,8 @@ table{border-collapse:collapse;margin:8px 0}td{border:1px solid #999;padding:4px
 <li>Les amis rejoignent le salon avec ce code.
 </li>
 <li>Au lancement, les places vides (jusqu'à 4 chasseurs au minimum) sont prises par des bots.
+</li>
+<li>L'hôte règle le niveau de chaque bot, un par un (Facile ou Normal) : on peut mélanger les niveaux.
 </li></ol>
 <h2>Bots</h2>
 <table><tr><td><b>Niveau</b></td><td><b>Comportement</b></td></tr><tr><td><b>Facile</b></td><td>Joue au hasard.</td></tr><tr><td><b>Normal</b></td><td>Vise le joueur qui a le plus de viande et joue ses meilleures cartes.</td></tr></table>
@@ -58,7 +62,5 @@ table{border-collapse:collapse;margin:8px 0}td{border:1px solid #999;padding:4px
 <p>Le HUD, le plateau et la caméra sont décrits dans le sous-onglet Interface et HUD.</p>
 <h2>À définir</h2>
 <ul>
-<li>Contrôles tactiles sur mobile.
-</li>
-<li>Nombre de places maximum dans un salon (6) et choix du niveau des bots.
+<li>Nombre de places dans un salon : de 4 à 6, choisi par l'hôte ?
 </li></ul></body></html>

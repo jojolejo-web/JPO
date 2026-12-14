@@ -11,7 +11,7 @@ Version numérique : ce que le joueur voit à l'écran pendant une partie. Le pl
 | En haut à droite | Le **classement** de la partie : chaque joueur, sa viande, et s'il est éliminé. |
 | En haut, au milieu ou à gauche | La **pioche** Action et les **4 cartes face visible**, en petit pour ne pas gêner. On peut les agrandir pour mieux les voir. |
 
-Sur mobile, le survol de la souris est remplacé par un appui (à définir).
+Sur mobile, il n'y a pas de survol : un **appui sur la main** la déplie, et un appui sur une carte l'agrandit avec un bouton **Jouer**.
 
 ## Le plateau
 
