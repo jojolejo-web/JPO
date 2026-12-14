@@ -4,6 +4,9 @@ Chaque décision tranchée, avec sa date et sa raison, de la plus récente à la
 
 | Date | Décision | Raison | Onglet |
 |---|---|---|---|
+| 14/12/2026 | Le plateau physique est redessiné : 4 tronçons (Départ + 12 cases), avec les mêmes règles que la version numérique | Les deux versions jouent sur les mêmes bases | Plateau et cases |
+| 14/12/2026 | Sens de jeu à 5 joueurs : les 3 plus petits résultats en sens horaire, les 2 autres en antihoraire | Pas de choix à faire, plus rapide en ligne | Mise en place et tour de jeu |
+| 14/12/2026 | Le paquet Évènement doit être enrichi de nombreux nouveaux Évènements | 9 Évènements différents ne suffisent pas à varier les parties | Cartes Évènement |
 | 14/12/2026 | L'hôte du salon choisit 4, 5 ou 6 chasseurs ; les places sans joueur humain deviennent des bots | L'hôte décide de la taille de la table | Version numérique |
 | 14/12/2026 | Deux Évènements de zone ne se chevauchent jamais | Une case n'a qu'un effet à la fois, plus lisible | Version numérique |
 | 14/12/2026 | Troupeau de stégosaures : on s'arrête juste avant la zone ; un joueur déjà dedans est poussé à la case libre la plus proche, sans activer la case | Personne ne reste bloqué dans une zone infranchissable | Version numérique, Cartes Évènement |

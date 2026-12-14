@@ -1,6 +1,6 @@
 # Cartes Action
 
-Trois familles, reconnaissables à l'icône dans les coins : steak, empreintes de pas ou cartes. 21 cartes différentes sont écrites ; le nombre d'exemplaires de chacune est à fixer pour arriver à 38 cartes.
+Trois familles, reconnaissables à l'icône dans les coins : steak, empreintes de pas ou cartes. 21 cartes différentes sont écrites ici. L'équipe a déjà les 38 cartes du paquet : la liste complète, avec le nombre d'exemplaires de chacune, sera reportée ici dès réception.
 
 ## Cartes Steak
 

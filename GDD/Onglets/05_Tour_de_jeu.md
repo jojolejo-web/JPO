@@ -6,7 +6,7 @@
 2. Donnez 1 **Steak** à chaque joueur.
 3. Placez la pioche Action sur le plateau et retournez 4 cartes sur les emplacements prévus : ce sont les **cartes face visible**.
 4. Chaque joueur lance un dé pour choisir sa **case Départ** : le résultat le plus faible prend D1, le plus élevé prend D4. En cas d'égalité, on relance.
-5. Chaque joueur pose sa Jeep dans son **sens de jeu** : la moitié des joueurs qui ont fait les plus petits résultats roule dans le sens horaire, les autres dans le sens antihoraire. À nombre impair de joueurs, le joueur du milieu choisit son sens.
+5. Chaque joueur pose sa Jeep dans son **sens de jeu** : la moitié des joueurs qui ont fait les plus petits résultats roule dans le sens horaire, les autres dans le sens antihoraire. À 5 joueurs, les 3 plus petits résultats roulent dans le sens horaire et les 2 autres dans le sens antihoraire.
 6. Mélangez les cartes **Évènement** et posez-les face cachée sur les cases prévues de la **frise**.
 7. Gardez les cartes **Mort** à part.
 8. Le joueur placé sur D1 commence. Les joueurs jouent ensuite dans le sens horaire autour de la table.

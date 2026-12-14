@@ -30,7 +30,7 @@ La migration de dinosaures est ponctuelle mais dure un tour de table entier : to
 | C'est l'heure de l'apéro, il est temps de décompresser. | Tous les joueurs piochent 1 carte |
 | Un avion s'écrase au centre de l'île, du nouvel équipement est disponible. | Défaussez et remplacez les 4 cartes face visible |
 
-9 cartes différentes sont écrites, pour un paquet de base de 16 cartes. À compléter : nombre d'exemplaires, cases touchées par chaque exemplaire.
+9 cartes différentes sont écrites, pour un paquet de base de 16 cartes. **Beaucoup de nouveaux Évènements sont à écrire** : de zone et ponctuels, pour varier les parties (surtout en modes Chaotique et N'importe quoi).
 
 Dans la version numérique, chaque Évènement de zone a une taille fixe (raptor 3 cases, lave 4, nid 5, stégosaures 10), et ses cases, côte à côte, sont tirées au hasard en début de partie (voir Version numérique).
 

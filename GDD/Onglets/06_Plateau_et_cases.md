@@ -45,4 +45,19 @@ Les couleurs aident à lire le parcours : rose pour les gains, jaune pour les pe
 
 La frise a donc 7 emplacements de carte Évènement pour un paquet de 16 cartes : on ne voit qu'une partie des Évènements à chaque partie.
 
-Ce plateau et cette frise sont ceux du jeu physique à 4 joueurs. Dans la version numérique, le plateau est généré selon le nombre de joueurs, et le rythme des Évènements dépend du mode de jeu : voir Version numérique.
+## Nouveau plateau physique
+
+Le plateau physique sera **redessiné** avec les règles de la version numérique : 4 tronçons, chacun fait d'une case Départ suivie de 12 cases, soit une boucle de 52 cases. Dans chaque tronçon, les gains font +12, les pertes -5 (une case Crâne compte -2), et il y a au plus une case +3 (voir Version numérique).
+
+Proposition de tronçons, tirés selon ces règles, avec une case Crâne par tronçon (à valider) :
+
+| Départ | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| D1 | +3 | +1 | +1 | +2 | +1 | +1 | +1 | +1 | Crâne | -1 | -2 | +1 |
+| D2 | +1 | +1 | Crâne | -1 | +1 | -1 | +1 | +1 | -1 | +3 | +2 | +2 |
+| D3 | -1 | +1 | +1 | -1 | +2 | -1 | +2 | +1 | +1 | +3 | +1 | Crâne |
+| D4 | +2 | +1 | +2 | +1 | Crâne | +2 | -1 | +2 | +1 | -1 | +1 | -1 |
+
+Les cases se lisent dans le sens horaire, du Départ vers le Départ suivant.
+
+Le plateau et la frise décrits plus haut sont ceux du prototype physique actuel. Dans la version numérique, le plateau est généré selon le nombre de joueurs, et le rythme des Évènements dépend du mode de jeu : voir Version numérique.
