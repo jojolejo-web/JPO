@@ -4,6 +4,9 @@ Chaque décision tranchée, avec sa date et sa raison, de la plus récente à la
 
 | Date | Décision | Raison | Onglet |
 |---|---|---|---|
+| 15/12/2026 | Pas de planning semaine par semaine : un ordre de travail en 6 étapes, jusqu'au rendu du 31/01/2027 | L'équipe préfère un ordre des choses à faire | Production |
+| 15/12/2026 | Une grande partie des visuels 2D est refaite, le reste amélioré ; liste des éléments 2D ajoutée, à répartir dans le groupe | Améliorer la qualité visuelle | Production |
+| 15/12/2026 | Le jeu numérique est exporté pour le web depuis Unity | Jouable dans un navigateur | Production, Version numérique |
 | 15/12/2026 | Relecture complète du GDD : plateau toujours décrit comme 1 Départ + 12 cases de jeu par joueur (52, 65, 78 cases) ; paquet Évènement de 38 partout ; ordre de jeu par Départs en numérique ; consignes 3D ajoutées dans Production | Les Claude de l'équipe trouvaient des informations floues ou contradictoires | Tous |
 | 15/12/2026 | Pneu crevé : 2 exemplaires dans la version numérique (paquet Action de 40) ; le physique reste à 38 | Carte gardée pour le numérique | Cartes Action |
 | 15/12/2026 | Fin de tour de table : plan orbital autour de l'île, frise affichée, son pion avance, la carte Évènement se retourne, animation, puis le tour reprend à D1 | Déroulé clair pour l'intégration | Interface et HUD |

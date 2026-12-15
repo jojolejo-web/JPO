@@ -5,9 +5,9 @@ Les points qui restent à trancher, classés par urgence. Une fois tranchée, un
 | ☐ | Question | Onglet concerné |
 |---|---|---|
 | ☐ | **Inspiration Destin** : quels points précis du jeu vidéo Destin reprend-on (plateau, caméra, animations, interface, ambiance) ? | Vision |
-| ☐ | **Technologie réseau** : quelle solution pour le jeu en ligne sur navigateur (par exemple Unity Netcode avec Relay et Lobby, ou Photon) ? | Production |
-| ☐ | **3D non attribuée** : qui fait les tuiles d'Évènements, la viande, les dinosaures, et les objets d'Évènements ? | Production |
-| ☐ | **2D et son** : qui fait les faces des cartes, l'interface (HUD, menus, frise des tours) et les sons ? | Production |
-| ☐ | **Planning** : valider le planning semaine par semaine | Production |
+| ☐ | **Technologie réseau** : l'export web de Unity est décidé ; il faut encore un service pour relier les joueurs en ligne. Proposition : Unity Netcode avec Relay (outils de Unity, code de salon fourni, marche dans le navigateur). À trancher avant l'étape 4. | Production |
+| ☐ | **3D restante** : répartir les tuiles d'Évènements, la viande, les dinosaures et les objets d'Évènements (message envoyé au groupe) | Production |
+| ☐ | **2D** : répartir les visuels 2D à refaire (message envoyé au groupe) | Production |
+| ☐ | **Son** : qui fait ou choisit les musiques et les bruitages ? | Production |
 | ☐ | **Durée d'une partie** en minutes : à mesurer en test | Sommaire |
 | ☐ | **Équilibrage** : à vérifier en test (valeur des cases, Crâne à -3, force des Évènements et des cartes Mort) | Plateau et cases, Cartes |

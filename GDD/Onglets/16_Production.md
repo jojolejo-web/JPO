@@ -59,14 +59,14 @@ La version 1 est une partie **en ligne** complète, jouable dans un navigateur.
 | **Jeep** | Un modèle, en 6 couleurs, à la taille d'une case : plusieurs Jeeps s'entassent sur une case, ou s'y mettent à moitié | Luffy |
 | **Marqueurs J1 à J6** | Au-dessus de chaque Jeep | Luffy |
 | **Pion blocage** | Un tronc couché sur le chemin | Luffy |
-| Tuiles des Évènements de zone | 11 tuiles : lave, raptor, stégosaures, nid de tricératops, ptérodactyles, pont effondré, geyser, brachiosaure, cimetière, œufs, rivière en crue | Pas encore attribué |
-| Viande | Steak, Entrecôte, Méga Cuisse de Dino | Pas encore attribué |
-| Dinosaures | Vélociraptor, stégosaure, ptérodactyle, brachiosaure, tricératops, T-rex, dodo | Pas encore attribué |
-| Objets d'Évènements | Avion écrasé, hélicoptère, radio, caisse de ravitaillement, étal du marchand | Pas encore attribué |
+| Tuiles des Évènements de zone | 11 tuiles, posées sur les cases touchées : coulée de lave (4 cases), zone de raptor (3), troupeau de stégosaures (10), nid de tricératops (5), nid de ptérodactyles (4), pont effondré (2), geyser (3), buffet de brachiosaure (4), cimetière de dinosaures (3), œufs de dino (2), rivière en crue (3) | À répartir |
+| Viande | Steak, Entrecôte, Méga Cuisse de Dino, pour les animations de gain et de perte | À répartir |
+| Dinosaures | Vélociraptor, stégosaure, ptérodactyle, brachiosaure, tricératops, T-rex, dodo | À répartir |
+| Objets d'Évènements et de cartes | Avion écrasé, hélicoptère, radio, caisse de ravitaillement, étal du marchand | À répartir |
 
 La frise des tours et son pion ne sont pas en 3D : ils sont dans le HUD (voir Interface et HUD).
 
-Ordre conseillé : cases, chemin, Jeep, marqueurs, dés et matériel de cartes d'abord, pour tester une partie dès la semaine 1, même avec des formes simples.
+Ordre conseillé : cases, chemin, Jeep, marqueurs, dés et matériel de cartes d'abord, pour tester une partie dès l'étape 1 de l'ordre de travail, même avec des formes simples.
 
 ## Consignes 3D communes
 
@@ -80,26 +80,44 @@ Ordre conseillé : cases, chemin, Jeep, marqueurs, dés et matériel de cartes d
 | Textures | PNG, 1024 px au maximum |
 | Rangement | Dans le projet Unity, dossier Assets/Models, avec un dossier par personne : Cases (Jojo), Ile (LW), Pions (Luffy) |
 
-## Planning
+## Éléments 2D
 
-Proposition semaine par semaine, **à valider**.
+L'équipe refait une grande partie des visuels 2D, et améliore ceux qu'elle garde.
 
-| Semaine | Dates | Objectif | Terminé quand… |
-|---|---|---|---|
-| 1 | 15 au 21/12 | Socle : plateau généré, Jeeps, lancer de dés, déplacement, effets des cases | Une Jeep fait le tour du plateau et gagne ou perd de la viande |
-| 2 | 22/12 au 03/01 (vacances) | Cartes Action, main du joueur, pioche et cartes face visible, affrontements | On peut jouer une carte Action et faire un affrontement |
-| 3 | 04 au 10/01 | Frise, Évènements, phases, élimination, Steak en or, cartes Mort | Une partie complète se joue en local, du tour 1 à la fin |
-| 4 | 11 au 17/01 | Réseau : salon avec code, synchronisation de la partie | 2 joueurs sur 2 navigateurs jouent la même partie |
-| 5 | 18 au 24/01 | Bots Facile et Normal, build web, premiers tests complets | Une partie en ligne à 4 (humains et bots) va jusqu'au bout |
-| 6 | 25 au 31/01 | Corrections, équilibrage, animations, rendu | La version rendue tourne sans blocage |
+| Élément | Détail | Qui |
+|---|---|---|
+| Dos des cartes | Action, Évènement, Mort : à reprendre à partir des dos imprimés | À répartir |
+| Faces Action | 21 cartes différentes (les 20 imprimées et le pneu crevé) | À répartir |
+| Faces Évènement | 23 cartes différentes (9 imprimées, 14 nouvelles) | À répartir |
+| Faces Mort | 6 cartes | À répartir |
+| Icônes des familles Action | Steak, empreintes de pas, cartes | À répartir |
+| Textures des cases | Symboles de valeur (+1, +2, +3, -1, -2), crâne, flèche du Départ, numéros D1 à D6 | À répartir |
+| HUD | Cadre de la main, compteur de viande, effets en cours, sens de jeu, classement, pioche et cartes face visible | À répartir |
+| Icônes de viande | Steak, Entrecôte, Méga Cuisse de Dino | À répartir |
+| Frise des tours | Tours 1 à 11, 3 phases, fins de phase, emplacements des cartes Évènement, pion du tour en cours | À répartir |
+| Marqueurs J1 à J6 | Les numéros et les couleurs des joueurs, sur les marqueurs des Jeeps | À répartir |
+| Écrans | Titre avec le logo, créer ou rejoindre un salon avec code, réglage des bots, fin de partie | À répartir |
+| Annonces | Fin de phase, élimination, Steak en or, affrontement, victoire | À répartir |
+| Jeu physique | Plateau redessiné (52 cases), 22 nouvelles cartes Évènement, 16 cartes Évènement sans numéros de cases, 12 nouvelles tuiles, mise en page de la fiche de règles | À répartir |
 
-Les graphismes avancent en parallèle : éléments provisoires d'abord (formes simples), remplacés au fil des semaines.
+## Ordre de travail
+
+Pas de planning semaine par semaine : l'équipe suit cet ordre, jusqu'au rendu du 31/01/2027.
+
+1. **Socle** : l'île et son chemin, les cases posées par le jeu avec leurs valeurs, les Jeeps, les dés 3D, le déplacement et l'effet des cases. Premier export web pour vérifier.
+2. **Cartes Action** : main du joueur, pioche et cartes face visible, effets des cartes, affrontements.
+3. **Tour de table** : frise, Évènements et leurs zones, phases, élimination, Steak en or, cartes Mort. Une partie complète se joue alors sur un seul ordinateur.
+4. **En ligne** : salon avec code, la même partie sur plusieurs navigateurs.
+5. **Bots** Facile et Normal.
+6. **Finitions** : visuels définitifs, animations, sons, corrections et équilibrage.
+
+Les graphismes avancent en parallèle : éléments provisoires d'abord (formes simples), remplacés au fur et à mesure.
 
 ## Risques
 
 | Risque | Ce qu'on fait |
 |---|---|
-| Le réseau prend plus de temps que prévu | Garder une partie locale jouable (semaine 3) comme version de secours |
-| Les vacances ralentissent la semaine 2 | Objectif réduit sur cette période |
+| Le réseau prend plus de temps que prévu | Garder une partie jouable sur un seul ordinateur (étape 3) comme version de secours |
+| Les vacances ralentissent le travail | Avancer d'abord sur le socle et les formes simples |
 | Trop de cartes à coder | Coder d'abord les effets communs (gagner ou perdre des steaks, déplacer, piocher), puis les cartes particulières |
-| Le build web est lent ou instable | Faire un premier build web dès la semaine 1 pour vérifier |
+| L'export web est lent ou instable | Faire un premier export web dès l'étape 1 pour vérifier |
