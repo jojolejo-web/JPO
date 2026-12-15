@@ -20,9 +20,12 @@ Le dossier `LW/` est le dossier de travail de LW. Il est à part pour ne pas emp
 
 | Chemin | Contenu |
 |---|---|
-| `Maquettes/Ile_maquette.blend` | La maquette (Blender 5.2). Collection `Ile_4J_v2` = version actuelle ; `Ile_4J_v1` = première version, masquée |
+| `Maquettes/Ile_maquette.blend` | La maquette (enregistrée avec Blender 5.3). Collection `Ile_4J_v3` = version actuelle ; `Ile_4J_v2` et `Ile_4J_v1` = anciennes versions, désactivées |
 | `Maquettes/captures/v1/` | Captures de la v1 |
-| `Maquettes/captures/v2/` | Captures de la v2 (la version actuelle) |
+| `Maquettes/captures/v2/` | Captures de la v2 |
+| `Maquettes/captures/v3/` | Captures de la v3 (la version actuelle) |
+| `Maquettes/scripts/` | Scripts de la v3 : `ile_v3.py` (génère l'île) et `captures_v3.py` (captures) |
+| `Maquettes/v3_conception.md`, `Maquettes/v3_plan.md` | Conception validée et plan de la v3 |
 | `NOTE_REPRISE_MAQUETTE_ILE.md` | Cette note |
 
 Le fichier `circuit.blend` de départ (3 circuits plats pour 4, 5 et 6 joueurs) n'est pas dans le dépôt. Il est resté dans les Téléchargements du premier ordinateur. La maquette n'en a plus besoin : les chemins ont été retracés.
@@ -47,7 +50,8 @@ Le fichier `circuit.blend` de départ (3 circuits plats pour 4, 5 et 6 joueurs) 
 |---|---|
 | Volcan | Au centre de l'île (c'est aussi dans le GDD) |
 | Chemins | De nouvelles boucles, tracées pour l'île. Chacune a la taille qui lui faut pour son nombre de cases, avec du dénivelé par endroits |
-| Espacement | Les cases sont **collées** : un emplacement tous les 4 m |
+| Espacement | v2 : cases collées. **v3 (15/12/2026) : les cases sont espacées**, avec environ 8 m de chemin entre deux cases, pour que le chemin parcoure l'île et que les Jeeps roulent davantage |
+| Île v3 | Une île « à la Tahiti » : lagon turquoise et barrière de corail, motu, crêtes vertes, collines, falaise avec cascade, sable noir au nord. Voir `Maquettes/v3_conception.md` |
 | Relief du chemin | Le chemin monte et descend doucement, avec une pente de 10 % au plus. Le sol est plat de chaque côté |
 | Petite île | Au sud de la grande île, sans pont ni ponton |
 | Rivière | Une rivière descend du volcan jusqu'à la mer et passe **sous un pont**, avec **une case sur le pont**. Le pont est plus large que la case pour qu'on le voie bien |
@@ -55,7 +59,50 @@ Le fichier `circuit.blend` de départ (3 circuits plats pour 4, 5 et 6 joueurs) 
 | Ambiance (après la v1) | « Bien plus grandiose » : on doit sentir qu'on est sur une vraie île, et pas seulement sur un plateau de jeu. Plus de dénivelé, plus de vie. Les cases doivent paraître petites face à l'île |
 | Taille des cases | Gardée à 2,3 × 4 m, comme dans le GDD. C'est le reste de l'île qui a grandi |
 
-## État actuel : la v2 (île à 4 joueurs)
+## État actuel : la v4 (île à 4 joueurs, plus de relief)
+
+La v4 garde le plan de la v3, avec beaucoup plus de relief. Elle est générée par `Maquettes/scripts/ile_v4.py` dans la collection `Ile_4J_v4`. Les images de présentation se refont avec `scripts/presentation_v4.py` et vont dans `captures/v4/presentation/`. La v3 reste dans le fichier, désactivée. Ses emplacements ont le préfixe `v3_`.
+
+| Élément | v4 |
+|---|---|
+| Volcan | 118 m (92 m en v3) |
+| Collines | 7 collines, jusqu'à 55 m de haut |
+| Crêtes | Jusqu'à 55 m |
+| Basses terres | Ondulées par des collines |
+| Plateau ouest | À 21 m |
+| Chemin | 630 m, environ 8 m entre deux cases. Altitude de 2,5 à 19,3 m, pente de 9,5 % au plus. Le terrain est remodelé jusqu'à 27 m autour du chemin pour suivre ses montées et descentes |
+| Pont | Sur l'emplacement 41, à 17 m d'altitude, au-dessus d'une gorge |
+| Cascades | Ouest : environ 13 m de chute. Est : environ 28 m, de la falaise jusqu'à la mer |
+| Zones de dés | `Zone_des_1` à `Zone_des_4`, près des emplacements 8, 22, 35 et 44 |
+
+## Ancienne version : la v3 (île à 4 joueurs)
+
+La v3 est faite **par script** : `Maquettes/scripts/ile_v3.py` reconstruit toute la collection `Ile_4J_v3` à chaque lancement. Pour retoucher l'île, modifie le script et relance-le, au lieu de modifier le `.blend` à la main. Les captures se refont avec `Maquettes/scripts/captures_v3.py` et vont dans `Maquettes/captures/v3/`.
+
+Lancement, avec Blender en version Microsoft Store :
+
+`%LOCALAPPDATA%\Microsoft\WindowsApps\BlenderFoundation.Blender_ppwjx1n5r4v9t\blender-launcher.exe -b Ile_maquette.blend --python scripts/ile_v3.py -- journal.txt`
+
+| Élément | Détail |
+|---|---|
+| Île | Environ 330 × 270 m, centrée sur le volcan |
+| Chemin | 52 emplacements sur une boucle de 625 m, soit 12 m d'un centre de case à l'autre et environ 8 m de chemin entre deux cases. Altitude de 1,7 à 13,4 m, pente de 9,5 % au plus |
+| Parcours | Dans le sens horaire, depuis le Départ 1 au nord : basses terres au nord, col entre deux collines à l'est, vallée qui descend vers le sud-est, plage le long du lagon au sud, montée sur le plateau à l'ouest, bord de la falaise et pont sur la rivière juste avant la cascade (`Emplacement_41_Pont`), puis flanc du volcan au nord-ouest |
+| Emplacements | `Emplacement_01_D1` à `Emplacement_52`. Départs sur les emplacements 1, 14, 27 et 40. Propriété `emplacement` |
+| Zones de dés | `Zone_des_1` à `Zone_des_4`, des clairières plates à côté des emplacements 7, 20, 33 et 45 |
+| Relief | Volcan de 92 m, large à la base, avec cratère de lave, 2 coulées et un panache de fumée. 3 crêtes vertes en lame. Collines à l'est. Plateau à l'ouest qui finit en falaise |
+| Eau | Rivière du volcan avec une cascade d'environ 8 m au bord de la falaise ouest. Seconde cascade d'environ 15 m sur la falaise de la côte est. Lagon turquoise, barrière de corail avec 2 passes, mer profonde |
+| Petite île | Un motu sur le récif, au sud-est, avec des cocotiers et le matériel de cartes provisoire |
+| Végétation | Environ 1 800 éléments, répartis par zone : cocotiers penchés sur la côte, jungle par bosquets avec des clairières, herbes et fougères sur les crêtes, roche nue en haut du volcan |
+| Anciennes versions | La v1 et la v2 sont toujours dans le fichier, désactivées. Leurs emplacements, zones et objets provisoires ont le préfixe `v1_` ou `v2_` |
+
+## Limites connues de la v3
+
+- La cascade ouest ne fait qu'environ 8 m. La pente de 10 % au plus limite la hauteur du plateau, que le chemin doit rejoindre depuis la plage.
+- Au nord-ouest, le chemin passe dans une tranchée d'environ 6 m creusée dans le flanc du volcan.
+- Les formes restent très simples : pas de vrais modèles d'arbres, pas d'export FBX.
+
+## Ancienne version : la v2 (île à 4 joueurs)
 
 Le style est très low poly, juste pour avoir une idée. Les couleurs sont en aplats.
 
