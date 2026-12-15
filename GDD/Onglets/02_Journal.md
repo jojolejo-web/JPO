@@ -4,6 +4,11 @@ Chaque décision tranchée, avec sa date et sa raison, de la plus récente à la
 
 | Date | Décision | Raison | Onglet |
 |---|---|---|---|
+| 15/12/2026 | Nouveau sous-onglet Cartes à l'écran : pour chaque carte Action, Évènement et Mort, le choix demandé au joueur et l'effet à l'écran | Albert en a besoin pour programmer les cartes | Cartes à l'écran |
+| 15/12/2026 | Cartes : sac trop lourd à l'aveugle ; échanges entre deux joueurs au choix, soi compris ; 6ᵉ vitesse et terrain dégagé sur soi, pneu crevé et marche arrière sur un joueur choisi ; tronc sur une case libre jusqu'au prochain tour de celui qui le pose ; concurrent cherché devant soi | Règles des cartes précisées pour le numérique et le physique | Cartes Action, Cartes à l'écran |
+| 15/12/2026 | Réseau : Unity Netcode avec Relay | Outils de Unity, code de salon fourni, marche dans le navigateur | Version numérique, Production |
+| 15/12/2026 | Sons tirés de banques gratuites et libres de droits | Pas de création sonore dans l'équipe | Production |
+| 15/12/2026 | De Destin, on reprend : plateau 3D vivant, véhicule suivi sur le chemin, ambiance légère et colorée, interface simple | Inspiration précisée | Vision |
 | 15/12/2026 | Pas de planning semaine par semaine : un ordre de travail en 6 étapes, jusqu'au rendu du 31/01/2027 | L'équipe préfère un ordre des choses à faire | Production |
 | 15/12/2026 | Une grande partie des visuels 2D est refaite, le reste amélioré ; liste des éléments 2D ajoutée, à répartir dans le groupe | Améliorer la qualité visuelle | Production |
 | 15/12/2026 | Le jeu numérique est exporté pour le web depuis Unity | Jouable dans un navigateur | Production, Version numérique |

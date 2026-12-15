@@ -20,7 +20,7 @@ Trois familles, reconnaissables à l'icône dans les coins : steak, empreintes d
 | Le pneu avant droit de la jeep crève. | Le joueur a -2 sur son prochain lancer | 2 en numérique seulement (pas dans le jeu physique) |
 | Oups, mauvais chemin. | Changez la direction du joueur choisi | 2 |
 | Vous avez tous oublié vos munitions. | Tous les joueurs retournent au point de départ le plus proche de leur position, sans pouvoir être arrêtés | 2 |
-| Un tronc bloque le chemin, impossible de passer par-dessus. | Choisissez une case à bloquer pendant un tour (pion blocage) | 2 |
+| Un tronc bloque le chemin, impossible de passer par-dessus. | Choisissez une case libre (sans Jeep, pas un Départ) à bloquer jusqu'au début de votre prochain tour (pion blocage) | 2 |
 | Mince, la marche arrière était enclenchée. | La valeur du prochain lancer de dé est inversée : le joueur recule du nombre de cases indiqué | 1 |
 | Un concurrent est repéré au loin, pied au plancher pour le rattraper. | Vous avancez jusqu'au joueur le plus proche, sans pouvoir être arrêté, pour lancer un affrontement | 2 |
 | Les boussoles sont des contrefaçons, tout le monde s'est trompé de sens. | Changez la direction de tous les joueurs | 2 |
@@ -52,3 +52,7 @@ Trois familles, reconnaissables à l'icône dans les coins : steak, empreintes d
 - **Jeep volée** : l'échange de position **active les cases** d'arrivée des deux joueurs. C'est une exception à la règle d'activation (voir Plateau et cases).
 - **Munitions oubliées**, **concurrent repéré** : rien n'arrête ce déplacement, ni un joueur, ni une case infranchissable (stégosaures, pont effondré), ni un pion blocage. Il est fait par une carte, donc la case d'arrivée ne s'active pas, et le Départ ne rapporte pas ses 5 points.
 - **Trou dans le sac** et **sac trop lourd** visent un joueur choisi, pas forcément soi-même.
+- **Sac trop lourd** : la carte à défausser est choisie **à l'aveugle**, parmi les cartes de dos du joueur visé.
+- **Jeep volée** et **c'est pas mon sac** : on choisit deux joueurs, soi-même compris ; on peut aussi faire échanger deux adversaires.
+- Cartes de lancer : **6ᵉ vitesse** et **terrain dégagé** jouent sur soi, pour le lancer de ce tour ; **pneu crevé** et **marche arrière** visent un joueur choisi, pour son prochain lancer.
+- **Concurrent repéré** : le joueur le plus proche est cherché devant soi, dans son sens de jeu.

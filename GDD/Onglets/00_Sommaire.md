@@ -34,6 +34,7 @@ Des chasseurs sont largués par de riches milliardaires sur une île infestée d
 | Direction artistique | Style, couleurs et liste des visuels |
 | Version numérique | La version Unity : plateformes, modes, plateau généré, bots, partie en ligne |
 | Interface et HUD | Sous-onglet : HUD, l'île et son chemin, la frise, la caméra et le déroulé d'un tour à l'écran |
+| Cartes à l'écran | Sous-onglet : pour chaque carte, ce que le joueur choisit et ce que l'on voit |
 | Production | Version 1, rôles, éléments 3D et consignes, planning, risques |
 | Règles du jeu | La fiche de règles du jeu physique, à jour |
 | Questions ouvertes | Ce qui reste à trancher |

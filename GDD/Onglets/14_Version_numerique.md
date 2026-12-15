@@ -10,6 +10,7 @@ Jurassic Hunter existe en deux versions : le **prototype physique** (plateau imp
 | Plateformes | Web (navigateur) pour la version 1 ; PC et Mobile plus tard (voir Production) |
 | Joueurs | 4 à 6 chasseurs par partie |
 | Modes | En ligne, par **salon avec code** ; des **bots** complètent la table s'il manque des joueurs humains |
+| Réseau | Export web de Unity ; **Unity Netcode** pour la partie en ligne, avec **Relay**, qui fournit le code de salon et marche dans le navigateur |
 | Modes de jeu | Équilibré, Chaotique, N'importe quoi (rythme des Évènements) ; la version 1 n'a que le mode Équilibré |
 
 ## Ce qui change par rapport au jeu physique
@@ -123,5 +124,5 @@ Le détail de chaque Évènement est dans Cartes Évènement.
 
 ## Interface
 
-Le HUD, le plateau et la caméra sont décrits dans le sous-onglet Interface et HUD.
+Le HUD, l'île et la caméra sont décrits dans le sous-onglet Interface et HUD. Ce que le joueur choisit et voit pour chaque carte est dans le sous-onglet Cartes à l'écran.
 

@@ -8,7 +8,7 @@ Le plan de travail de la version numérique jusqu'au rendu.
 |---|---|
 | Rendu | Fin janvier 2027 (31/01/2027), soit environ 7 semaines à partir du 15/12/2026, vacances comprises |
 | Équipe | 4 personnes : Albert, Jojo, LW, Luffy |
-| Outil | Unity (dépôt GitHub JPO), GDD dans le dossier GDD du dépôt |
+| Outil | Unity (dépôt GitHub JPO), GDD dans le dossier GDD du dépôt ; Unity Netcode et Relay pour le jeu en ligne |
 | Plateforme du rendu | Web (navigateur) |
 
 ## Contenu de la version 1
@@ -100,6 +100,17 @@ L'équipe refait une grande partie des visuels 2D, et améliore ceux qu'elle gar
 | Annonces | Fin de phase, élimination, Steak en or, affrontement, victoire | À répartir |
 | Jeu physique | Plateau redessiné (52 cases), 22 nouvelles cartes Évènement, 16 cartes Évènement sans numéros de cases, 12 nouvelles tuiles, mise en page de la fiche de règles | À répartir |
 
+## Son
+
+Les musiques et les bruitages viennent de **banques gratuites et libres de droits**. Une personne les choisit et les range dans le projet (à répartir).
+
+| Son | Moments |
+|---|---|
+| Musiques | Menu, partie, fin de partie |
+| Bruitages de jeu | Dés, moteur de Jeep, carte piochée ou jouée, gain et perte de viande, affrontement |
+| Évènements | Un son par Évènement : lave, rugissement, geyser, orage… |
+| Annonces | Fin de phase, élimination, victoire |
+
 ## Ordre de travail
 
 Pas de planning semaine par semaine : l'équipe suit cet ordre, jusqu'au rendu du 31/01/2027.
@@ -117,7 +128,7 @@ Les graphismes avancent en parallèle : éléments provisoires d'abord (formes s
 
 | Risque | Ce qu'on fait |
 |---|---|
-| Le réseau prend plus de temps que prévu | Garder une partie jouable sur un seul ordinateur (étape 3) comme version de secours |
+| Le jeu en ligne (Netcode et Relay) prend plus de temps que prévu | Garder une partie jouable sur un seul ordinateur (étape 3) comme version de secours |
 | Les vacances ralentissent le travail | Avancer d'abord sur le socle et les formes simples |
 | Trop de cartes à coder | Coder d'abord les effets communs (gagner ou perdre des steaks, déplacer, piocher), puis les cartes particulières |
 | L'export web est lent ou instable | Faire un premier export web dès l'étape 1 pour vérifier |
