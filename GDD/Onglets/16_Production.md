@@ -7,7 +7,7 @@ Le plan de travail de la version numérique jusqu'au rendu.
 | Élément | Valeur |
 |---|---|
 | Rendu | Fin janvier 2027 (31/01/2027), soit environ 7 semaines à partir du 15/12/2026, vacances comprises |
-| Équipe | 4 personnes |
+| Équipe | 4 personnes : Albert, Jojo, LW, Luffy |
 | Outil | Unity (dépôt GitHub JPO), GDD dans le dossier GDD du dépôt |
 | Plateforme du rendu | Web (navigateur) |
 
@@ -34,14 +34,37 @@ La version 1 est une partie **en ligne** complète, jouable dans un navigateur.
 
 ## Rôles
 
-Proposition **à valider** : répartir les 4 personnes ainsi.
-
-| Rôle | Travail |
+| Personne | Rôle |
 |---|---|
-| Game design et tests | Tenir le GDD, écrire les cartes, organiser les tests, équilibrer les chiffres |
-| Développement gameplay | Plateau généré, déplacement, cases, cartes, phases, élimination, bots |
-| Développement réseau et interface | Salon, synchronisation de la partie, HUD, caméra |
-| Graphismes | Plateau 3D, Jeeps, cartes, tuiles, icônes ; plateau physique redessiné |
+| **Albert** | Unity : intégration, programmation du jeu (règles, réseau, bots, caméra, interface) |
+| **Jojo** | 3D : les cases et les éléments de jeu posés sur le plateau |
+| **LW** | 3D : la carte de l'île |
+| **Luffy** | 3D : les pions et la frise des tours |
+
+## Éléments 3D
+
+| Élément | Détail | Qui |
+|---|---|---|
+| **Cases** | Modulables : une case de base, avec ses variantes gain (rose, plus foncé pour +3), perte (jaune), Crâne (noir, crâne rouge) et Départ (bleu, flèche de sens) ; symboles de valeur | Jojo |
+| **Dés** | 2 dés | Jojo |
+| **Carte 3D** | Un plan avec la texture de la carte, pour les cartes jouées ou retournées | Jojo |
+| **Pioches** | Pioche Action et emplacement des 4 cartes face visible, pile Évènement, pile Mort | Jojo |
+| **Volcan** | En fond de l'île | LW |
+| **Décor** | Arbres, palmiers, fougères, rochers, lianes, ossements | LW |
+| **Sol** | Le sol de l'île et le chemin des Jeeps | LW |
+| **Eau** | La mer autour de l'île, les rivières | LW |
+| **Jeep** | Un modèle, en 6 couleurs | Luffy |
+| **Marqueurs J1 à J6** | Au-dessus de chaque Jeep | Luffy |
+| **Pion blocage** | Un tronc couché sur le chemin | Luffy |
+| **Pion indicateur de tour** | Un petit chasseur | Luffy |
+| **Frise des tours** | Tours 1 à 11, emplacements des cartes Évènement, drapeaux de fin de phase | Luffy |
+| Zone de lancer des dés | Une zone plate sur le plateau | Pas encore attribué |
+| Tuiles des Évènements de zone | 11 tuiles : lave, raptor, stégosaures, nid de tricératops, ptérodactyles, pont effondré, geyser, brachiosaure, cimetière, œufs, rivière en crue | Pas encore attribué |
+| Viande | Steak, Entrecôte, Méga Cuisse de Dino | Pas encore attribué |
+| Dinosaures | Vélociraptor, stégosaure, ptérodactyle, brachiosaure, tricératops, T-rex, dodo | Pas encore attribué |
+| Objets d'Évènements | Avion écrasé, hélicoptère, radio, caisse de ravitaillement, étal du marchand | Pas encore attribué |
+
+Ordre conseillé : cases, chemin, Jeep, marqueurs, dés et pioches d'abord, pour tester une partie dès la semaine 1, même avec des formes simples.
 
 ## Planning
 
