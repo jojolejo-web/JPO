@@ -20,6 +20,12 @@ Les quatre idées qui guident chaque choix de design. Une règle ou une carte qu
 3. **Les éliminés jouent encore** : une carte **Mort** leur laisse un dernier coup à jouer.
 4. **Simple pour la famille** : 2 dés, des cases lisibles (icône de steak et valeur), des cartes au texte court et drôle.
 
+## Inspirations
+
+| Jeu | Ce qu'on en retient |
+|---|---|
+| **Destin** (Le Jeu de la Vie), dans sa version jeu vidéo | Pour la version numérique : un jeu de plateau en 3D, où un véhicule avance sur un chemin au fil des lancers, et où la caméra et les animations rendent le plateau vivant. Les points précis à reprendre restent à lister. |
+
 ## Public
 
 Famille, à partir de 8 ans. Ton humoristique (« C'est l'heure de l'apéro », « Mais… c'est pas mon sac ?! »), style cartoon.

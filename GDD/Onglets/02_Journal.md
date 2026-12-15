@@ -4,6 +4,7 @@ Chaque décision tranchée, avec sa date et sa raison, de la plus récente à la
 
 | Date | Décision | Raison | Onglet |
 |---|---|---|---|
+| 15/12/2026 | La version numérique s'inspire du jeu vidéo Destin (Le Jeu de la Vie) | Un modèle de jeu de plateau en 3D réussi | Vision |
 | 15/12/2026 | Version 1 en ligne dès le début (salon avec code, bots), sur le web, rendu fin janvier 2027, équipe de 4 | Cadre du projet d'école | Production |
 | 15/12/2026 | Les 4 piliers de design sont validés : chacun pour soi, élimination sous tension, les éliminés jouent encore, simple pour la famille | Ils guident les choix de design | Vision |
 | 14/12/2026 | Le jeu physique se joue seulement en mode Équilibré | La frise n'a que 7 emplacements ; les autres modes sont pour le numérique | Plateau et cases, Version numérique |

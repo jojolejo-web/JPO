@@ -4,6 +4,7 @@ Les points qui restent à trancher, classés par urgence. Une fois tranchée, un
 
 | ☐ | Question | Onglet concerné |
 |---|---|---|
+| ☐ | **Inspiration Destin** : quels points précis du jeu vidéo Destin reprend-on (plateau, caméra, animations, interface, ambiance) ? | Vision |
 | ☐ | **Technologie réseau** : quelle solution pour le jeu en ligne sur navigateur (par exemple Unity Netcode avec Relay et Lobby, ou Photon) ? | Production |
 | ☐ | **Rôles** : qui fait quoi dans l'équipe de 4 ? | Production |
 | ☐ | **Planning** : valider le planning semaine par semaine | Production |
