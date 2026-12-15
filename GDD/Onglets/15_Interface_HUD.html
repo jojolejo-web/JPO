@@ -2,19 +2,31 @@
 <style>body{font-family:Arial,sans-serif;max-width:800px;margin:24px auto;padding:0 16px;color:#000;background:#fff;line-height:1.4}
 table{border-collapse:collapse;margin:8px 0}td{border:1px solid #999;padding:4px 8px;vertical-align:top}</style></head>
 <body><h1>Interface et HUD</h1>
-<p>Version numérique : ce que le joueur voit à l'écran pendant une partie. Le plateau est un monde en 3D que l'on explore ; les informations du joueur sont autour, dans le HUD.</p>
+<p>Version numérique : ce que le joueur voit à l'écran pendant une partie. Le plateau est une île en 3D que l'on explore ; les informations du joueur sont autour, dans le HUD.</p>
 <h2>Le HUD</h2>
-<table><tr><td><b>Zone de l'écran</b></td><td><b>Contenu</b></td></tr><tr><td>En bas, au centre</td><td>La <b>main</b> du joueur, à moitié cachée. Au survol de la souris, les cartes s'affichent en entier.</td></tr><tr><td>En bas à gauche</td><td>La <b>viande</b> du joueur, et les autres informations dont il a besoin (effets en cours, sens de jeu…).</td></tr><tr><td>En haut à droite</td><td>Le <b>classement</b> de la partie : chaque joueur, sa viande, et s'il est éliminé.</td></tr><tr><td>En haut, au milieu ou à gauche</td><td>La <b>pioche</b> Action et les <b>4 cartes face visible</b>, en petit pour ne pas gêner. On peut les agrandir pour mieux les voir.</td></tr></table>
+<table><tr><td><b>Zone de l'écran</b></td><td><b>Contenu</b></td></tr><tr><td>En bas, au centre</td><td>La <b>main</b> du joueur, à moitié cachée. Au survol de la souris, les cartes s'affichent en entier.</td></tr><tr><td>En bas à gauche</td><td>La <b>viande</b> du joueur, et les autres informations dont il a besoin (effets en cours, sens de jeu…).</td></tr><tr><td>En bas à droite</td><td>Les <b>dés</b>, qui tournent au moment du lancer</td></tr><tr><td>En haut à droite</td><td>Le <b>classement</b> de la partie : chaque joueur, sa viande, et s'il est éliminé.</td></tr><tr><td>En haut, au milieu ou à gauche</td><td>La <b>pioche</b> Action et les <b>4 cartes face visible</b>. En grand au début du tour, en tout petit ensuite.</td></tr><tr><td>En haut</td><td>La <b>frise des tours</b> : tours 1 à 11, emplacements des cartes Évènement, fins de phase et indicateur du tour en cours</td></tr></table>
 <p>Sur mobile, il n'y a pas de survol : un <b>appui sur la main</b> la déplie, et un appui sur une carte l'agrandit avec un bouton <b>Jouer</b>.</p>
-<h2>Le plateau</h2>
+<h2>L'île</h2>
+<table><tr><td><b>Élément</b></td><td><b>Description</b></td></tr><tr><td><b>La grande île</b></td><td>Le plateau de jeu. Le chemin des Jeeps est une <b>boucle qui serpente</b> à travers l'île.</td></tr><tr><td><b>Le chemin</b></td><td>3 formes prédéfinies, une pour 4, 5 et 6 joueurs (52, 65 et 78 cases). Le sol de l'île s'élargit pour accueillir les cases. Les valeurs des cases restent tirées au hasard à chaque partie (voir Version numérique).</td></tr><tr><td><b>Le milieu</b></td><td>Un seul milieu, la jungle, qui <b>change avec les Évènements</b> : le sol brûle sous une coulée de lave, l'eau monte avec la rivière en crue, des stégosaures envahissent le chemin…</td></tr><tr><td><b>Les parties plates</b></td><td>Le sol plat autour du circuit, où l'on lance les dés</td></tr><tr><td><b>La petite île</b></td><td>Une petite île plate à côté de la grande, avec les 3 paquets de cartes en 3D : Action, Évènement et Mort</td></tr><tr><td><b>La mer</b></td><td>Autour des deux îles</td></tr></table>
 <ul>
-<li>Le plateau est le <b>monde</b> : le joueur peut s'y déplacer librement.
+<li>Le joueur peut se déplacer librement sur l'île quand ce n'est pas son tour.
 </li>
 <li>Chaque Jeep porte un <b>marqueur</b> au-dessus d'elle (J1 à J6) pour la retrouver.
 </li>
-<li><b>Éléments diégétiques</b>, posés dans le monde : la pioche, les cartes Évènement et Mort, une zone plate pour lancer les dés.
-</li>
-<li>Les <b>Évènements</b> se jouent en animation sur le plateau (coulée de lave, troupeau de stégosaures…).
+<li>Les <b>Évènements</b> se jouent en animation sur l'île (coulée de lave, troupeau de stégosaures…).
 </li></ul>
-<h2>Caméra et animations</h2>
-<table><tr><td><b>Moment</b></td><td><b>Ce que fait la caméra</b></td></tr><tr><td>Déplacement d'une Jeep</td><td>Elle suit la Jeep case par case</td></tr><tr><td>Carte Action jouée</td><td>Elle zoome sur l'élément touché par la carte</td></tr><tr><td>Évènement retourné</td><td>Elle zoome sur l'Évènement et son animation</td></tr><tr><td>Le reste du temps</td><td>Le joueur la déplace librement</td></tr></table></body></html>
+<h2>Le tour d'un joueur à l'écran</h2>
+<ol>
+<li><b>Début du tour</b> : la caméra se place au-dessus de l'île. Le joueur voit sa main en bas, et la pioche en grand en haut, dans le HUD.
+</li>
+<li><b>Action</b> :
+<ul>
+<li><b>Piocher</b> : la caméra va jusqu'à la pioche en 3D, sur la petite île, et la carte est piochée avec une animation.
+</li>
+<li><b>Jouer une carte</b> : la pioche du HUD redevient toute petite. La carte choisie se lève, et le jeu montre ce qu'on peut faire avec : par exemple les cases ou les joueurs sur lesquels cliquer.
+</li></ul>
+</li>
+<li><b>Déplacement</b> : la caméra revient sur la Jeep du joueur, et les dés tournent en bas à droite de l'écran. Les dés sont lancés sur une partie plate de l'île, à côté du circuit. Puis la caméra suit la Jeep sur le côté, <b>sur un rail</b>, pendant qu'elle avance case par case.
+</li></ol>
+<h2>Caméra</h2>
+<table><tr><td><b>Moment</b></td><td><b>Ce que fait la caméra</b></td></tr><tr><td>Début du tour</td><td>Vue au-dessus de l'île</td></tr><tr><td>Pioche</td><td>Elle va jusqu'à la pioche, sur la petite île</td></tr><tr><td>Carte Action jouée</td><td>Elle montre ce que la carte touche (case, joueur)</td></tr><tr><td>Lancer des dés</td><td>Elle revient sur la Jeep du joueur</td></tr><tr><td>Déplacement d'une Jeep</td><td>Elle la suit sur le côté, sur un rail</td></tr><tr><td>Évènement retourné</td><td>Elle zoome sur l'Évènement et son animation</td></tr><tr><td>Hors de son tour</td><td>Le joueur la déplace librement</td></tr></table></body></html>

@@ -4,6 +4,9 @@ Chaque décision tranchée, avec sa date et sa raison, de la plus récente à la
 
 | Date | Décision | Raison | Onglet |
 |---|---|---|---|
+| 15/12/2026 | Île : boucle qui serpente, 3 formes de chemin prédéfinies (4, 5, 6 joueurs) faites par LW, un seul milieu qui change avec les Évènements, petite île à côté pour les 3 paquets de cartes | Disposition de l'île enfin commune à l'équipe | Interface et HUD, Production |
+| 15/12/2026 | La frise des tours passe dans le HUD ; Luffy ne fait plus la frise ni l'indicateur de tour en 3D | Moins de 3D, frise toujours visible | Interface et HUD, Production |
+| 15/12/2026 | Déroulé d'un tour à l'écran : vue de l'île, pioche ou carte jouée, puis dés en bas à droite et caméra sur rail qui suit la Jeep | Rythme et caméra définis | Interface et HUD |
 | 15/12/2026 | Répartition : Albert sur Unity ; 3D : Jojo les cases et éléments de jeu, LW la carte de l'île, Luffy les pions et la frise | Chacun a sa partie | Production |
 | 15/12/2026 | La version numérique s'inspire du jeu vidéo Destin (Le Jeu de la Vie) | Un modèle de jeu de plateau en 3D réussi | Vision |
 | 15/12/2026 | Version 1 en ligne dès le début (salon avec code, bots), sur le web, rendu fin janvier 2027, équipe de 4 | Cadre du projet d'école | Production |

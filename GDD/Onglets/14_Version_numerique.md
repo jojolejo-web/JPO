@@ -49,7 +49,7 @@ Le paquet compte 38 cartes Évènement : même en mode N'importe quoi, on n'en v
 
 ## Génération du plateau
 
-Le plateau est une boucle découpée en autant de **tronçons** que de joueurs. Chaque tronçon commence par une case **Départ**, suivie de 12 cases tirées au hasard. La boucle compte donc 13 cases par joueur : 52 à 4 joueurs, 65 à 5, 78 à 6.
+Le plateau est une boucle découpée en autant de **tronçons** que de joueurs. Chaque tronçon commence par une case **Départ**, suivie de 12 cases tirées au hasard. La boucle compte donc 13 cases par joueur : 52 à 4 joueurs, 65 à 5, 78 à 6. Sa **forme** sur l'île est une des 3 formes prédéfinies, une par nombre de joueurs ; seules les valeurs des cases sont tirées au hasard (voir Interface et HUD).
 
 Règles de tirage d'un tronçon de 12 cases :
 
