@@ -4,6 +4,8 @@ Chaque décision tranchée, avec sa date et sa raison, de la plus récente à la
 
 | Date | Décision | Raison | Onglet |
 |---|---|---|---|
+| 15/12/2026 | Version 1 en ligne dès le début (salon avec code, bots), sur le web, rendu fin janvier 2027, équipe de 4 | Cadre du projet d'école | Production |
+| 15/12/2026 | Les 4 piliers de design sont validés : chacun pour soi, élimination sous tension, les éliminés jouent encore, simple pour la famille | Ils guident les choix de design | Vision |
 | 14/12/2026 | Le jeu physique se joue seulement en mode Équilibré | La frise n'a que 7 emplacements ; les autres modes sont pour le numérique | Plateau et cases, Version numérique |
 | 14/12/2026 | Une tuile par carte Évènement de zone : 2 tuiles pour les Évènements en 2 exemplaires | Les deux cartes peuvent sortir dans la même phase | Matériel |
 | 14/12/2026 | Jeu physique : les cases d'une zone sont tirées aux dés (1 dé pour le tronçon, 2 dés pour la première case), personne ne choisit | Zones vraiment aléatoires, comme en numérique | Cartes Évènement, Règles du jeu |

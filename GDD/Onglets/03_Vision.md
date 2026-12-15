@@ -13,7 +13,7 @@ De riches milliardaires larguent quatre chasseurs sur une île infestée de dino
 
 ## Piliers
 
-À valider avec l'équipe. Ce que les règles montrent déjà :
+Les quatre idées qui guident chaque choix de design. Une règle ou une carte qui va contre l'un d'eux est à revoir.
 
 1. **Chacun pour soi** : beaucoup de cartes visent un autre joueur (vol, blocage, changement de direction).
 2. **Élimination sous tension** : à chaque fin de phase, le dernier en viande sort de la partie.
