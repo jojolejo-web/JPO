@@ -1,10 +1,12 @@
 # Plateau et cases
 
-## Le plateau
+## Le plateau physique
+
+Cette partie décrit le plateau du jeu physique. L'île de la version numérique est décrite dans Interface et HUD.
 
 - Une île entourée d'océan. Au centre, un **volcan** avec la pioche Action et les 4 emplacements des **cartes face visible**.
 - Autour du volcan, une zone **Mort** (cartes Mort) et une zone **Défausse**.
-- Un **parcours en boucle** fait le tour de l'île. Les Jeeps y roulent dans les deux sens.
+- Un **parcours en boucle** de 52 cases fait le tour de l'île : 4 tronçons, chacun fait d'1 case Départ et de 12 cases de jeu. Les Jeeps y roulent dans les deux sens.
 - En bas, dans l'océan, la **frise des tours**.
 
 ## Les cases du parcours
@@ -13,12 +15,12 @@
 |---|---|
 | Steak (+1, +2, +3) | Le joueur gagne autant de Steaks |
 | Steak (-1, -2) | Le joueur perd autant de Steaks |
-| Départ (D1 à D4) | Le joueur gagne 5 points (seulement s'il s'y arrête, pas en passant dessus) |
+| Départ (D1 à D4, jusqu'à D6 en numérique) | Le joueur gagne 5 points (seulement s'il s'y arrête, pas en passant dessus) |
 | Crâne | Mini-jeu immédiat : le joueur lance 1 dé ; sous 5, il perd 3 Steaks (perte moyenne : 2) |
 | Case touchée par un Évènement | L'effet de l'Évènement remplace le bonus ou le malus de la case. Si l'Évènement tombe sur la case d'un joueur, il s'applique aussi à lui. |
 | Case occupée par un autre joueur | Les deux joueurs font un **Affrontement** (voir Viande et affrontements) |
 
-Les couleurs aident à lire le parcours : rose pour les gains, jaune pour les pertes, bleu pour les Départs, noir pour les Crânes. Nombre exact de cases de chaque type : à compter sur le plateau final.
+Les couleurs aident à lire le parcours : rose pour les gains, jaune pour les pertes, bleu pour les Départs, noir pour les Crânes.
 
 ## Activation des cases
 
@@ -48,7 +50,7 @@ La frise a donc 7 emplacements de carte Évènement pour un paquet de 38 cartes 
 
 ## Nouveau plateau physique
 
-Le plateau physique sera **redessiné** avec les règles de la version numérique : 4 tronçons, chacun fait d'une case Départ suivie de 12 cases, soit une boucle de 52 cases. Dans chaque tronçon, les gains font +12, les pertes -6 (une case Crâne compte -2), un tronçon sur deux a une case Crâne, et il y a au plus une case +3 (voir Version numérique).
+Le plateau physique sera **redessiné** avec les règles de la version numérique : 4 tronçons, chacun fait d'1 case Départ suivie de 12 cases de jeu, soit une boucle de 52 cases. Dans chaque tronçon, les gains font +12, les pertes -6 (une case Crâne compte -2), un tronçon sur deux a une case Crâne, et il y a au plus une case +3 (voir Version numérique).
 
 Tronçons du nouveau plateau, tirés selon ces règles :
 
@@ -61,4 +63,4 @@ Tronçons du nouveau plateau, tirés selon ces règles :
 
 Les cases se lisent dans le sens horaire, du Départ vers le Départ suivant.
 
-Le plateau et la frise décrits plus haut sont ceux du prototype physique actuel. Dans la version numérique, le plateau est généré selon le nombre de joueurs, et le rythme des Évènements dépend du mode de jeu : voir Version numérique.
+Dans le jeu physique, ces valeurs sont fixes. Dans la version numérique, les valeurs sont tirées au hasard à chaque partie, selon les mêmes règles, et le rythme des Évènements dépend du mode de jeu : voir Version numérique.

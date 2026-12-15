@@ -7,21 +7,23 @@ Jurassic Hunter existe en deux versions : le **prototype physique** (plateau imp
 | Élément | Valeur |
 |---|---|
 | Moteur | Unity (projet du dépôt JPO, rendu URP) |
-| Plateformes | Web (navigateur), PC, Mobile |
+| Plateformes | Web (navigateur) pour la version 1 ; PC et Mobile plus tard (voir Production) |
 | Joueurs | 4 à 6 chasseurs par partie |
 | Modes | En ligne, par **salon avec code** ; des **bots** complètent la table s'il manque des joueurs humains |
-| Modes de jeu | Équilibré, Chaotique, N'importe quoi (rythme des Évènements) |
+| Modes de jeu | Équilibré, Chaotique, N'importe quoi (rythme des Évènements) ; la version 1 n'a que le mode Équilibré |
 
 ## Ce qui change par rapport au jeu physique
 
 | Sujet | Jeu physique | Version numérique |
 |---|---|---|
 | Nombre de joueurs | 4 | 4 à 6, bots compris |
-| Plateau | Boucle fixe avec 4 Départs | Boucle générée : un tronçon de 12 cases par joueur (voir plus bas) |
+| Plateau | Boucle de 52 cases : 4 Départs et 48 cases de jeu, valeurs fixes | Une île par nombre de joueurs : un Départ par joueur, suivi de 12 cases de jeu aux valeurs tirées au hasard (voir plus bas) |
 | Phases | 3 phases (5 / 3 / 3 tours), 1 éliminé par fin de phase | Mêmes phases ; à 5 ou 6 joueurs, certaines fins de phase éliminent 2 joueurs |
 | Évènements | Rythme fixe de la frise | 3 modes de jeu au choix |
-| Cartes | 38 Action, 16 Évènement, 6 Mort | Même base, de nouvelles cartes s'ajouteront |
+| Cartes | 38 Action, 38 Évènement, 6 Mort | 40 Action (2 pneus crevés en plus), 38 Évènement, 6 Mort ; de nouvelles cartes s'ajouteront |
 | Comptage de la viande | Jetons Steak, Entrecôte, Méga Cuisse | Compteur automatique |
+| Frise des tours | Imprimée sur le plateau | Écran du HUD, affiché en fin de tour de table (voir Interface et HUD) |
+| Ordre de jeu | Sens horaire autour de la table, à partir du joueur de D1 | Dans l'ordre des Départs : D1, D2, D3… |
 
 ## Éliminations selon le nombre de joueurs
 
@@ -49,9 +51,17 @@ Le paquet compte 38 cartes Évènement : même en mode N'importe quoi, on n'en v
 
 ## Génération du plateau
 
-Le plateau est une boucle découpée en autant de **tronçons** que de joueurs. Chaque tronçon commence par une case **Départ**, suivie de 12 cases tirées au hasard. La boucle compte donc 13 cases par joueur : 52 à 4 joueurs, 65 à 5, 78 à 6. Sa **forme** sur l'île est une des 3 formes prédéfinies, une par nombre de joueurs ; seules les valeurs des cases sont tirées au hasard (voir Interface et HUD).
+Le plateau est une boucle découpée en autant de **tronçons** que de joueurs. Un tronçon = **1 case Départ + 12 cases de jeu**, soit 13 cases.
 
-Règles de tirage d'un tronçon de 12 cases :
+| Joueurs | Cases Départ | Cases de jeu | Cases du chemin |
+|---|---|---|---|
+| 4 | 4 | 4 × 12 = 48 | 52 |
+| 5 | 5 | 5 × 12 = 60 | 65 |
+| 6 | 6 | 6 × 12 = 72 | 78 |
+
+La **forme** du chemin est fixe : chaque nombre de joueurs a sa version de l'île (voir Interface et HUD). Seules les **valeurs** des 12 cases de jeu de chaque tronçon sont tirées au hasard, à chaque partie.
+
+Règles de tirage des 12 cases de jeu d'un tronçon :
 
 1. Les cases de gain (+1, +2, +3) totalisent exactement **+12**.
 2. Les cases de perte (-1, -2, Crâne) totalisent exactement **-6**. Pour ce calcul, une case Crâne compte **-2** : c'est sa perte moyenne (on perd 3 steaks sur un 1, 2, 3 ou 4 au dé, soit 4 chances sur 6).
@@ -88,7 +98,7 @@ Le détail de chaque Évènement est dans Cartes Évènement.
 
 1. Au début de la partie, le jeu tire les cartes Évènement de la partie et les place sur la frise, prêtes à être retournées.
 2. Pendant ce tirage, chaque Évènement de zone reçoit ses cases : une suite de cases **côte à côte**, placée au hasard sur la boucle.
-3. Une zone ne couvre **jamais une case Départ**. Comme un tronçon a 12 cases entre deux Départs, toutes les zones y tiennent, même les 10 cases du troupeau.
+3. Une zone ne couvre **jamais une case Départ**. Comme il y a 12 cases de jeu entre deux Départs, toutes les zones y tiennent, même les 10 cases du troupeau.
 4. Deux zones ne se **chevauchent jamais** : chaque case n'a qu'un effet de zone à la fois.
 
 ### Cases infranchissables (troupeau de stégosaures, pont effondré)

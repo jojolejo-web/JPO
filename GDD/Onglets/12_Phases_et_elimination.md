@@ -27,7 +27,7 @@ Il départage les joueurs à égalité avec le plus faible total de viande en fi
 1. Chaque joueur concerné lance les 2 dés et se déplace normalement, dans son sens de jeu.
 2. Une fois tous les déplacements faits, chacun applique la valeur de la case où il s'est arrêté.
 3. Le ou les joueurs arrivés sur la case de plus forte valeur remportent le Steak en or et restent en jeu.
-4. Le joueur arrivé sur la case de plus faible valeur est éliminé.
+4. Le joueur arrivé sur la case de plus faible valeur est éliminé. Quand la fin de phase élimine 2 joueurs, ce sont les 2 arrivés sur les cases les plus faibles.
 5. En cas d'égalité, seuls les joueurs concernés rejouent un Steak en or, jusqu'à ce qu'un résultat les départage.
 
 Règles spéciales :

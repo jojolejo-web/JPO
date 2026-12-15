@@ -2,7 +2,7 @@
 
 ## Histoire
 
-De riches milliardaires larguent quatre chasseurs sur une île infestée de dinosaures. Leur objectif : chasser le plus possible et rapporter leur viande. La compétition est organisée… et seul le meilleur chasseur remportera le prix.
+De riches milliardaires larguent des chasseurs (quatre dans le jeu physique, jusqu'à six dans la version numérique) sur une île infestée de dinosaures. Leur objectif : chasser le plus possible et rapporter leur viande. La compétition est organisée… et seul le meilleur chasseur remportera le prix.
 
 ## Ce que le joueur fait
 

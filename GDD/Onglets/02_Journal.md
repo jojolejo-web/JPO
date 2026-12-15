@@ -1,9 +1,16 @@
 # Journal des décisions
 
-Chaque décision tranchée, avec sa date et sa raison, de la plus récente à la plus ancienne. Quand une question de l'onglet Questions ouvertes est tranchée, ajoute-la ici en haut du tableau.
+Chaque décision tranchée, avec sa date et sa raison, de la plus récente à la plus ancienne. **Une décision récente remplace les plus anciennes qui la contredisent** : les autres onglets sont toujours à jour, c'est eux qui font foi. Quand une question de l'onglet Questions ouvertes est tranchée, ajoute-la ici en haut du tableau.
 
 | Date | Décision | Raison | Onglet |
 |---|---|---|---|
+| 15/12/2026 | Relecture complète du GDD : plateau toujours décrit comme 1 Départ + 12 cases de jeu par joueur (52, 65, 78 cases) ; paquet Évènement de 38 partout ; ordre de jeu par Départs en numérique ; consignes 3D ajoutées dans Production | Les Claude de l'équipe trouvaient des informations floues ou contradictoires | Tous |
+| 15/12/2026 | Pneu crevé : 2 exemplaires dans la version numérique (paquet Action de 40) ; le physique reste à 38 | Carte gardée pour le numérique | Cartes Action |
+| 15/12/2026 | Fin de tour de table : plan orbital autour de l'île, frise affichée, son pion avance, la carte Évènement se retourne, animation, puis le tour reprend à D1 | Déroulé clair pour l'intégration | Interface et HUD |
+| 15/12/2026 | Petite île : pioche Action, 4 cartes face visible, défausse, pile Mort ; les cartes Évènement sont sur la frise du HUD | Chaque carte a sa place | Interface et HUD, Production |
+| 15/12/2026 | Île : 3 versions (4, 5, 6 joueurs), volcan au centre, jungle tropicale jusqu'à la plage ; LW trace le chemin et ses emplacements, le jeu y pose les cases de Jojo | Répartir clairement le travail entre 3D et Unity | Interface et HUD, Production |
+| 15/12/2026 | Case rectangulaire d'environ 2,3 × 4 m ; les Jeeps s'entassent sur une case, ou s'y mettent à moitié s'il n'y a pas de place ; dés en 3D seulement | Tailles communes pour la 3D | Interface et HUD, Production |
+| 15/12/2026 | Le volcan est au centre de l'île, pas en fond | Correction d'une erreur de saisie | Interface et HUD, Production |
 | 15/12/2026 | Île : boucle qui serpente, 3 formes de chemin prédéfinies (4, 5, 6 joueurs) faites par LW, un seul milieu qui change avec les Évènements, petite île à côté pour les 3 paquets de cartes | Disposition de l'île enfin commune à l'équipe | Interface et HUD, Production |
 | 15/12/2026 | La frise des tours passe dans le HUD ; Luffy ne fait plus la frise ni l'indicateur de tour en 3D | Moins de 3D, frise toujours visible | Interface et HUD, Production |
 | 15/12/2026 | Déroulé d'un tour à l'écran : vue de l'île, pioche ou carte jouée, puis dés en bas à droite et caméra sur rail qui suit la Jeep | Rythme et caméra définis | Interface et HUD |

@@ -15,9 +15,7 @@
 
 Être le dernier chasseur en jeu. À chaque **fin de phase**, le joueur qui a le moins de viande est éliminé (voir Phases et élimination) : pour survivre, il faut donc accumuler le plus de viande possible.
 
-La page 1 de la fiche de règles (« avoir le plus de points de viande à la fin ») est à réécrire dans ce sens.
-
-Cette mise en place est celle du jeu physique à 4 joueurs. La version numérique l'adapte au nombre de joueurs (voir Version numérique).
+Cette mise en place est celle du jeu physique à 4 joueurs. La version numérique l'adapte au nombre de joueurs : de D1 à D6, le plus petit résultat prend D1, et l'on joue dans l'ordre des Départs (voir Version numérique).
 
 ## Déroulement d'une partie
 

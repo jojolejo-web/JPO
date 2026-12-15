@@ -19,9 +19,9 @@ La version 1 est une partie **en ligne** complète, jouable dans un navigateur.
 |---|---|
 | Partie en ligne | Salon avec code, 4 à 6 chasseurs, places vides prises par des bots |
 | Bots | Niveaux Facile et Normal, réglés par l'hôte |
-| Plateau | Généré selon le nombre de joueurs (tronçons de 12 cases) |
+| Plateau | Une île par nombre de joueurs ; un Départ par joueur suivi de 12 cases de jeu, valeurs tirées au hasard |
 | Règles | Toutes : tour de jeu, cases, affrontements, phases, élimination, Steak en or, cartes Mort |
-| Cartes | 38 Action, 38 Évènement, 6 Mort |
+| Cartes | 40 Action (les 38 du physique et 2 pneus crevés), 38 Évènement, 6 Mort |
 | Mode de jeu | Équilibré |
 | Interface | HUD, plateau explorable, caméra qui suit les Jeeps |
 
@@ -38,24 +38,25 @@ La version 1 est une partie **en ligne** complète, jouable dans un navigateur.
 |---|---|
 | **Albert** | Unity : intégration, programmation du jeu (règles, réseau, bots, caméra, interface) |
 | **Jojo** | 3D : les cases et les éléments de jeu posés sur le plateau |
-| **LW** | 3D : l'île et les 3 formes de chemin |
+| **LW** | 3D : les 3 versions de l'île et leur chemin |
 | **Luffy** | 3D : les pions |
 
 ## Éléments 3D
 
 | Élément | Détail | Qui |
 |---|---|---|
-| **Cases** | Modulables : une case de base, avec ses variantes gain (rose, plus foncé pour +3), perte (jaune), Crâne (noir, crâne rouge) et Départ (bleu, flèche de sens) ; symboles de valeur | Jojo |
-| **Dés** | 2 dés | Jojo |
-| **Carte 3D** | Un plan avec la texture de la carte, pour les cartes jouées ou retournées | Jojo |
-| **Pioches** | Pioche Action et emplacement des 4 cartes face visible, pile Évènement, pile Mort | Jojo |
-| **3 formes de chemin** | Une boucle qui serpente pour 4, 5 et 6 joueurs (52, 65 et 78 cases), et le sol qui s'élargit pour les accueillir | LW |
-| **Petite île** | Une petite île plate à côté de la grande, où sont posés les 3 paquets de cartes | LW |
-| **Volcan** | En fond de l'île | LW |
-| **Décor** | Arbres, palmiers, fougères, rochers, lianes, ossements | LW |
-| **Sol** | Le sol de l'île, avec les parties plates autour du circuit où l'on lance les dés ; un seul milieu, la jungle, qui change avec les Évènements | LW |
-| **Eau** | La mer autour de l'île, les rivières | LW |
-| **Jeep** | Un modèle, en 6 couleurs | Luffy |
+| **Cases** | Modulables, rectangulaires, environ 2,3 m de large sur 4 m de long : une case de base, avec ses variantes gain (rose, plus foncé pour +3), perte (jaune), Crâne (noir, crâne rouge) et Départ (bleu, flèche de sens) ; symboles de valeur. Le jeu les pose lui-même sur les emplacements du chemin. | Jojo |
+| **Dés** | 2 dés à 6 faces, lancés en 3D sur l'île | Jojo |
+| **Carte 3D** | Un plan avec la texture de la carte, pour les cartes jouées ou piochées | Jojo |
+| **Matériel de cartes** | Posé sur la petite île : la pioche Action, les 4 cartes face visible, la défausse et la pile Mort | Jojo |
+| **3 versions de l'île** | Une île pour 4, 5 et 6 joueurs, même style, taille adaptée au chemin (voir Interface et HUD, section L'île) | LW |
+| **Chemin** | Dans chaque île, une boucle fermée qui serpente autour du volcan, avec les emplacements de case numérotés dans l'ordre : 52, 65 ou 78 emplacements, Départ tous les 13 | LW |
+| **Petite île** | Une petite île plate à côté de la grande, où est posé le matériel de cartes | LW |
+| **Volcan** | Au centre de l'île | LW |
+| **Jungle tropicale** | Du volcan jusqu'à la plage : arbres, palmiers, fougères, rochers, lianes, ossements ; elle change avec les Évènements | LW |
+| **Sol et plage** | Le sol de l'île, avec les parties plates le long du chemin où l'on lance les dés, et la plage tout autour | LW |
+| **Eau** | La mer autour des deux îles, les rivières | LW |
+| **Jeep** | Un modèle, en 6 couleurs, à la taille d'une case : plusieurs Jeeps s'entassent sur une case, ou s'y mettent à moitié | Luffy |
 | **Marqueurs J1 à J6** | Au-dessus de chaque Jeep | Luffy |
 | **Pion blocage** | Un tronc couché sur le chemin | Luffy |
 | Tuiles des Évènements de zone | 11 tuiles : lave, raptor, stégosaures, nid de tricératops, ptérodactyles, pont effondré, geyser, brachiosaure, cimetière, œufs, rivière en crue | Pas encore attribué |
@@ -63,9 +64,21 @@ La version 1 est une partie **en ligne** complète, jouable dans un navigateur.
 | Dinosaures | Vélociraptor, stégosaure, ptérodactyle, brachiosaure, tricératops, T-rex, dodo | Pas encore attribué |
 | Objets d'Évènements | Avion écrasé, hélicoptère, radio, caisse de ravitaillement, étal du marchand | Pas encore attribué |
 
-La frise des tours et l'indicateur de tour ne sont plus en 3D : ils sont dans le HUD (voir Interface et HUD).
+La frise des tours et son pion ne sont pas en 3D : ils sont dans le HUD (voir Interface et HUD).
 
-Ordre conseillé : cases, chemin, Jeep, marqueurs, dés et pioches d'abord, pour tester une partie dès la semaine 1, même avec des formes simples.
+Ordre conseillé : cases, chemin, Jeep, marqueurs, dés et matériel de cartes d'abord, pour tester une partie dès la semaine 1, même avec des formes simples.
+
+## Consignes 3D communes
+
+| Sujet | Consigne |
+|---|---|
+| Style | Cartoon, couleurs franches, **pas de dégradé** : ombres en aplats plus foncés, reflets en aplats plus clairs. Couleur principale : vert foncé jungle (voir Direction artistique). |
+| Poids | **Low poly** : le jeu tourne dans un navigateur. Le décor est dupliqué partout : garder ses modèles légers. |
+| Format | FBX |
+| Échelle | 1 unité Unity = 1 mètre ; une case fait environ 2,3 × 4 m |
+| Pivot | Au centre de la base de l'objet |
+| Textures | PNG, 1024 px au maximum |
+| Rangement | Dans le projet Unity, dossier Assets/Models, avec un dossier par personne : Cases (Jojo), Ile (LW), Pions (Luffy) |
 
 ## Planning
 

@@ -4,7 +4,7 @@ Le dossier de game design du jeu : ce qu'il est, et où trouver chaque partie.
 
 ## Pitch
 
-Quatre chasseurs sont largués par de riches milliardaires sur une île infestée de dinosaures. En jeep, ils font le tour de l'île pour chasser et ramener le plus de **viande** possible. À chaque **fin de phase**, le chasseur qui a le moins de viande est éliminé.
+Des chasseurs sont largués par de riches milliardaires sur une île infestée de dinosaures. En jeep, ils font le tour de l'île pour chasser et ramener le plus de **viande** possible. À chaque **fin de phase**, le chasseur qui a le moins de viande est éliminé.
 
 ## Fiche du jeu
 
@@ -16,7 +16,7 @@ Quatre chasseurs sont largués par de riches milliardaires sur une île infesté
 | Public | Famille, à partir de 8 ans |
 | Durée d'une partie | Physique : 11 tours de table, en 3 phases ; durée en minutes à mesurer |
 | Cadre | Projet d'école, semestre 5 |
-| Version numérique | Unity ; Web, PC et Mobile ; en ligne avec des bots ; 3 modes de jeu (voir Version numérique) |
+| Version numérique | Unity ; en ligne avec des bots. Version 1 : Web, mode Équilibré. Plus tard : PC, Mobile, modes Chaotique et N'importe quoi (voir Version numérique et Production) |
 
 ## Onglets
 
@@ -27,14 +27,14 @@ Quatre chasseurs sont largués par de riches milliardaires sur une île infesté
 | Vision | Histoire, piliers, public |
 | Matériel | Le contenu de la boîte |
 | Mise en place et tour de jeu | Préparer la partie, jouer un tour, fin d'un tour de table |
-| Plateau et cases | Le parcours, les cases et leur activation, la frise des tours |
+| Plateau et cases | Les cases et leur activation, la frise des tours, le plateau physique |
 | Cartes | Les trois paquets, puis un sous-onglet par paquet |
 | Viande et affrontements | Les points, les jetons, les affrontements |
 | Phases et élimination | Fin de phase, Steak en or, fin de partie |
 | Direction artistique | Style, couleurs et liste des visuels |
 | Version numérique | La version Unity : plateformes, modes, plateau généré, bots, partie en ligne |
-| Interface et HUD | Sous-onglet : HUD, plateau, caméra et animations |
-| Production | Version 1, rôles, planning jusqu'au rendu, risques |
+| Interface et HUD | Sous-onglet : HUD, l'île et son chemin, la frise, la caméra et le déroulé d'un tour à l'écran |
+| Production | Version 1, rôles, éléments 3D et consignes, planning, risques |
 | Règles du jeu | La fiche de règles du jeu physique, à jour |
 | Questions ouvertes | Ce qui reste à trancher |
 

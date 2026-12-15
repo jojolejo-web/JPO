@@ -4,9 +4,9 @@ Piochées par chaque joueur éliminé en fin de phase et jouées tout de suite :
 
 | Texte | Effet |
 |---|---|
-| Dans un dernier souffle, vous déclenchez un piège qui crève le pneu de la jeep. | Un joueur choisi ne peut pas se déplacer pendant 1 tour |
+| Dans un dernier souffle, vous déclenchez un piège qui crève le pneu de la jeep. | Un joueur choisi ne peut pas se déplacer pendant son prochain tour de jeu |
 | Avant de mourir, vous divulguez l'emplacement d'un trésor. | Déplacez un joueur sur la case de votre choix et activez son effet |
-| Vous sabotez le camp d'un concurrent avant de disparaître. | Le joueur choisi ne peut pas jouer de carte pendant 1 tour |
+| Vous sabotez le camp d'un concurrent avant de disparaître. | Le joueur choisi ne peut pas jouer de carte pendant son prochain tour de jeu |
 | Une querelle éclate à cause de vos dernières révélations. | Forcez un affrontement entre deux joueurs, sans les déplacer |
 | Vous emportez avec vous le sac d'un autre chasseur. | Le joueur choisi défausse 2 cartes |
 | Avant de mourir, vous donnez votre équipement à un autre chasseur. | Le joueur choisi pioche 2 cartes |

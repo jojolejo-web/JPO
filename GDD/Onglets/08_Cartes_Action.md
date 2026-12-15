@@ -17,7 +17,7 @@ Trois familles, reconnaissables à l'icône dans les coins : steak, empreintes d
 | Texte | Effet | Exemplaires |
 |---|---|---|
 | Le moteur de la jeep explose. | Choisissez un joueur qui ne peut pas se déplacer durant ce tour | 2 |
-| Le pneu avant droit de la jeep crève. | Le joueur a -2 sur son prochain lancer | 0 (pas imprimée ; à ajouter dans la version numérique) |
+| Le pneu avant droit de la jeep crève. | Le joueur a -2 sur son prochain lancer | 2 en numérique seulement (pas dans le jeu physique) |
 | Oups, mauvais chemin. | Changez la direction du joueur choisi | 2 |
 | Vous avez tous oublié vos munitions. | Tous les joueurs retournent au point de départ le plus proche de leur position, sans pouvoir être arrêtés | 2 |
 | Un tronc bloque le chemin, impossible de passer par-dessus. | Choisissez une case à bloquer pendant un tour (pion blocage) | 2 |
@@ -43,9 +43,9 @@ Trois familles, reconnaissables à l'icône dans les coins : steak, empreintes d
 | Famille | Cartes différentes | Exemplaires |
 |---|---|---|
 | Steak | 5 | 11 |
-| Déplacement | 10 imprimées (+ le pneu crevé, numérique) | 17 |
+| Déplacement | 10 imprimées (+ le pneu crevé, numérique) | 17 (19 en numérique) |
 | Pioche | 5 | 10 |
-| **Total** | **20 imprimées** | **38** |
+| **Total** | **20 imprimées** (21 en numérique) | **38** (40 en numérique) |
 
 ## Règles précisées par les cartes
 
