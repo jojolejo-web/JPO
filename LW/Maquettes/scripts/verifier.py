@@ -5,7 +5,7 @@ import bpy, sys
 out = ["Blender " + bpy.app.version_string]
 for c in bpy.context.scene.collection.children:
     out.append("collection %s : %d objets" % (c.name, len(c.all_objects)))
-for v in ("v4", "v3"):
+for v in ("v5", "v4", "v3"):
     emp = bpy.data.collections.get("Emplacements_" + v)
     if not emp: continue
     nums = sorted(o["emplacement"] for o in emp.objects if "emplacement" in o)

@@ -1,6 +1,6 @@
 # Maquette de l'île : note de reprise
 
-Note mise à jour le 15/12/2026 au soir, pour reprendre le travail le lendemain sur un autre ordinateur, avec Claude Code.
+Note mise à jour le 16/12/2026 (v5), pour reprendre le travail sur un autre ordinateur, avec Claude Code.
 Le dossier `LW/` est le dossier de travail de LW. Il est à part pour ne pas empiéter sur le travail des autres membres de l'équipe. Tout se fait sur la branche `lw/maquette-ile`.
 
 ## À lire en premier (pour Claude)
@@ -29,7 +29,7 @@ Le dossier `LW/` est le dossier de travail de LW. Il est à part pour ne pas emp
 
    `powershell -ExecutionPolicy Bypass -File LW\Maquettes\scripts\lancer_blender.ps1 verifier.py`
 
-   La réponse doit annoncer la version actuelle v4, 52 emplacements, les Départs 1, 14, 27 et 40, le pont sur l'emplacement 41 et 4 zones de dés.
+   La réponse doit annoncer la version actuelle v5, 52 emplacements, les Départs 1, 14, 27 et 40, le pont sur l'emplacement 16 et 4 zones de dés.
 4. **Ouvrir la maquette pour LW** : ouvrir `LW\Maquettes\Ile_maquette.blend` dans Blender. La vue est réglée sur `Camera_maquette`.
 
 Pas besoin de l'add-on MCP de Blender : Claude lance Blender en arrière-plan avec des scripts Python (voir plus bas).
@@ -41,11 +41,49 @@ Pas besoin de l'add-on MCP de Blender : Claude lance Blender en arrière-plan av
 | v1 | `Ile_4J_v1` | Première maquette. Désactivée |
 | v2 | `Ile_4J_v2` | Cases collées sur un petit plateau autour du volcan. Désactivée |
 | v3 | `Ile_4J_v3` | Chemin espacé dans toute l'île, ambiance Tahiti. Désactivée |
-| **v4** | **`Ile_4J_v4`** | **Version actuelle** : le plan de la v3 avec beaucoup plus de relief |
+| v4 | `Ile_4J_v4` | Le plan de la v3 avec plus de relief, encore construit autour du volcan. Désactivée |
+| **v5** | **`Ile_4J_v5`** (dans `Ile_maquette.blend`), **`Ile_5J_v5`** (dans `Ile_maquette_5J.blend`), **`Ile_6J_v5`** (dans `Ile_maquette_6J.blend`) | **Version actuelle** : île refaite, plus grande, hautes terres partout, volcan décalé au nord-est. Existe pour 4, 5 et 6 joueurs |
 
-Les objets des anciennes versions ont un préfixe (`v1_`, `v2_`, `v3_`). Seule la version actuelle garde les noms propres `Emplacement_01_D1`, etc.
+Les objets des anciennes versions ont un préfixe (`v1_` à `v4_`). Seule la version actuelle garde les noms propres `Emplacement_01_D1`, etc.
 
-**Dernière étape faite** : la v4 a été générée, présentée en 10 images (`captures/v4/presentation/`) et envoyée sur GitHub. **On attend les retours de LW sur la v4.**
+**Dernière étape faite** (16/12/2026) : LW a demandé de recommencer la maquette avec du vrai relief, une île plus grande et moins construite autour du volcan : c'est la v5. Puis LW a demandé les îles à 5 et 6 joueurs, le motu (petite île des cartes) agrandi ×2 et un décor plus détaillé : fait le même jour, pour les 3 îles. Images dans `captures/v5/presentation/` (4 joueurs), `captures/v5_5J/presentation/` et `captures/v5_6J/presentation/`. **On attend les retours de LW.** Rien de la v5 n'est encore envoyé sur GitHub tant que LW ne l'a pas demandé.
+
+### La v5 en détail
+
+| Élément | Détail |
+|---|---|
+| Île | Environ 440 × 345 m (la v4 faisait 330 × 270 m), en ovale, entourée du lagon et de la barrière de corail avec 2 passes |
+| Volcan | 120 m, **décalé au nord-est** (le GDD dit « au centre » : écart à faire valider par l'équipe). Cratère de lave, 2 coulées, panache de fumée |
+| Relief | **Des hautes terres partout** : un plateau ondulé de 20 à 50 m, des crêtes, et 16 sommets regroupés en massifs, de 40 à 87 m, tous plus bas que le volcan. Le plus gros massif est au centre-ouest (87 m). Falaises sur une partie de la côte (est, nord-ouest, sud-ouest). Le terrain est plus bas près du chemin, pour qu'il passe dans des vallées |
+| Chemin | 52 emplacements sur une boucle de 832 m, soit **12 m de chemin entre deux cases**. Il fait le **tour de l'île entière** : le volcan est dans la boucle, mais pas au milieu. Il monte et descend entre 6 et 29 m d'altitude, avec une pente de 9,5 % au plus. Tranchées jusqu'à 7,5 m et remblais jusqu'à 6 m par endroits |
+| Parcours | Dans le sens horaire, depuis le Départ 1 au nord : hautes terres au nord, pied du volcan au nord-est et à l'est, pont sur l'emplacement 16, vallée qui descend vers le sud, plage le long du lagon au sud (à environ 22 m de l'eau), montée dans les hautes terres du sud-ouest et de l'ouest, puis retour au nord |
+| Emplacements | `Emplacement_01_D1` à `Emplacement_52`, comme en v4. Départs sur les emplacements 1, 14, 27 et 40. Pont : `Emplacement_16_Pont` |
+| Zones de dés | `Zone_des_1` à `Zone_des_4` : clairières plates près des emplacements 5, 20, 34 et 44 |
+| Eau | La rivière naît au pied du volcan, descend en torrent, passe dans une gorge 6 m sous le pont, serpente jusqu'à la côte est et tombe dans la mer par une cascade d'environ 12 m. Une seconde cascade d'environ 47 m tombe de la falaise du nord-ouest |
+| Petite île | Le motu sur le récif, au sud-est, **agrandi ×2** à la demande de LW (environ 72 × 40 m sur le dessus), avec 18 cocotiers et le matériel de cartes provisoire (`Provisoire_..._v5`, taille inchangée) |
+| Végétation | Environ 2 700 éléments, mêmes règles qu'en v4. **Modèles plus détaillés** (`Proto6_...`, créés par le script) : 220 à 450 faces par arbre au lieu de 30 à 50, palmes en lanières pliées, rochers bosselés. Le sol a aussi une grille plus fine (1,8 m au lieu de 2,5 m). Répartition : cocotiers sur la côte, jungle par bosquets, herbes et fougères sur les flancs des montagnes, roche nue sur les sommets au-dessus de 62 m et en haut du volcan |
+| Vie | 3 brachiosaures dans le sud et 5 ptérodactyles autour du volcan et des montagnes, en formes provisoires |
+
+### Les îles à 5 et 6 joueurs (v5)
+
+Même plan que l'île à 4 joueurs, agrandi pour que le chemin garde 12 m entre deux cases. Les hauteurs grandissent moitié moins vite que la taille (sinon le relief deviendrait trop plat ou trop écrasant). Il y a une zone de dés par joueur (une par tronçon de 13 cases).
+
+| | 4 joueurs | 5 joueurs | 6 joueurs |
+|---|---|---|---|
+| Fichier | `Ile_maquette.blend` | `Ile_maquette_5J.blend` | `Ile_maquette_6J.blend` |
+| Emplacements | 52 | 65 | 78 |
+| Départs | 1, 14, 27, 40 | 1, 14, 27, 40, 53 | 1, 14, 27, 40, 53, 66 |
+| Boucle | 832 m | 1 040 m | 1 248 m |
+| Île | 440 × 345 m | 550 × 430 m | 655 × 515 m |
+| Volcan | 120 m | 135 m | 150 m |
+| Plus haute montagne | 89 m | 90 m | 102 m |
+| Altitude du chemin | 6 à 29 m | 10 à 33 m | 12 à 36 m |
+| Tranchée / remblai max | 7,5 / 6 m | 12,6 / 8 m | 12,4 / 9,5 m |
+| Pont | emplacement 16 | emplacement 20 | emplacement 24 |
+| Zones de dés | 4 | 5 | 6 |
+| Végétation | environ 2 700 | environ 4 100 | environ 5 700 |
+
+Les fichiers à 5 et 6 joueurs ne contiennent que leur île (plus la v2 désactivée, qui garde les formes provisoires des dinosaures et des cartes).
 
 ### La v4 en détail
 
@@ -74,10 +112,12 @@ Les objets des anciennes versions ont un préfixe (`v1_`, `v2_`, `v3_`). Seule l
 
 | Sujet | Décision |
 |---|---|
-| Volcan | Au centre de l'île (c'est aussi dans le GDD). Large à la base |
-| Espacement des cases | **Les cases sont espacées** (décision du 15/12/2026) : environ 8 m de chemin entre deux cases, pour que le chemin parcoure l'île et que les Jeeps roulent davantage. Le premier objectif était de 6 m, mais la boucle restait alors un anneau autour du volcan |
-| Relief | Pas juste une bosse au milieu : de vraies collines, des crêtes, des falaises. La v4 en a beaucoup plus que la v3, à la demande de LW |
-| Relief du chemin | Le chemin monte et descend, mais doucement : une pente de 10 % au plus, pour qu'il reste visible et réaliste. Il passe au bord d'une falaise près d'une cascade et dans des collines |
+| Volcan | **Décalé** (décision du 16/12/2026, v5) : l'île ne doit plus être construite seulement autour du volcan. Il reste le point le plus haut (120 m). Le GDD dit encore « au centre » : LW doit le faire valider par l'équipe, Claude ne touche pas au GDD |
+| Taille de l'île | **Un peu plus grande** (v5) : environ 440 × 345 m, pour avoir la place de vraies montagnes |
+| Espacement des cases | **Les cases sont espacées** : environ 8 m en v3 et v4, puis **12 m en v5** (décision du 16/12/2026) pour que le chemin fasse le tour de la grande île |
+| Relief | **Des hautes terres partout** (v5) : plateaux, crêtes, massifs de montagnes plus bas que le volcan, gorges et vallées, peu de plaines |
+| Relief du chemin | Le chemin monte et descend, mais doucement : **une pente de 10 % au plus**, gardée en v5 à la demande de LW. Le chemin passe donc par les vallées et les cols, et les montagnes s'élèvent autour de lui |
+| Tracé du chemin | En v5, il fait le tour de l'île entière : au pied du volcan d'un côté, dans les hautes terres de l'autre, et le long de la plage au sud |
 | Ambiance | Une vraie île à la Tahiti, avec une géographie qui se tient : lagon et récif, motu, crêtes vertes, cocotiers penchés, sable noir au nord. Pas un bloc de forêt |
 | Petite île | Un motu sur le récif, au sud-est, sans pont ni ponton |
 | Rivière | Elle descend du volcan jusqu'à la mer et passe **sous un pont**, avec **une case sur le pont**. Le pont est plus large que la case pour qu'on le voie bien |
@@ -87,16 +127,19 @@ Les objets des anciennes versions ont un préfixe (`v1_`, `v2_`, `v3_`). Seule l
 
 ## Comment Claude travaille sur la maquette
 
-- **Tout est généré par script.** `ile_v4.py` reconstruit entièrement la collection `Ile_4J_v4` à chaque lancement, puis enregistre le `.blend`. Pour changer l'île, modifie le script et relance-le. Une retouche faite à la main dans Blender serait effacée au lancement suivant.
-- **Les réglages principaux sont en haut de `ile_v4.py`** :
-  - `RK` : rayon de la côte tous les 30° ;
-  - `h_volcano` : forme du volcan ;
-  - `CONES` : collines (x, y, hauteur, rayon, forme) ;
-  - `RIDGES` : crêtes (départ, arrivée, hauteurs, largeur) ;
-  - `tableland` et `xc` : plateau et falaise ouest ;
-  - `CP` : points de passage du chemin, dans le sens horaire, en commençant par le Départ 1 ;
+- **Tout est généré par script.** `ile_v5.py` reconstruit entièrement la collection `Ile_4J_v5` à chaque lancement, puis enregistre le `.blend`. Pour changer l'île, modifie le script et relance-le. Une retouche faite à la main dans Blender serait effacée au lancement suivant.
+- **Les réglages principaux sont en haut de `ile_v5.py`**, dans la partie « plan ». Les positions y sont écrites en unités de dessin, puis le script les multiplie toutes par `K` pour que la boucle mesure exactement 52 × (12 + 4) m :
+  - `ECART` : chemin entre deux cases (12 m) ;
+  - `CP_D` : points de passage du chemin, dans le sens horaire, en commençant par le Départ 1 ;
+  - `VOLC_D` : position du volcan ;
+  - `COAST_A`, `COAST_B` : demi-axes de la côte ;
+  - `MTN_D` : sommets des massifs (x, y, hauteur, rayon, forme) ;
+  - `RIDGE_D` : crêtes (départ, arrivée, hauteurs, demi-largeur) ;
+  - `CLIFFS` : falaises de la côte (angle, largeur, hauteur) ;
+  - `BRIDGE_D` : endroit visé pour le pont ; `CASC2_D` : haut de la cascade nord-ouest ;
   - `GRADE` : pente maximale ;
-  - `target` : endroit visé pour le pont.
+  - dans `h_nat`, le plateau des hautes terres (`hl`) et le creusement des vallées près du chemin (`val`).
+- `ile_v4.py` reste pour mémoire : il ne doit plus être relancé, car il recréerait la v4 comme version active.
 - **Le journal du script** donne :
   - la longueur du chemin et l'écart entre les cases ;
   - la pente maximale et les tranchées et remblais ;
@@ -104,18 +147,18 @@ Les objets des anciennes versions ont un préfixe (`v1_`, `v2_`, `v3_`). Seule l
   - les zones de dés et le nombre d'éléments de végétation.
 
   Vérifie-le après chaque lancement.
-- **Pour une nouvelle version** (v5…), copie `ile_v4.py` en `ile_v5.py` et remplace partout `_v4` par `_v5`. Ajoute aussi `("v4", "Ile_4J_v4")` dans la liste des anciennes versions à préfixer et à désactiver. Fais de même avec `presentation_v4.py`.
+- **Pour une nouvelle version** (v6…), copie `ile_v5.py` en `ile_v6.py` et remplace partout `_v5` par `_v6` (et `V = "v5"`). Ajoute aussi `("v5", "Ile_4J_v5")` dans la liste `OLD` des anciennes versions à préfixer et à désactiver. Fais de même avec `presentation_v5.py`, et ajoute `"v6"` en tête de la liste dans `verifier.py`.
 - **Les scripts**, tous dans `LW/Maquettes/scripts/`, se lancent avec `lancer_blender.ps1` :
 
 | Script | Rôle | Commande |
 |---|---|---|
 | `verifier.py` | Résumé de la maquette, sans la modifier | `...\lancer_blender.ps1 verifier.py` |
-| `ile_v4.py` | Génère la v4 et enregistre le `.blend` | `...\lancer_blender.ps1 ile_v4.py` |
-| `presentation_v4.py` | 10 images en 1920 × 1080 | `...\lancer_blender.ps1 presentation_v4.py -Dossier captures\v4\presentation` |
-| `ile_v3.py`, `captures_v3.py`, `presentation_v3.py` | Anciens scripts de la v3 | (pour mémoire) |
+| `ile_v5.py` | Génère la v5 et enregistre le `.blend`. Le nombre de joueurs se choisit avec `$env:JOUEURS` (4 par défaut). À 5 ou 6 joueurs, il part de `Ile_maquette.blend` sans le modifier et enregistre `Ile_maquette_5J.blend` ou `Ile_maquette_6J.blend` | `$env:JOUEURS="5"; ...\lancer_blender.ps1 ile_v5.py` |
+| `presentation_v5.py` | 10 images en 1920 × 1080, pour l'île du fichier ouvert (`-Fichier`). Pour n'en refaire que certaines, mettre avant `$env:SEULES="06,10"` | `...\lancer_blender.ps1 presentation_v5.py -Fichier Ile_maquette_5J.blend -Dossier captures\v5_5J\presentation` |
+| `ile_v4.py`, `presentation_v4.py`, `ile_v3.py`, `captures_v3.py`, `presentation_v3.py` | Anciens scripts | (pour mémoire) |
 
   La commande complète commence par `powershell -ExecutionPolicy Bypass -File LW\Maquettes\scripts\lancer_blender.ps1`. Le `-ExecutionPolicy Bypass` est nécessaire : sur le premier PC, Windows bloquait les scripts PowerShell.
-- **Ferme le `.blend` dans Blender** avant de relancer un script qui l'enregistre (`ile_v4.py`), sinon Blender ouvert pourrait écraser le résultat. Rouvre-le ensuite pour LW.
+- **Ferme les `.blend` dans Blender** avant de relancer un script qui les enregistre (`ile_v5.py`), sinon Blender ouvert pourrait écraser le résultat. Rouvre-le ensuite pour LW.
 - **Pièges déjà rencontrés** :
   - Si l'on aplatit le terrain autour du chemin sans limite de distance, le volcan et les collines se font raboter. C'est pour ça que cet aplatissement est plafonné.
   - Si deux surfaces d'eau sont trop proches en hauteur, elles clignotent dans les vues lointaines. C'est pour ça que le lagon (0,12 m) et le récif (0,4 m) sont un peu au-dessus de la mer, et que la caméra commence à 0,5 m (`clip_start`).
@@ -123,8 +166,8 @@ Les objets des anciennes versions ont un préfixe (`v1_`, `v2_`, `v3_`). Seule l
 
 ## Pistes pour la suite (en attente des consignes de LW)
 
-1. Faire les retours de LW sur la v4.
-2. Faire les îles à **5 et 6 joueurs** (65 et 78 emplacements) sur le même modèle.
+1. Faire les retours de LW sur la v5. Pistes déjà repérées : le chemin dessine encore une boucle assez régulière (on peut le faire serpenter davantage) ; le chemin passe par endroits dans des tranchées aux parois brunes ; le torrent sur le flanc du volcan forme une bande droite.
+2. Les îles à 5 et 6 joueurs sont faites (v5). Après un changement de `ile_v5.py`, relancer le script pour les 3 îles (JOUEURS = 4, 5 et 6).
 3. Plus tard : remplacer les formes simples par de vrais modèles low poly en licence CC0 (par exemple Quaternius Stylized Nature MegaKit ou Kenney Nature Kit). Demander à LW avant de télécharger quoi que ce soit.
 4. Plus tard, une fois la version de Unity choisie :
    - exporter le sol, le volcan et le pont en FBX ;
@@ -136,7 +179,8 @@ Les objets des anciennes versions ont un préfixe (`v1_`, `v2_`, `v3_`). Seule l
 
 | Chemin | Contenu |
 |---|---|
-| `Maquettes/Ile_maquette.blend` | La maquette, enregistrée avec Blender 5.3, avec toutes les versions (v1 à v4) |
+| `Maquettes/Ile_maquette.blend` | La maquette à 4 joueurs, enregistrée avec Blender 5.3, avec toutes les versions (v1 à v5) |
+| `Maquettes/Ile_maquette_5J.blend`, `Maquettes/Ile_maquette_6J.blend` | Les îles à 5 et 6 joueurs (v5) |
 | `Maquettes/scripts/` | Les scripts (voir plus haut) |
 | `Maquettes/captures/v1/`, `v2/`, `v3/` | Captures des anciennes versions |
 | `Maquettes/captures/v3/presentation/`, `v4/presentation/` | Images de présentation (1920 × 1080) |

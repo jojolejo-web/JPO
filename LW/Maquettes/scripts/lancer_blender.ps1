@@ -2,14 +2,17 @@
 # Exemples (depuis n'importe quel dossier) :
 #   powershell -ExecutionPolicy Bypass -File LW\Maquettes\scripts\lancer_blender.ps1 ile_v4.py
 #   powershell -ExecutionPolicy Bypass -File LW\Maquettes\scripts\lancer_blender.ps1 presentation_v4.py -Dossier captures\v4\presentation
+#   $env:JOUEURS="5"; ...\lancer_blender.ps1 ile_v5.py      (île à 5 joueurs, enregistrée dans Ile_maquette_5J.blend)
+#   ...\lancer_blender.ps1 presentation_v5.py -Fichier Ile_maquette_5J.blend -Dossier captures\v5_5J\presentation
 # Le journal du script s'affiche à la fin. Les erreurs de Blender aussi, si le script plante.
 param(
     [Parameter(Mandatory = $true)][string]$Script,   # nom du script dans ce dossier (ex. ile_v4.py)
-    [string]$Dossier = ""                            # pour les captures : dossier de sortie, relatif à LW\Maquettes
+    [string]$Dossier = "",                           # pour les captures : dossier de sortie, relatif à LW\Maquettes
+    [string]$Fichier = "Ile_maquette.blend"          # fichier ouvert (ex. Ile_maquette_5J.blend pour les captures de l'île à 5 joueurs)
 )
 $scripts = $PSScriptRoot
 $maquettes = Split-Path $scripts -Parent
-$blend = Join-Path $maquettes "Ile_maquette.blend"
+$blend = Join-Path $maquettes $Fichier
 $tmp = Join-Path $env:TEMP "maquette_ile"; New-Item -ItemType Directory -Force $tmp | Out-Null
 $journal = Join-Path $tmp "journal.txt"
 
