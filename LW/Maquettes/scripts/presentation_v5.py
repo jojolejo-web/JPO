@@ -8,10 +8,13 @@ from mathutils import Vector
 out = sys.argv[-2]; os.makedirs(out, exist_ok=True)
 sc = bpy.context.scene; cam = bpy.data.objects["Camera_maquette"]; sc.camera = cam
 r = sc.render; r.resolution_x, r.resolution_y, r.resolution_percentage = 1920, 1080, 100
-sc.display.render_aa = '16'
+sc.display.render_aa = os.environ.get("AA", "16")   # anticrénelage (baisser à 8 si le rendu plante)
 sh = sc.display.shading
 sh.show_cavity = True; sh.cavity_type = 'WORLD'; sh.cavity_ridge_factor = 0.6; sh.cavity_valley_factor = 0.8
-sh.show_shadows = True; sh.shadow_intensity = 0.45
+sh.show_shadows = os.environ.get("OMBRES", "1") == "1"; sh.shadow_intensity = 0.45
+r.resolution_percentage = int(os.environ.get("TAILLE", "100"))
+sc.view_settings.view_transform = "Standard"; sc.view_settings.exposure = 0.1   # couleurs franches
+sh.light = "STUDIO"; sh.color_type = "MATERIAL"
 cam.data.clip_start = 0.5; cam.data.clip_end = 6000
 EMP = {o["emplacement"]: o for o in bpy.data.collections["Emplacements_v5"].objects}
 NE = len(EMP); s = NE / 52.0       # taille par rapport à l'île à 4 joueurs

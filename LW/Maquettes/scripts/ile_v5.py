@@ -31,6 +31,7 @@ ECART = 12.0                       # chemin entre deux cases (m)
 L_CIBLE = N_CASES * (ECART + 4.0)  # longueur de la boucle visée
 GRADE = 0.095                      # pente max visée (10 % au plus)
 HS = 1.0 + 0.5 * (J / 4.0 - 1.0)   # hauteurs : x1 (4 joueurs), x1,125 (5), x1,25 (6)
+DETAIL = os.environ.get("DETAIL", "1") == "1"   # île détaillée (les 3 îles depuis le 16/12/2026 ; DETAIL=0 pour la version légère)
 SJ = J / 4.0                       # taille par rapport à l'île à 4 joueurs
 V = "v5"
 ROOT = "Ile_%dJ_v5" % J
@@ -100,6 +101,27 @@ M_MER = mat("Ile3_Mer_profonde", (0.006, 0.06, 0.15, 1))
 M_ECUME = mat("Ile3_Ecume", (0.85, 0.92, 0.92, 1))
 M_TOUFFE = mat("Ile3_Touffe", (0.22, 0.36, 0.07, 1))
 M_SOMMET = mat("Ile5_Roche_sommet", (0.30, 0.27, 0.22, 1))
+M_LFIG = mat("Ile5_Lave_figee", (0.03, 0.025, 0.03, 1))
+M_FEU3 = mat("Ile5_Feuillage_profond", (0.06, 0.36, 0.08, 1))
+# Palette « tropical vif » (16/12/2026) : couleurs plus franches et plus lumineuses que la palette grise d'avant.
+# Elle remplace les couleurs des matériaux partagés (les anciennes versions, désactivées, changent aussi).
+PALETTE = {
+    "Ile_Herbe": (0.14, 0.46, 0.05), "Ile3_Herbe_foncee": (0.05, 0.27, 0.04), "Ile_Herbe_claire": (0.34, 0.62, 0.07),
+    "Ile_Herbe_basse": (0.11, 0.36, 0.05), "Ile_Sable": (0.93, 0.72, 0.38), "Ile3_Sable_noir": (0.07, 0.06, 0.07),
+    "Ile3_Lagon": (0.00, 0.58, 0.58), "Ile3_Lagon_clair": (0.12, 0.85, 0.70), "Ile3_Mer_profonde": (0.00, 0.14, 0.40),
+    "Ile3_Ecume": (0.96, 0.99, 0.99), "Ile3_Falaise": (0.40, 0.21, 0.10), "Ile_Roche": (0.46, 0.36, 0.26),
+    "Ile5_Roche_sommet": (0.50, 0.42, 0.32), "Ile_Volcan": (0.26, 0.12, 0.07), "Ile_Lave": (1.00, 0.28, 0.00),
+    "Ile5_Lave_figee": (0.03, 0.025, 0.03), "Ile3_Chemin": (0.60, 0.33, 0.13), "Ile_Riviere": (0.00, 0.52, 0.88),
+    "Ile_Cascade": (0.82, 0.96, 1.00), "Ile_Feuillage": (0.20, 0.56, 0.06), "Ile_Feuillage2": (0.45, 0.75, 0.10),
+    "Ile5_Feuillage_profond": (0.06, 0.36, 0.08), "Ile_Palme": (0.30, 0.64, 0.08), "Ile_Tronc": (0.36, 0.19, 0.08),
+    "Ile3_Touffe": (0.42, 0.66, 0.08), "Ile5_Herbe_haute": (0.22, 0.56, 0.06), "Ile5_Herbe_jaune": (0.58, 0.66, 0.10),
+    "Ile5_Buisson": (0.10, 0.44, 0.08), "Ile_Fumee": (0.78, 0.76, 0.75), "Ile_Bois": (0.50, 0.29, 0.12),
+    "Ile_Fond_marin": (0.80, 0.70, 0.45)}
+for n, c in PALETTE.items():
+    m = bpy.data.materials.get(n) or bpy.data.materials.new(n)
+    m.diffuse_color = (*c, 1.0); m.roughness = 0.8
+w_ = scene.world or bpy.data.worlds.new("Monde"); scene.world = w_; w_.color = (0.42, 0.68, 0.95)   # ciel bleu
+scene.view_settings.view_transform = "Standard"; scene.view_settings.look = "None"; scene.view_settings.exposure = 0.1   # couleurs franches (AgX les grisait)
 
 # ---------------------------------------------------------------- plan (unités de dessin)
 # Chemin : points de passage dans le sens horaire, depuis le Départ 1 au nord.
@@ -177,6 +199,31 @@ kd.balance()
 def h_volcano(r):
     if r < 12: return (108.0 + 10.0 * (r / 12.0) ** 2) * HS
     t = max(0.0, 1.0 - (r - 12.0) / (95.0 * K)); return 120.0 * HS * t * t
+# Volcan irrégulier (v5, 16/12/2026) : base déformée, cratère ébréché du côté de la grande coulée,
+# ravines et arêtes qui descendent du sommet, langues de lave figée sur les flancs.
+BRECHE = math.radians(25)          # direction de la brèche du cratère (et de la grande coulée)
+def ang_d(a, b): return (a - b + math.pi) % (2 * math.pi) - math.pi
+def lave_figee(th, r):
+    """Vrai si (angle, distance au centre du volcan) tombe dans une langue de lave figée."""
+    for a0, w in ((-1.2, 0.10), (2.2, 0.08), (3.4, 0.12), (0.9, 0.07)):
+        if abs(ang_d(th, a0 + 0.08 * math.sin(r / 6.0))) < w * (1.2 - 0.4 * ss(15, 70 * K, r)) and 16 < r < 78 * K: return True
+    return False
+def h_volc(x, y):
+    dx, dy = x - VX, y - VY; r = math.hypot(dx, dy); th = math.atan2(dy, dx)
+    if r > 120 * K: return 0.0
+    # base irrégulière : le volcan s'étire vers le sud-ouest et se creuse au nord
+    re = r * (1.0 + 0.13 * math.sin(th - 0.6) + 0.06 * math.sin(2 * th + 1.3) + 0.10 * noise.noise(Vector((dx / 30.0, dy / 30.0, 2.2))))
+    h = h_volcano(re)
+    # cratère ébréché : une échancrure qui part du bord du cratère et descend le flanc
+    gb = math.exp(-(ang_d(th, BRECHE) / 0.32) ** 2)
+    h -= 26.0 * HS * gb * (1.0 - ss(10, 50 * K, r)) * ss(4, 12, r)
+    # ravines et arêtes, plus marquées à mi-pente
+    amp = 6.5 * HS * ss(14, 32, r) * (1.0 - ss(55 * K, 100 * K, r))
+    g = abs(math.sin(7.0 * th + 1.8 * noise.noise(Vector((dx / 25.0, dy / 25.0, 7.7))) + r / 30.0))
+    h += amp * (g ** 0.6 - 0.65)
+    # langues de lave figée : un léger bourrelet
+    if lave_figee(th, r): h += 1.2 * HS
+    return max(0.0, h)
 def mountain(x, y, cx, cy, h, R, p):
     d = math.hypot(x - cx, y - cy)
     if d >= R * 1.3: return 0.0
@@ -214,7 +261,7 @@ def h_nat(x, y):
     rg3 = (1.0 - abs(noise.noise(Vector((x / 22.0, y / 22.0, 9.1))))) ** 3
     hl = (20.0 + 10.0 * n1 + 22.0 * rg + 8.0 * rg3) * HS * ss(18, 75, d) * val
     h += max(0.0, hl - max(0.0, h - 3.0) * 0.5)
-    h = max(h, h_volcano(math.hypot(x - VX, y - VY)), relief(x, y))
+    h = max(h, h_volc(x, y), relief(x, y))
     h += 1.2 * noise.noise(Vector((x / 16.0, y / 16.0, 0.5))) * ss(10, 30, d)
     return h
 
@@ -328,7 +375,7 @@ def h_final(x, y):
     return h
 
 # ---------------------------------------------------------------- sol
-STEP = 1.8; EXT = max(CA, CB) + 45.0     # grille du sol plus fine (v5 : 2,5 m avant)
+STEP = 1.1 if DETAIL else 1.8; EXT = max(CA, CB) + 45.0     # grille du sol (2,5 m au début de la v5)
 ng = int(2 * EXT / STEP) + 1
 rnd = random.Random(5)
 bm = bmesh.new(); G = []
@@ -349,7 +396,7 @@ for j in range(ng - 1):
         tris = ((a, b, c), (a, c, d)) if (i + j) % 2 else ((a, b, d), (b, c, d))
         for t in tris: bm.faces.new(t)
 for v in [v for v in bm.verts if not v.link_faces]: bm.verts.remove(v)
-SOL_MATS = [M_SABLE, M_SNOIR, M_HERBE, M_HFONCE, M_HCLAIRE, M_FALAISE, M_VOLC, M_CHEMIN, M_HBASSE, M_FOND, M_SOMMET]
+SOL_MATS = [M_SABLE, M_SNOIR, M_HERBE, M_HFONCE, M_HCLAIRE, M_FALAISE, M_VOLC, M_CHEMIN, M_HBASSE, M_FOND, M_SOMMET, M_LFIG]
 bm.faces.ensure_lookup_table(); bm.faces.index_update()
 FACE_MAT = []
 RV_ROCK, RV_GRASS = 50.0 * K, 64.0 * K
@@ -360,6 +407,7 @@ for f in bm.faces:
     _, _, dp = kd.find((c.x, c.y, 0.0))
     if c.z < -0.3: mi = 9
     elif dp < 3.6: mi = 7
+    elif rv < RV_GRASS * 1.15 and lave_figee(math.atan2(c.y - VY, c.x - VX), rv) and c.z > 3: mi = 11
     elif rv < RV_GRASS and nz < 0.55 and c.z > 25 * HS: mi = 6
     elif nz < 0.40: mi = 5
     elif c.z > 62 * HS: mi = 10
@@ -491,10 +539,10 @@ log("cascade nord-ouest: %.1f m" % h2)
 
 # ---------------------------------------------------------------- volcan
 disc("Lave_cratere_v5", VX, VY, 108.0 * HS + 1.3, 8.5, M_LAVE, C_VOLC, seg=24)
-for j, ang in enumerate((25, 150)):
+for j, ang in enumerate((25, 160)):
     pts = []; a0 = math.radians(ang)
     for s in range(0, 22):
-        r = 11.5 + s * 2.0; a = a0 + 0.08 * math.sin(s / 2.0)
+        r = (6.0 if j == 0 else 11.5) + s * 2.0; a = a0 + 0.08 * math.sin(s / 2.0)
         x, y = VX + r * math.cos(a), VY + r * math.sin(a); g = ground(x, y)
         pts.append((Vector((x, y)), (g[0].z if g else h_nat(x, y)) + 0.3, lerp(1.9, 0.7, s / 21)))
     ribbon("Coulee_lave_%d_v5" % (j + 1), pts, lambda a: 0, [M_LAVE], C_VOLC)
@@ -517,6 +565,7 @@ M_TRONC = mat("Ile_Tronc"); M_FEU = mat("Ile_Feuillage"); M_FEU2 = mat("Ile_Feui
 M_FJ = mat("Ile_Fleur_jaune"); M_FR = mat("Ile_Fleur_rouge")
 rp = random.Random(21)
 def tube(bm, pts, radii, seg, mi):
+    if DETAIL: seg += 4
     rings = []
     for k, (p, r) in enumerate(zip(pts, radii)):
         p = Vector(p); d = (Vector(pts[min(k + 1, len(pts) - 1)]) - Vector(pts[max(k - 1, 0)])).normalized()
@@ -527,11 +576,13 @@ def tube(bm, pts, radii, seg, mi):
             f = bm.faces.new((rings[k][s], rings[k][(s + 1) % seg], rings[k + 1][(s + 1) % seg], rings[k + 1][s])); f.material_index = mi
     f = bm.faces.new(rings[-1]); f.material_index = mi
 def blob(bm, c, r, mi, sub=2, sc=(1, 1, 1), jit=0.10):
+    if DETAIL: sub += 1; jit *= 0.7
     res = bmesh.ops.create_icosphere(bm, subdivisions=sub, radius=r, matrix=Matrix.Translation(c) @ Matrix.Diagonal((*sc, 1.0)))
     for v in res["verts"]:
         v.co += Vector((rp.uniform(-1, 1), rp.uniform(-1, 1), rp.uniform(-1, 1))) * r * jit
     for f in {f for v in res["verts"] for f in v.link_faces}: f.material_index = mi
 def leaf(bm, base, ang, L, rise, droop, w, segs, mi, fold=0.10):
+    if DETAIL: segs *= 2
     d = Vector((math.cos(ang), math.sin(ang), 0.0)); n = Vector((-d.y, d.x, 0.0)); rows = []
     for i in range(segs + 1):
         t = i / segs
@@ -547,30 +598,39 @@ def proto(name, mats, build):
     for m in mats: me.materials.append(m)
     ob = bpy.data.objects.new(name, me); C_PROTO.objects.link(ob); return ob
 
+def canopy(bm, c, r, mi, sc=(1, 1, 1), sub=2, pinch=0.0, jit=0.035):
+    """Feuillage à grandes facettes nettes (style de la référence de LW) : une forme simple, sans bosses."""
+    c = Vector(c); res = bmesh.ops.create_icosphere(bm, subdivisions=sub, radius=r, matrix=Matrix.Translation(c) @ Matrix.Diagonal((*sc, 1.0)))
+    for v in res["verts"]:
+        l = v.co - c; t = l.z / (r * sc[2])
+        if pinch and t > 0: k = 1.0 - pinch * t ** 1.6; l.x *= k; l.y *= k
+        v.co = c + l * (1.0 + rp.uniform(-jit, jit))
+    for f in {f for v in res["verts"] for f in v.link_faces}: f.material_index = mi
+# Arbres refaits le 16/12/2026 d'après l'image de référence de LW : une grosse forme de feuillage par arbre
+# (boule, goutte, plateaux), grandes facettes, couleurs franches.
 def b_rond(bm):
-    tube(bm, [(0, 0, -0.4), (0.12, 0.0, 1.6), (0.10, 0.12, 3.2), (0.0, 0.05, 4.6)], [0.40, 0.33, 0.28, 0.22], 8, 0)
-    for c, r in (((0, 0, 5.7), 2.1), ((1.0, 0.6, 5.0), 1.5), ((-0.9, -0.5, 5.2), 1.6), ((0.2, -0.5, 6.7), 1.4), ((-0.4, 0.8, 6.3), 1.3)):
-        blob(bm, c, r, 1)
+    tube(bm, [(0, 0, -0.4), (0.15, 0.0, 1.8), (0.1, 0.1, 3.4), (0.0, 0.05, 4.4)], [0.42, 0.34, 0.28, 0.24], 7, 0)
+    tube(bm, [(0.1, 0.05, 3.2), (1.0, 0.3, 4.3)], [0.15, 0.09], 6, 0)
+    canopy(bm, (0, 0, 6.3), 2.9, 1, sc=(1, 1, 0.92))
+    canopy(bm, (1.6, 0.5, 5.0), 1.5, 1, sub=1)
 def b_haut(bm):
-    tube(bm, [(0, 0, -0.4), (0.1, 0.05, 2.5), (0.0, 0.15, 5.0), (-0.1, 0.1, 7.2), (0.0, 0.0, 9.0)], [0.44, 0.36, 0.30, 0.25, 0.18], 8, 0)
-    tube(bm, [(0.05, 0.1, 6.0), (0.9, 0.3, 7.0)], [0.14, 0.08], 6, 0)
-    for c, r in (((0, 0, 8.3), 1.9), ((0, 0.1, 9.9), 1.6), ((0, 0, 11.2), 1.1), ((1.1, 0.3, 7.3), 1.2), ((-0.9, -0.4, 7.7), 1.1)):
-        blob(bm, c, r, 1)
+    tube(bm, [(0, 0, -0.4), (0.1, 0.05, 2.5), (0.0, 0.12, 5.0), (0.0, 0.05, 7.0)], [0.40, 0.33, 0.27, 0.22], 7, 0)
+    canopy(bm, (0, 0, 9.0), 2.3, 1, sc=(1, 1, 2.0), pinch=0.75)
 def b_parasol(bm):
-    tube(bm, [(0, 0, -0.4), (0.15, 0.05, 2.0), (0.45, 0.15, 4.0), (0.75, 0.3, 5.6)], [0.40, 0.33, 0.27, 0.22], 8, 0)
-    top = Vector((0.75, 0.3, 5.6))
-    for k in range(4):
-        a = 2 * math.pi * k / 4 + 0.4; e = top + Vector((1.9 * math.cos(a), 1.9 * math.sin(a), 1.0))
+    tube(bm, [(0, 0, -0.4), (0.15, 0.05, 2.0), (0.45, 0.15, 4.0), (0.75, 0.3, 5.4)], [0.40, 0.33, 0.27, 0.22], 7, 0)
+    top = Vector((0.75, 0.3, 5.4))
+    for a, L, z in ((0.4, 2.2, 0.9), (2.5, 2.0, 0.5), (4.3, 1.8, 1.3)):
+        e = top + Vector((L * math.cos(a), L * math.sin(a), z))
         tube(bm, [top, e], [0.16, 0.09], 6, 0)
-        blob(bm, e + Vector((0, 0, 0.4)), 1.5, 1, sc=(1, 1, 0.45))
-    blob(bm, top + Vector((0, 0, 1.6)), 2.9, 1, sc=(1, 1, 0.42))
+        canopy(bm, e + Vector((0, 0, 0.5)), 1.9, 1, sc=(1, 1, 0.42))
+    canopy(bm, top + Vector((0, 0, 2.0)), 3.3, 1, sc=(1, 1, 0.38))
 def b_palmier(bm):
     pts = [(0.9 * (k / 7) ** 2, 0.0, 6.4 * k / 7 - 0.4) for k in range(8)]
     tube(bm, pts, [0.30 - 0.012 * k + (0.03 if k % 2 else 0) for k in range(8)], 7, 0)
     tp = Vector(pts[-1])
     for k in range(9):
         a = 2 * math.pi * k / 9 + rp.uniform(-0.15, 0.15)
-        leaf(bm, tp, a, rp.uniform(3.2, 3.8), 0.55, 1.15, 0.42, 6, 1, fold=0.25)
+        leaf(bm, tp, a, rp.uniform(3.4, 4.0), 0.55, 1.15, 0.62, 5, 1, fold=0.30)
     for k in range(3):
         a = 2 * math.pi * k / 3 + 0.5
         blob(bm, tp + Vector((0.28 * math.cos(a), 0.28 * math.sin(a), -0.3)), 0.2, 0, sub=1, jit=0.05)
@@ -579,7 +639,7 @@ def b_fougere(bm):
         a = 2 * math.pi * k / 11 + rp.uniform(-0.2, 0.2)
         leaf(bm, (0, 0, 0), a, rp.uniform(1.2, 1.5), 1.6, 1.7, 0.24, 4, 0, fold=0.15)
 def b_rocher(bm):
-    res = bmesh.ops.create_icosphere(bm, subdivisions=2, radius=1.35)
+    res = bmesh.ops.create_icosphere(bm, subdivisions=3 if DETAIL else 2, radius=1.35)
     for v in res["verts"]:
         k = 1.0 + 0.22 * noise.noise(v.co * 0.9 + Vector((3.3, 1.1, 0.7)))
         v.co = Vector((v.co.x * k, v.co.y * k * 0.92, max(-0.5, v.co.z * k * 0.78)))
@@ -596,7 +656,7 @@ def b_touffe(bm):
 
 PR = {"Proto2_Arbre_rond": proto("Proto6_Arbre_rond", [M_TRONC, M_FEU], b_rond),
       "Proto2_Arbre_haut": proto("Proto6_Arbre_haut", [M_TRONC, M_FEU2], b_haut),
-      "Proto2_Arbre_parasol": proto("Proto6_Arbre_parasol", [M_TRONC, M_FEU], b_parasol),
+      "Proto2_Arbre_parasol": proto("Proto6_Arbre_parasol", [M_TRONC, M_FEU3], b_parasol),
       "Proto2_Palmier": proto("Proto6_Palmier", [M_TRONC, M_PALME], b_palmier),
       "Proto2_Fougere": proto("Proto6_Fougere", [M_PALME], b_fougere),
       "Proto2_Rocher": proto("Proto6_Rocher", [M_ROCHE], b_rocher),
@@ -673,6 +733,81 @@ for k in range(16):
     th = rv_.uniform(0, 6.283); rr = coast_r(th) + rv_.uniform(4, 30)
     place("Proto2_Rocher", rr * math.cos(th), rr * math.sin(th), -0.6, rv_.uniform(1.5, 3.0), rv_.uniform(0, 6.283))
 log("vegetation:", ", ".join("%s=%d" % (k.split("_", 1)[1], v) for k, v in sorted(COUNT.items())), "total", sum(COUNT.values()))
+
+# ---------------------------------------------------------------- couvert au sol (île détaillée)
+# Herbes, buissons et petites fougères, fusionnés en quelques gros objets (un par type) pour rester léger.
+if DETAIL:
+    M_HERBE2 = mat("Ile5_Herbe_haute"); M_HERBE3 = mat("Ile5_Herbe_jaune")
+    M_BUIS = mat("Ile5_Buisson")
+    def tpl_herbe(rr, n, hmin, hmax, rad):
+        V_, F_ = [], []
+        for k in range(n):
+            a = 2 * math.pi * k / n + rr.uniform(-0.3, 0.3); r0 = rr.uniform(0.0, rad)
+            bx, by = r0 * math.cos(a), r0 * math.sin(a); px, py = -math.sin(a) * 0.05, math.cos(a) * 0.05
+            tl = rr.uniform(hmin, hmax); lean = rr.uniform(0.15, 0.45)
+            i0 = len(V_)
+            V_ += [(bx + px, by + py, -0.05), (bx - px, by - py, -0.05),
+                   (bx + math.cos(a) * lean * 0.5 + px * 0.6, by + math.sin(a) * lean * 0.5 + py * 0.6, tl * 0.55),
+                   (bx + math.cos(a) * lean * 0.5 - px * 0.6, by + math.sin(a) * lean * 0.5 - py * 0.6, tl * 0.55),
+                   (bx + math.cos(a) * lean, by + math.sin(a) * lean, tl)]
+            F_ += [(i0, i0 + 1, i0 + 3, i0 + 2), (i0 + 2, i0 + 3, i0 + 4)]
+        return V_, F_
+    def tpl_mesh(build):
+        bm = bmesh.new(); build(bm); bm.verts.ensure_lookup_table()
+        V_ = [tuple(v.co) for v in bm.verts]; F_ = [tuple(v.index for v in f.verts) for f in bm.faces]; bm.free(); return V_, F_
+    rr = random.Random(31)
+    TPL = {"herbe": [tpl_herbe(rr, 9, 0.35, 0.7, 0.25) for _ in range(4)],
+           "herbe_haute": [tpl_herbe(rr, 7, 0.8, 1.4, 0.3) for _ in range(3)],
+           "buisson": [tpl_mesh(lambda bm: [blob(bm, (rr.uniform(-0.4, 0.4), rr.uniform(-0.4, 0.4), 0.35), rr.uniform(0.45, 0.7), 0, sub=1, sc=(1, 1, 0.8)) for _ in range(3)]) for _ in range(3)],
+           "fougere": [tpl_mesh(b_fougere) for _ in range(2)]}
+    PARTS = {k: ([], []) for k in TPL}
+    def add(kind, x, y, z, s, yaw, nor=None):
+        Vt, Ft = rr.choice(TPL[kind]); V_, F_ = PARTS[kind]; i0 = len(V_)
+        c, sn = math.cos(yaw), math.sin(yaw)
+        tz = Vector((0, 0, 1)) if nor is None else Vector((0, 0, 1)).lerp(nor, 0.6).normalized()
+        q = Vector((0, 0, 1)).rotation_difference(tz)
+        for (vx, vy, vz) in Vt:
+            p = q @ Vector((s * (vx * c - vy * sn), s * (vx * sn + vy * c), s * vz))
+            V_.append((x + p.x, y + p.y, z + p.z))
+        F_ += [tuple(i0 + i for i in f) for f in Ft]
+    rg_ = random.Random(55); NGc = int(EXT / 1.6)
+    for gx in range(-NGc, NGc + 1):
+        for gy in range(-NGc, NGc + 1):
+            x = gx * 1.6 + rg_.uniform(-0.7, 0.7); y = gy * 1.6 + rg_.uniform(-0.7, 0.7); a = rg_.random()
+            if coast_r(math.atan2(y, x)) - math.hypot(x, y) < -2: continue
+            g = ground(x, y)
+            if g is None: continue
+            loc, nor, fi, _ = g; mi = FACE_MAT[fi]
+            if mi not in (0, 2, 3, 4, 8) or nor.z < 0.55 or loc.z < 0.7: continue
+            _, _, dp = kd.find((x, y, 0.0))
+            if dp < 2.6: continue
+            _, ri, dr = kdr.find((x, y, 0.0))
+            if dr < RW[ri] + 1.0: continue
+            near = dp < 5.5 or any(math.hypot(x - cx, y - cy) < 7.0 for cx, cy, _ in CLR)
+            yaw = rg_.uniform(0, 6.283); z = loc.z
+            if mi == 0:                       # sable : quelques touffes près des arbres
+                if a < 0.10: add("herbe_haute", x, y, z, rg_.uniform(0.6, 0.9), yaw, nor)
+                continue
+            if near:                          # bords du chemin et des clairières : herbe rase
+                if a < 0.45: add("herbe", x, y, z, rg_.uniform(0.6, 1.0), yaw, nor)
+                continue
+            if a < 0.55: add("herbe", x, y, z, rg_.uniform(0.7, 1.3), yaw, nor)
+            elif a < 0.70: add("herbe_haute", x, y, z, rg_.uniform(0.8, 1.3), yaw, nor)
+            elif a < 0.78: add("buisson", x, y, z, rg_.uniform(0.8, 1.6), yaw, nor)
+            elif a < 0.84: add("fougere", x, y, z, rg_.uniform(0.6, 1.0), yaw, nor)
+    tot = 0
+    for kind, mm in (("herbe", [M_HERBE2, M_HERBE3]), ("herbe_haute", [M_HERBE2, M_TOUFFE]), ("buisson", [M_BUIS]), ("fougere", [M_PALME])):
+        V_, F_ = PARTS[kind]
+        if not F_: continue
+        me = bpy.data.meshes.new("Sol_" + kind + "_v5"); me.from_pydata(V_, [], F_); me.update()
+        for m in mm: me.materials.append(m)
+        if len(mm) > 1:   # deux teintes d'herbe, par plaques
+            idx = []
+            for p in me.polygons:
+                c = p.center; idx.append(1 if noise.noise(Vector((c.x / 25.0, c.y / 25.0, 4.4))) > 0.2 else 0)
+            me.polygons.foreach_set("material_index", idx)
+        C_VEG.objects.link(bpy.data.objects.new("Sol_" + kind + "_v5", me)); tot += len(F_)
+    log("couvert au sol: " + ", ".join("%s=%d faces" % (k, len(PARTS[k][1])) for k in PARTS) + ", total %d faces" % tot)
 
 # ---------------------------------------------------------------- motu (petite île)
 tm = math.radians(300); rm = reef_r(tm) + 10.0; MC = Vector((rm * math.cos(tm), rm * math.sin(tm)))

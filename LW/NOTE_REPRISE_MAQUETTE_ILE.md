@@ -64,6 +64,21 @@ Les objets des anciennes versions ont un préfixe (`v1_` à `v4_`). Seule la ver
 | Végétation | Environ 2 700 éléments, mêmes règles qu'en v4. **Modèles plus détaillés** (`Proto6_...`, créés par le script) : 220 à 450 faces par arbre au lieu de 30 à 50, palmes en lanières pliées, rochers bosselés. Le sol a aussi une grille plus fine (1,8 m au lieu de 2,5 m). Répartition : cocotiers sur la côte, jungle par bosquets, herbes et fougères sur les flancs des montagnes, roche nue sur les sommets au-dessus de 62 m et en haut du volcan |
 | Vie | 3 brachiosaures dans le sud et 5 ptérodactyles autour du volcan et des montagnes, en formes provisoires |
 
+### Île à 4 joueurs détaillée (16/12/2026)
+
+À la demande de LW, les 3 îles sont passées en version détaillée, avec le même relief (réglage `DETAIL`, actif par défaut ; images des îles à 5 et 6 dans `captures/v5_5J_detail/` et `captures/v5_6J_detail/`). Environ 3,5 millions de faces à 4 joueurs, 5,5 millions à 5, 7,5 millions à 6 :
+- sol en grille de 1,1 m (environ 260 000 faces) ;
+- arbres d'environ 1 650 faces, palmiers et fougères plus fins, rochers plus ronds ;
+- couvert au sol : herbes en deux teintes, herbes hautes, buissons et fougères, fusionnés en 4 objets `Sol_herbe_v5`, `Sol_herbe_haute_v5`, `Sol_buisson_v5`, `Sol_fougere_v5` (environ 1,3 million de faces).
+
+Retouches du même jour (demande de LW) :
+- **volcan irrégulier** (`h_volc`) : base déformée, cratère ébréché du côté de la grande coulée (`BRECHE`), ravines et arêtes, 4 langues de lave figée (`lave_figee`, matériau `Ile5_Lave_figee`) ;
+- **couleurs « tropical vif »** : dictionnaire `PALETTE` (remplace les couleurs des matériaux partagés), ciel bleu, gestion des couleurs en « Standard » au lieu d'AgX qui grisait tout ;
+- **arbres refaits d'après l'image de référence de LW** (fonction `canopy`) : une grosse forme de feuillage à grandes facettes par arbre (boule, goutte, plateaux), palmes plus larges.
+- **Animation des arbres dans Unity** : LW a choisi d'en décider plus tard. Rien n'est préparé pour ça.
+
+La scène fait environ 3,5 millions de faces. **Les ombres du rendu Workbench font planter Blender** sur cette île : pour les images, mettre `$env:OMBRES="0"` et `$env:AA="8"` avant `presentation_v5.py`. Images dans `captures/v5_detail/presentation/`.
+
 ### Les îles à 5 et 6 joueurs (v5)
 
 Même plan que l'île à 4 joueurs, agrandi pour que le chemin garde 12 m entre deux cases. Les hauteurs grandissent moitié moins vite que la taille (sinon le relief deviendrait trop plat ou trop écrasant). Il y a une zone de dés par joueur (une par tronçon de 13 cases).
@@ -202,3 +217,25 @@ Le fichier `circuit.blend` de départ (3 circuits plats pour 4, 5 et 6 joueurs) 
   - format FBX, 1 unité = 1 m, pivot au centre de la base ;
   - textures PNG de 1024 px au maximum ;
   - les fichiers vont plus tard dans `Assets/Models/Ile`.
+
+## Export vers Unity (fait le 16/12/2026)
+
+Choix de LW :
+- **Version jeu allégée** : la maquette détaillée reste pour les images ; l'export est une version légère (sol simplifié, herbe au sol remplacée par la couleur du sol et quelques touffes, arbres en 2 ou 3 niveaux de détail).
+- **Découpage « décor + positions »** : sol, volcan et formes d'eau en FBX ; chaque modèle de décor en FBX à part ; un fichier JSON avec les positions du décor et des emplacements de cases. Unity place tout par script.
+- **Eau** : les formes viennent de Blender, le shader d'eau animée sera fait dans Unity.
+- **Dossier** : `LW/Export_Unity/`, hors du projet Unity, tant que la version de Unity n'est pas choisie.
+
+Fait le 16/12/2026 : `LW/Export_Unity/` contient les 3 îles exportées et une fiche pour Albert (`LISEZ_MOI.md`).
+- Script `export_unity.py` (une île par lancement, avec `-Fichier` pour 5 et 6 joueurs, `-Dossier ..\Export_Unity`). Il n'enregistre pas le .blend.
+- Le sol n'est pas simplifié par Decimate (ça créait de longs triangles qui traversaient l'eau du lagon) : il est re-mesuré sur une grille régulière (`SOL_CIBLE` faces visées à 4 joueurs).
+- Les modèles de décor (dossier `Decor/`) ne sont réécrits qu'à l'export de l'île à 4 joueurs.
+- `verifier_export.py` (avec `$env:JOUEURS`) recharge l'export dans une scène vide et fait `controle_NJ.png`.
+- Poids : environ 76 000 / 93 000 / 111 000 faces pour le sol et le reste, plus le décor en LOD.
+
+## Maquettes envoyées sans l'herbe au sol (16/12/2026)
+
+Avec l'herbe au sol détaillée, la maquette à 6 joueurs faisait 107 Mo, au-dessus de la limite de GitHub (100 Mo par fichier). À la demande de LW, les 3 `.blend` sont enregistrés sans les objets `Sol_herbe_v5`, `Sol_herbe_haute_v5`, `Sol_buisson_v5` et `Sol_fougere_v5` (script `alleger_pour_git.py`) : 8,6 / 9,9 / 13,1 Mo.
+- **Pour retrouver l'herbe** (images détaillées) : relancer `ile_v5.py` pour l'île voulue (`$env:JOUEURS="4"`, `"5"` ou `"6"`), environ 2 minutes.
+- **Avant de commiter un .blend**, relancer `alleger_pour_git.py` sur ce fichier.
+- L'export Unity n'utilise pas l'herbe au sol : il marche avec ou sans.
