@@ -16,7 +16,7 @@ Le plan de travail de la version numérique jusqu'au rendu.
 
 LW supprime le projet actuel et crée le nouveau. Consignes à suivre :
 
-1. **Version de Unity** : la même pour toute l'équipe. Unity 6.3 (6000.3.5f1), comme l'ancien projet, sauf si l'équipe en choisit une autre ensemble.
+1. **Version de Unity** : **6000.4.4f1**, la même pour toute l'équipe.
 2. **Modèle** : projet **3D (URP)** dans Unity Hub.
 3. **Module Web** : installer « Web Build Support » pour cette version dans Unity Hub (chez tout le monde), puis choisir la plateforme **Web** dans Build Profiles.
 4. **Emplacement** : à la racine du dépôt JPO, à côté du dossier GDD. Ne pas toucher aux dossiers GDD et EQUIPE.
