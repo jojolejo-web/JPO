@@ -3,16 +3,17 @@
 table{border-collapse:collapse;margin:8px 0}td{border:1px solid #999;padding:4px 8px;vertical-align:top}</style></head>
 <body><h1>Viande et affrontements</h1>
 <h2>Les points de viande</h2>
-<table><tr><td><b>Jeton</b></td><td><b>Valeur</b></td><td><b>Dans la boîte</b></td></tr><tr><td><b>Steak</b></td><td>1 point</td><td>16</td></tr><tr><td><b>Entrecôte</b></td><td>5 points</td><td>16</td></tr><tr><td><b>Méga Cuisse de Dino</b></td><td>25 points</td><td>8</td></tr></table>
 <ul>
-<li>Les jetons servent de monnaie : on fait la monnaie avec la réserve (5 Steaks = 1 Entrecôte, 5 Entrecôtes = 1 Méga Cuisse).
+<li>La viande d'un joueur est un <b>nombre de Steaks</b> : 1 Steak = 1 point. Le jeu la compte tout seul.
 </li>
 <li>Chaque joueur commence avec 1 Steak.
 </li>
-<li>Si un joueur doit perdre des points alors que sa <b>banque</b> est à 0, il ne perd rien.
+<li>Si un joueur doit perdre des Steaks alors que sa <b>banque</b> est à 0, il ne perd rien.
 </li>
 <li>« Steak » sur une case ou une carte veut dire 1 point de viande.
 </li></ul>
+<p>Pour l'affichage et les animations, la viande peut se montrer avec 3 icônes :</p>
+<table><tr><td><b>Icône</b></td><td><b>Valeur</b></td></tr><tr><td><b>Steak</b></td><td>1 point</td></tr><tr><td><b>Entrecôte</b></td><td>5 points</td></tr><tr><td><b>Méga Cuisse de Dino</b></td><td>25 points</td></tr></table>
 <h2>Affrontements</h2>
 <p>Un affrontement a lieu quand un joueur s'arrête sur une case occupée par un autre joueur, ou quand une carte le déclenche.</p>
 <ol>

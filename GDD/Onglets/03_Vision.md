@@ -2,7 +2,7 @@
 
 ## Histoire
 
-De riches milliardaires larguent des chasseurs (quatre dans le jeu physique, jusqu'à six dans la version numérique) sur une île infestée de dinosaures. Leur objectif : chasser le plus possible et rapporter leur viande. La compétition est organisée… et seul le meilleur chasseur remportera le prix.
+De riches milliardaires larguent de quatre à six chasseurs sur une île infestée de dinosaures. Leur objectif : chasser le plus possible et rapporter leur viande. La compétition est organisée… et seul le meilleur chasseur remportera le prix.
 
 ## Ce que le joueur fait
 
@@ -19,6 +19,10 @@ Les quatre idées qui guident chaque choix de design. Une règle ou une carte qu
 2. **Élimination sous tension** : à chaque fin de phase, le dernier en viande sort de la partie.
 3. **Les éliminés jouent encore** : une carte **Mort** leur laisse un dernier coup à jouer.
 4. **Simple pour la famille** : 2 dés, des cases lisibles (icône de steak et valeur), des cartes au texte court et drôle.
+
+## Origine
+
+Jurassic Hunter est né d'un prototype de jeu de plateau physique (plateau imprimé, cartes, jetons, 4 joueurs), testé par l'équipe. Le projet n'en refait pas de version physique : il le transforme en **jeu de plateau en ligne**, jouable dans un navigateur. Les règles et les cartes du prototype servent de base.
 
 ## Inspirations
 

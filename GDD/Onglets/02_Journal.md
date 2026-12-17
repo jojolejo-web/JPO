@@ -4,6 +4,8 @@ Chaque décision tranchée, avec sa date et sa raison, de la plus récente à la
 
 | Date | Décision | Raison | Onglet |
 |---|---|---|---|
+| 17/12/2026 | Le projet Unity repart de zéro : LW supprime le projet actuel et en crée un nouveau | Partir d'une base propre | Production |
+| 17/12/2026 | Plus de jeu physique : le projet devient uniquement un jeu de plateau en ligne, jouable dans un navigateur. Le GDD est réécrit en ce sens ; l'onglet Matériel est supprimé, Règles du jeu devient le résumé des règles du jeu en ligne, et le prototype physique n'est plus qu'une origine (Vision) | Toute l'équipe travaille sur la version web | Tous |
 | 15/12/2026 | Nouveau sous-onglet Cartes à l'écran : pour chaque carte Action, Évènement et Mort, le choix demandé au joueur et l'effet à l'écran | Albert en a besoin pour programmer les cartes | Cartes à l'écran |
 | 15/12/2026 | Cartes : sac trop lourd à l'aveugle ; échanges entre deux joueurs au choix, soi compris ; 6ᵉ vitesse et terrain dégagé sur soi, pneu crevé et marche arrière sur un joueur choisi ; tronc sur une case libre jusqu'au prochain tour de celui qui le pose ; concurrent cherché devant soi | Règles des cartes précisées pour le numérique et le physique | Cartes Action, Cartes à l'écran |
 | 15/12/2026 | Réseau : Unity Netcode avec Relay | Outils de Unity, code de salon fourni, marche dans le navigateur | Version numérique, Production |

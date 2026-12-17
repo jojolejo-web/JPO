@@ -1,6 +1,6 @@
 # Cartes Action
 
-Trois familles, reconnaissables à l'icône dans les coins : steak, empreintes de pas ou cartes. Textes et nombres d'exemplaires relevés sur les cartes imprimées de l'équipe (photos du 14/12/2026).
+Trois familles, reconnaissables à l'icône dans les coins : steak, empreintes de pas ou cartes. Textes repris des cartes du prototype de l'équipe.
 
 ## Cartes Steak
 
@@ -17,7 +17,7 @@ Trois familles, reconnaissables à l'icône dans les coins : steak, empreintes d
 | Texte | Effet | Exemplaires |
 |---|---|---|
 | Le moteur de la jeep explose. | Choisissez un joueur qui ne peut pas se déplacer durant ce tour | 2 |
-| Le pneu avant droit de la jeep crève. | Le joueur a -2 sur son prochain lancer | 2 en numérique seulement (pas dans le jeu physique) |
+| Le pneu avant droit de la jeep crève. | Le joueur a -2 sur son prochain lancer | 2 |
 | Oups, mauvais chemin. | Changez la direction du joueur choisi | 2 |
 | Vous avez tous oublié vos munitions. | Tous les joueurs retournent au point de départ le plus proche de leur position, sans pouvoir être arrêtés | 2 |
 | Un tronc bloque le chemin, impossible de passer par-dessus. | Choisissez une case libre (sans Jeep, pas un Départ) à bloquer jusqu'au début de votre prochain tour (pion blocage) | 2 |
@@ -43,9 +43,9 @@ Trois familles, reconnaissables à l'icône dans les coins : steak, empreintes d
 | Famille | Cartes différentes | Exemplaires |
 |---|---|---|
 | Steak | 5 | 11 |
-| Déplacement | 10 imprimées (+ le pneu crevé, numérique) | 17 (19 en numérique) |
+| Déplacement | 11 | 19 |
 | Pioche | 5 | 10 |
-| **Total** | **20 imprimées** (21 en numérique) | **38** (40 en numérique) |
+| **Total** | **21** | **40** |
 
 ## Règles précisées par les cartes
 

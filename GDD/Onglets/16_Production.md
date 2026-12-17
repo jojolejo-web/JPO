@@ -9,7 +9,23 @@ Le plan de travail de la version numérique jusqu'au rendu.
 | Rendu | Fin janvier 2027 (31/01/2027), soit environ 7 semaines à partir du 15/12/2026, vacances comprises |
 | Équipe | 4 personnes : Albert, Jojo, LW, Luffy |
 | Outil | Unity (dépôt GitHub JPO), GDD dans le dossier GDD du dépôt ; Unity Netcode et Relay pour le jeu en ligne |
+| Projet Unity | **Repart de zéro** : LW supprime le projet actuel (projet vide d'exemple) et en crée un nouveau dans le dépôt JPO |
 | Plateforme du rendu | Web (navigateur) |
+
+## Nouveau projet Unity
+
+LW supprime le projet actuel et crée le nouveau. Consignes à suivre :
+
+1. **Version de Unity** : la même pour toute l'équipe. Unity 6.3 (6000.3.5f1), comme l'ancien projet, sauf si l'équipe en choisit une autre ensemble.
+2. **Modèle** : projet **3D (URP)** dans Unity Hub.
+3. **Module Web** : installer « Web Build Support » pour cette version dans Unity Hub (chez tout le monde), puis choisir la plateforme **Web** dans Build Profiles.
+4. **Emplacement** : à la racine du dépôt JPO, à côté du dossier GDD. Ne pas toucher aux dossiers GDD et EQUIPE.
+5. **Fichiers à ne pas envoyer sur GitHub** : garder un .gitignore Unity (Library, Temp, Obj, Logs, Build, UserSettings ne partent pas sur GitHub).
+6. **Dossiers** dans Assets : Models (avec Cases, Ile, Pions), Scenes, Scripts, Prefabs, Materials, Textures, UI, Audio.
+7. **Scène de départ** : une scène Ile_4_joueurs avec la maquette de l'île.
+8. **Envoi** : prévenir Albert avant d'envoyer le nouveau projet sur la branche main, pour que personne ne travaille dans l'ancien en même temps.
+
+Albert ajoute ensuite les paquets réseau (Netcode for GameObjects, Unity Transport, Multiplayer Services pour Relay).
 
 ## Contenu de la version 1
 
@@ -21,7 +37,7 @@ La version 1 est une partie **en ligne** complète, jouable dans un navigateur.
 | Bots | Niveaux Facile et Normal, réglés par l'hôte |
 | Plateau | Une île par nombre de joueurs ; un Départ par joueur suivi de 12 cases de jeu, valeurs tirées au hasard |
 | Règles | Toutes : tour de jeu, cases, affrontements, phases, élimination, Steak en or, cartes Mort |
-| Cartes | 40 Action (les 38 du physique et 2 pneus crevés), 38 Évènement, 6 Mort |
+| Cartes | 40 Action, 38 Évènement, 6 Mort |
 | Mode de jeu | Équilibré |
 | Interface | HUD, plateau explorable, caméra qui suit les Jeeps |
 
@@ -86,9 +102,9 @@ L'équipe refait une grande partie des visuels 2D, et améliore ceux qu'elle gar
 
 | Élément | Détail | Qui |
 |---|---|---|
-| Dos des cartes | Action, Évènement, Mort : à reprendre à partir des dos imprimés | À répartir |
-| Faces Action | 21 cartes différentes (les 20 imprimées et le pneu crevé) | À répartir |
-| Faces Évènement | 23 cartes différentes (9 imprimées, 14 nouvelles) | À répartir |
+| Dos des cartes | Action, Évènement, Mort : à reprendre à partir des dos du prototype | À répartir |
+| Faces Action | 21 cartes différentes (20 existent déjà, plus le pneu crevé) | À répartir |
+| Faces Évènement | 23 cartes différentes (9 existent déjà, 14 nouvelles) | À répartir |
 | Faces Mort | 6 cartes | À répartir |
 | Icônes des familles Action | Steak, empreintes de pas, cartes | À répartir |
 | Textures des cases | Symboles de valeur (+1, +2, +3, -1, -2), crâne, flèche du Départ, numéros D1 à D6 | À répartir |
@@ -98,7 +114,6 @@ L'équipe refait une grande partie des visuels 2D, et améliore ceux qu'elle gar
 | Marqueurs J1 à J6 | Les numéros et les couleurs des joueurs, sur les marqueurs des Jeeps | À répartir |
 | Écrans | Titre avec le logo, créer ou rejoindre un salon avec code, réglage des bots, fin de partie | À répartir |
 | Annonces | Fin de phase, élimination, Steak en or, affrontement, victoire | À répartir |
-| Jeu physique | Plateau redessiné (52 cases), 22 nouvelles cartes Évènement, 16 cartes Évènement sans numéros de cases, 12 nouvelles tuiles, mise en page de la fiche de règles | À répartir |
 
 ## Son
 

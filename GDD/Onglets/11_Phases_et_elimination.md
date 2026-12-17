@@ -8,16 +8,14 @@
 | Phase 2 | 6 à 8 | Fin de phase 2 |
 | Phase 3 | 9 à 11 | Fin de partie |
 
-C'est le découpage du jeu physique à 4 joueurs : 1 éliminé par fin de phase, il reste exactement 1 joueur après la 3ᵉ.
-
-Dans la version numérique, les phases restent les mêmes (5 / 3 / 3 tours). À 5 ou 6 joueurs, certaines fins de phase éliminent 2 joueurs : voir le tableau dans Version numérique.
+Les phases sont les mêmes quel que soit le nombre de joueurs. À 4 joueurs, chaque fin de phase élimine 1 joueur ; à 5 ou 6 joueurs, certaines en éliminent 2 : voir le tableau dans Version numérique.
 
 ## Fin de phase
 
-Quand le pion indicateur de tour atteint un drapeau de fin de phase :
+Quand le pion de la frise atteint une fin de phase :
 
 1. Le joueur qui a le moins de viande est éliminé (les 2 qui en ont le moins, quand la fin de phase élimine 2 joueurs). En cas d'égalité, on joue un **Steak en or**.
-2. Le joueur éliminé défausse ses cartes Action, rend toute sa viande, et son pion est retiré du plateau.
+2. Le joueur éliminé perd ses cartes Action et sa viande, et sa Jeep quitte l'île.
 3. Il pioche une carte **Mort** et la joue immédiatement.
 
 ## Steak en or
