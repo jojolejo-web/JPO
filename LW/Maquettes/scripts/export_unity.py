@@ -116,14 +116,25 @@ def nettoie(o):
     """Fusionne les sommets confondus (le lagon est un anneau qui part du centre : ses faces du centre ont 2 sommets au même endroit)."""
     bm = bmesh.new(); bm.from_mesh(o.data); bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=0.001)
     bmesh.ops.dissolve_degenerate(bm, edges=bm.edges, dist=0.001); bm.to_mesh(o.data); bm.free()
-def groupe(nom_fbx, objs):
+def vers_le_haut(o):
+    """Eau : Unity n'affiche qu'une face ; les plans d'eau tournés vers le bas (mer, lagon, récif) sont retournés vers le ciel."""
+    bm = bmesh.new(); bm.from_mesh(o.data)
+    bas = [f for f in bm.faces if f.normal.z < -0.1]
+    if bas: bmesh.ops.reverse_faces(bm, faces=bas)
+    bm.to_mesh(o.data); bm.free()
+    return len(bas)
+def groupe(nom_fbx, objs, haut=False):
     objs = [copie(o, o.name.replace("_v5", "")) for o in objs if o.type == 'MESH']
-    for o in objs: nettoie(o)
+    for o in objs:
+        nettoie(o)
+        if haut:
+            n = vers_le_haut(o)
+            if n: log("  %s : %d faces retournees vers le haut" % (o.name, n))
     FACES[nom_fbx] = export(os.path.join(DIR, nom_fbx + ".fbx"), objs); log("%s: %d objets, %d faces" % (nom_fbx, len(objs), FACES[nom_fbx]))
 groupe("Chemin", list(coll("Chemin_v5").objects))
 groupe("Pont", list(coll("Pont_v5").objects))
 groupe("Volcan_effets", list(coll("Volcan_v5").objects))
-groupe("Eau", list(coll("Eau_v5").objects))
+groupe("Eau", list(coll("Eau_v5").objects), haut=True)
 
 # ---------------------------------------------------------------- décor : un FBX par modèle, 3 niveaux de détail
 protos = {o.data: o.name.replace("Proto6_", "") for o in coll("Prototypes_v5").objects}
