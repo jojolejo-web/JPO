@@ -2,7 +2,8 @@
  "ile": "6 joueurs",
  "version": "v5",
  "unites": "1 unite = 1 m",
- "reperes": "positions en coordonnees Unity (Y vers le haut), rotations en quaternion x,y,z,w ; a verifier a la premiere importation",
+ "reperes": "positions en coordonnees Unity (Y vers le haut), rotations en quaternion x,y,z,w",
+ "couleurs_sommets": "sol, chemin, pont, motu, fumee et decor : couleurs dans les sommets (RVB = couleur x ombrage des creux, A = vent), materiau Ile_Couleurs",
  "emplacements": [
   {
    "nom": "Emplacement_01_D1",
@@ -91125,6 +91126,7 @@
   "Ile_Cascade": "#E9FAFF",
   "Ile_Case_Depart_Bleu": "#5A94ED",
   "Ile_Case_Neutre": "#EDEDE6",
+  "Ile_Couleurs": "#FFFFFF",
   "Ile_Dino": "#B1C294",
   "Ile_Feuillage": "#7BC447",
   "Ile_Feuillage2": "#B1E05A",

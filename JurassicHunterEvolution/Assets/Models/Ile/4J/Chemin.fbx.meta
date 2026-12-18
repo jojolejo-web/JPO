@@ -9,6 +9,11 @@ ModelImporter:
       assembly: UnityEngine.CoreModule
       name: Ile3_Chemin
     second: {fileID: 2100000, guid: 9d8640b9bf4493144a594cd40ab26e46, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Ile_Couleurs
+    second: {fileID: 2100000, guid: 835d3a7f26eb7f545a7e0e2776092b5d, type: 2}
   materials:
     materialImportMode: 1
     materialName: 0

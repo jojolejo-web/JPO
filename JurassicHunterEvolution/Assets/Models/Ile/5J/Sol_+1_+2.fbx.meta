@@ -12,6 +12,11 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: Ile_Couleurs
+    second: {fileID: 2100000, guid: 835d3a7f26eb7f545a7e0e2776092b5d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: Ile_Fond_marin
     second: {fileID: 2100000, guid: 7cf99015049e8e84296012a2ade07610, type: 2}
   - first:

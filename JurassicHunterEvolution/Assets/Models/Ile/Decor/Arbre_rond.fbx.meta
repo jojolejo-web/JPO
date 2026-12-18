@@ -7,6 +7,11 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: Ile_Couleurs
+    second: {fileID: 2100000, guid: 835d3a7f26eb7f545a7e0e2776092b5d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: Ile_Feuillage
     second: {fileID: 2100000, guid: 1f35cb2f6eb866441b2106cc79574b9e, type: 2}
   - first:

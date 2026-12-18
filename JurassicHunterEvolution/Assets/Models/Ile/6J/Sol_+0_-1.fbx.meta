@@ -17,6 +17,11 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: Ile_Couleurs
+    second: {fileID: 2100000, guid: 835d3a7f26eb7f545a7e0e2776092b5d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: Ile_Herbe
     second: {fileID: 2100000, guid: 6dee8150c25790f4bad11dfa5cc1b183, type: 2}
   - first:

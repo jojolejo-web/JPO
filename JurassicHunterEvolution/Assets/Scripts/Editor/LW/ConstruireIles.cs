@@ -32,6 +32,7 @@ namespace LW
         [MenuItem("LW/Construire les îles")]
         public static void ToutConstruire()
         {
+            ReglerRendu.Regler();
             var couleurs = new Dictionary<string, Color>();
             foreach (var j in new[] { 4, 5, 6 }) LireCouleurs(j, couleurs);
             var mats = CreerMateriaux(couleurs);
@@ -39,7 +40,7 @@ namespace LW
             var scenes = new List<EditorBuildSettingsScene>();
             foreach (var j in new[] { 4, 5, 6 })
             {
-                string chemin = ConstruireScene(j);
+                string chemin = ConstruireScene(j, mats);
                 if (chemin != null) scenes.Add(new EditorBuildSettingsScene(chemin, true));
             }
             EditorBuildSettings.scenes = scenes.ToArray();
@@ -59,22 +60,55 @@ namespace LW
                 if (ColorUtility.TryParseHtmlString(m.Groups[2].Value, out var c)) couleurs[m.Groups[1].Value] = c;
         }
 
+        // Matériaux de l'île : les couleurs sont dans les sommets (export Blender), donc un seul matériau « Ile_Couleurs »
+        // pour le sol et tout le décor ; la lave et chaque sorte d'eau ont le leur. Les anciens matériaux par couleur sont retirés.
+        static readonly string[] EAUX = { "Ile3_Mer_profonde", "Ile3_Lagon", "Ile3_Lagon_clair", "Ile3_Ecume", "Ile_Riviere", "Ile_Cascade" };
+
         static Dictionary<string, Material> CreerMateriaux(Dictionary<string, Color> couleurs)
         {
             Directory.CreateDirectory(MATERIAUX);
-            var shader = Shader.Find("Universal Render Pipeline/Simple Lit") ?? Shader.Find("Universal Render Pipeline/Lit");
+            var ile = Shader.Find("LW/Ile");
+            var eau = Shader.Find("LW/Eau");
+            if (ile == null || eau == null) throw new Exception("[LW] Shaders LW/Ile ou LW/Eau introuvables");
             var mats = new Dictionary<string, Material>();
-            foreach (var kv in couleurs)
+
+            Material Mat(string nom, Shader s)
             {
-                string chemin = MATERIAUX + "/" + kv.Key + ".mat";
+                string chemin = MATERIAUX + "/" + nom + ".mat";
                 var m = AssetDatabase.LoadAssetAtPath<Material>(chemin);
-                if (m == null) { m = new Material(shader); AssetDatabase.CreateAsset(m, chemin); }
-                m.shader = shader;
-                m.SetColor("_BaseColor", kv.Value);
-                if (m.HasProperty("_Smoothness")) m.SetFloat("_Smoothness", 0.05f);
-                m.enableInstancing = true;     // le décor revient des milliers de fois
-                EditorUtility.SetDirty(m);
-                mats[kv.Key] = m;
+                if (m == null) { m = new Material(s); AssetDatabase.CreateAsset(m, chemin); }
+                m.shader = s; m.enableInstancing = true;
+                mats[nom] = m; EditorUtility.SetDirty(m); return m;
+            }
+            Color C(string nom, Color defaut) => couleurs.TryGetValue(nom, out var c) ? c : defaut;
+
+            var coul = Mat("Ile_Couleurs", ile);
+            coul.SetColor("_BaseColor", Color.white); coul.SetFloat("_VentForce", 0.35f); coul.SetFloat("_Emission", 0f);
+            var lave = Mat("Ile_Lave", ile);
+            lave.SetColor("_BaseColor", Color.white); lave.SetFloat("_VentForce", 0f);
+            lave.SetFloat("_Emission", 1.6f); lave.SetFloat("_Pulsation", 0.35f);
+
+            foreach (var nom in EAUX)
+            {
+                var m = Mat(nom, eau);
+                var c = C(nom, new Color(0f, 0.6f, 0.8f));
+                m.SetColor("_BaseColor", c);
+                m.SetColor("_CouleurCreux", Color.Lerp(c, new Color(0f, 0.2f, 0.45f), 0.3f));
+                m.SetFloat("_Echelle", nom == "Ile3_Mer_profonde" ? 40f : nom.StartsWith("Ile3_Lagon") ? 11f : 5f);
+                m.SetFloat("_Vitesse", nom == "Ile3_Mer_profonde" ? 0.5f : 0.7f);
+                m.SetFloat("_Reflets", nom == "Ile3_Ecume" ? 0f : 1.1f);
+                m.SetFloat("_Courant", nom == "Ile_Riviere" ? 0.9f : nom == "Ile_Cascade" ? 2.2f : 0f);
+                m.SetFloat("_SensCourant", nom == "Ile_Cascade" ? 1f : 0f);
+                m.SetFloat("_Mousse", nom == "Ile3_Ecume" ? 0.85f : nom == "Ile_Cascade" ? 0.35f : 0f);
+            }
+
+            // anciens matériaux « une couleur = un matériau » (avant le 18/12) : plus utilisés
+            foreach (var guid in AssetDatabase.FindAssets("t:Material", new[] { MATERIAUX }))
+            {
+                string chemin = AssetDatabase.GUIDToAssetPath(guid);
+                string nom = Path.GetFileNameWithoutExtension(chemin);
+                if (Path.GetDirectoryName(chemin).Replace('\\', '/') != MATERIAUX) continue;
+                if (!mats.ContainsKey(nom) && nom.StartsWith("Ile")) AssetDatabase.DeleteAsset(chemin);
             }
             return mats;
         }
@@ -108,7 +142,7 @@ namespace LW
         }
 
         // ------------------------------------------------------------ scène
-        static string ConstruireScene(int j)
+        static string ConstruireScene(int j, Dictionary<string, Material> mats)
         {
             string dossierIle = DOSSIER + "/" + j + "J";
             string json = Path.Combine(dossierIle, "ile_" + j + "J.json");
@@ -124,37 +158,15 @@ namespace LW
             var reste = Groupe(racine, "Paysage");
             foreach (var f in d.fichiers.autres) Poser(dossierIle + "/" + f, reste, !f.StartsWith("Eau") && !f.StartsWith("Volcan"));
 
-            // décor : un modèle par élément, placé d'après le JSON (LOD Group créé par Unity à l'import)
-            var modeles = new Dictionary<string, GameObject>();
-            foreach (var f in d.fichiers.modeles_decor)
-            {
-                string cheminModele = DOSSIER + "/Decor/" + Path.GetFileName(f);
-                var go = AssetDatabase.LoadAssetAtPath<GameObject>(cheminModele);
-                if (go != null)
-                {
-                    modeles[Path.GetFileNameWithoutExtension(f)] = go;
-                    if (j == 4) Debug.Log("[LW] Modèle " + go.name + " : rotation " + go.transform.localRotation.eulerAngles + ", échelle " + go.transform.localScale
-                                          + ", LOD Group " + (go.GetComponent<LODGroup>() != null));
-                }
-                else Debug.LogWarning("[LW] Modèle introuvable : " + cheminModele);
-            }
-            var decor = Groupe(racine, "Decor");
-            var parZone = new Dictionary<string, Transform>();
-            int n = 0;
-            foreach (var e in d.decor)
-            {
-                if (!modeles.TryGetValue(e.modele, out var prefab)) continue;
-                string cle = e.zone + "/" + e.modele;
-                if (!parZone.TryGetValue(cle, out var parent))
-                {
-                    var z = parZone.ContainsKey(e.zone) ? parZone[e.zone] : (parZone[e.zone] = Groupe(decor, e.zone == "motu" ? "Motu" : "Ile").transform);
-                    parent = parZone[cle] = Groupe(z, e.modele);
-                }
-                var o = (GameObject)PrefabUtility.InstantiatePrefab(prefab, parent);
-                Placer(o.transform, e, prefab.transform);
-                Statique(o);
-                n++;
-            }
+            // la fumée du volcan ne projette pas d'ombre (sinon une grande tache sombre sur la mer)
+            foreach (var r in reste.GetComponentsInChildren<Renderer>())
+                if (r.name.StartsWith("Fumee")) r.shadowCastingMode = ShadowCastingMode.Off;
+
+            // décor : dessiné par lots (GPU instancing) par le composant DecorInstancie, pas un objet par arbre
+            var decor = Groupe(racine, "Decor").AddComponent<DecorInstancie>();
+            int n = RemplirDecor(decor, d, mats);
+            int ombres = 0; foreach (var m in decor.modeles) if (m.ombre) ombres++;
+            Debug.Log("[LW] Décor " + j + "J : " + n + " éléments en " + decor.lots.Length + " lots (" + ombres + " modèles sur " + decor.modeles.Length + " projettent une ombre)");
 
             // emplacements de cases (le jeu y pose les cases) ; un bloc provisoire montre chaque case
             var emp = Groupe(racine, "Emplacements");
@@ -189,6 +201,7 @@ namespace LW
             cam.transform.position = new Vector3(-360f, 300f, 470f) * s;     // vue du sud-est, comme les images de la maquette
             cam.transform.LookAt(Vector3.zero);
             cam.gameObject.AddComponent<AudioListener>();
+            ReglerRendu.Ambiance(cam, soleil, s);     // ciel, brume, soleil, post-traitement
 
             Directory.CreateDirectory(SCENES);
             string chemin = SCENES + "/Ile_" + j + "_joueurs.unity";
@@ -196,7 +209,83 @@ namespace LW
             Debug.Log("[LW] " + chemin + " : " + d.emplacements.Length + " emplacements, " + n + " éléments de décor, "
                       + d.zones_des.Length + " zones de dés.");
             Capturer(cam, "LW/Maquettes/captures/unity/Ile_" + j + "_joueurs.png");
+            // vue de près, à hauteur de Jeep, derrière la case 7 en regardant vers la case 11 (vérifie ombres, détail, vent)
+            if (d.emplacements.Length > 11)
+            {
+                Vector3 P(Repere r) => new Vector3(r.position[0], r.position[1], r.position[2]);
+                Vector3 a = P(d.emplacements[6]), b = P(d.emplacements[10]);
+                var arriere = (a - b); arriere.y = 0; arriere.Normalize();
+                var t0 = cam.transform.position; var r0 = cam.transform.rotation;
+                cam.transform.position = a + arriere * 14f + Vector3.up * 8f;
+                cam.transform.LookAt(b + Vector3.up * 1.5f);
+                Capturer(cam, "LW/Maquettes/captures/unity/Ile_" + j + "_joueurs_proche.png");
+                cam.transform.SetPositionAndRotation(t0, r0);
+            }
             return chemin;
+        }
+
+        // ------------------------------------------------------------ décor par lots
+        const float TAILLE_LOT = 100f;   // m : un lot par morceau d'île et par modèle
+        static readonly HashSet<string> SANS_OMBRE = new HashSet<string> { "Fleurs_jaunes", "Fleurs_rouges", "Touffe", "Fougere" };
+
+        static int RemplirDecor(DecorInstancie decor, DonneesIle d, Dictionary<string, Material> mats)
+        {
+            var modeles = new List<DecorInstancie.Modele>();
+            var index = new Dictionary<string, int>();
+            var racines = new Dictionary<string, Transform>();
+            var enfants = new Dictionary<string, Matrix4x4>();
+            foreach (var f in d.fichiers.modeles_decor)
+            {
+                string nom = Path.GetFileNameWithoutExtension(f);
+                var go = AssetDatabase.LoadAssetAtPath<GameObject>(DOSSIER + "/Decor/" + Path.GetFileName(f));
+                if (go == null) { Debug.LogWarning("[LW] Modèle introuvable : " + f); continue; }
+                var m = new DecorInstancie.Modele { nom = nom, materiau = mats["Ile_Couleurs"], ombre = !SANS_OMBRE.Contains(nom) };
+                Matrix4x4 rel = Matrix4x4.identity;
+                for (int k = 0; k < 3; k++)
+                {
+                    var t = go.transform.Find(nom + "_LOD" + k);
+                    var mf = t != null ? t.GetComponent<MeshFilter>() : null;
+                    m.lods[k] = mf != null ? mf.sharedMesh : null;
+                    if (k == 0 && t != null) rel = go.transform.worldToLocalMatrix * t.localToWorldMatrix;
+                }
+                if (m.lods[0] == null) { Debug.LogWarning("[LW] " + nom + " : pas de " + nom + "_LOD0"); continue; }
+                for (int k = 1; k < 3; k++) if (m.lods[k] == null) m.lods[k] = m.lods[k - 1];
+                index[nom] = modeles.Count; modeles.Add(m); racines[nom] = go.transform; enfants[nom] = rel;
+            }
+
+            var parLot = new Dictionary<(int, int, int), (List<Matrix4x4> mats, Bounds b)>();
+            int n = 0;
+            foreach (var e in d.decor)
+            {
+                if (!index.TryGetValue(e.modele, out int im)) continue;
+                var r = racines[e.modele];
+                var pos = new Vector3(e.position[0], e.position[1], e.position[2]);
+                var q = new Quaternion(e.rotation[0], e.rotation[1], e.rotation[2], e.rotation[3]);
+                var mat = Matrix4x4.TRS(pos, q * r.localRotation, r.localScale * e.echelle) * enfants[e.modele];
+                var b = Transformer(modeles[im].lods[0].bounds, mat);
+                var cle = (Mathf.FloorToInt(pos.x / TAILLE_LOT), Mathf.FloorToInt(pos.z / TAILLE_LOT), im);
+                if (parLot.TryGetValue(cle, out var lot)) { lot.mats.Add(mat); lot.b.Encapsulate(b); parLot[cle] = lot; }
+                else parLot[cle] = (new List<Matrix4x4> { mat }, b);
+                n++;
+            }
+            var lots = new List<DecorInstancie.Lot>();
+            foreach (var kv in parLot)
+                lots.Add(new DecorInstancie.Lot { modele = kv.Key.Item3, bornes = kv.Value.b, matrices = kv.Value.mats.ToArray() });
+            decor.modeles = modeles.ToArray();
+            decor.lots = lots.ToArray();
+            return n;
+        }
+
+        static Bounds Transformer(Bounds b, Matrix4x4 m)
+        {
+            var res = new Bounds(m.MultiplyPoint3x4(b.center), Vector3.zero);
+            for (int i = 0; i < 8; i++)
+            {
+                var c = b.center + Vector3.Scale(b.extents, new Vector3((i & 1) == 0 ? -1 : 1, (i & 2) == 0 ? -1 : 1, (i & 4) == 0 ? -1 : 1));
+                res.Encapsulate(m.MultiplyPoint3x4(c));
+            }
+            res.Expand(1f);                 // marge pour le balancement du vent
+            return res;
         }
 
         static GameObject Groupe(GameObject parent, string nom)

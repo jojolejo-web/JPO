@@ -239,3 +239,10 @@ Avec l'herbe au sol détaillée, la maquette à 6 joueurs faisait 107 Mo, au-des
 - **Pour retrouver l'herbe** (images détaillées) : relancer `ile_v5.py` pour l'île voulue (`$env:JOUEURS="4"`, `"5"` ou `"6"`), environ 2 minutes.
 - **Avant de commiter un .blend**, relancer `alleger_pour_git.py` sur ce fichier.
 - L'export Unity n'utilise pas l'herbe au sol : il marche avec ou sans.
+
+## Rendu optimisé pour le web (18/12/2026)
+
+- `export_unity.py` met les couleurs dans les sommets (attribut « Col ») : RVB = couleur x ombrage des creux (lancer de rayons sur l'île et les arbres), A = poids du vent. Un seul matériau `Ile_Couleurs` pour le sol et le décor ; la lave et l'eau ont les leurs.
+- Unity (`JurassicHunterEvolution/`) : shaders `LW/Ile` (vent, lave lumineuse) et `LW/Eau` (vagues, reflets, courant, écume) dans `Assets/Materials/Ile/Shaders` ; décor dessiné par lots (GPU instancing) par `Assets/Scripts/LW/DecorInstancie.cs`, rempli par LW > Construire les îles.
+- Réglages (LW > Régler le rendu) : Web au niveau de qualité « PC », Forward, MSAA 4x, ombres 700 m, SSAO coupé.
+- Test Web (île à 6 joueurs, menu LW > Version Web de test) : environ 4 à 5 ms de travail par image sur le PC de LW ; Unity Web se limite à 30 images/s par défaut (réglage du jeu, à voir avec Albert).
