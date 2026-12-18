@@ -34,6 +34,7 @@ De quatre à six chasseurs sont largués par de riches milliardaires sur une îl
 | Version numérique | Fiche technique, éliminations, modes, plateau généré, Évènements de zone, partie en ligne, bots |
 | Interface et HUD | Sous-onglet : HUD, l'île et son chemin, la frise, la caméra et le déroulé d'un tour à l'écran |
 | Cartes à l'écran | Sous-onglet : pour chaque carte, ce que le joueur choisit et ce que l'on voit |
+| Évènements sur l'île | Sous-onglet : chaque Évènement, son histoire, sa règle et ce qui se passe sur l'île |
 | Production | Version 1, rôles, éléments 3D et 2D, consignes, son, ordre de travail, risques |
 | Règles du jeu | Le résumé des règles pour les joueurs (écran Règles du jeu) |
 | Questions ouvertes | Ce qui reste à trancher |

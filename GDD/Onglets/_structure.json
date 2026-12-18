@@ -16,6 +16,7 @@
     "Version_numerique": null,
     "Interface_HUD": "Version_numerique",
     "Cartes_a_l_ecran": "Version_numerique",
+    "Evenements_sur_l_ile": "Version_numerique",
     "Production": null,
     "Regles_du_jeu": null,
     "Questions": null

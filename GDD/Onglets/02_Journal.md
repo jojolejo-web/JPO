@@ -4,6 +4,11 @@ Chaque décision tranchée, avec sa date et sa raison, de la plus récente à la
 
 | Date | Décision | Raison | Onglet |
 |---|---|---|---|
+| 18/12/2026 | Durée d'une partie et équilibrage : vérifiés plus tard, à l'étape Finitions | Priorité au jeu jouable | Production |
+| 18/12/2026 | Albert choisit et intègre les sons | Il les branche dans Unity | Production |
+| 18/12/2026 | 2D : Luffy fait tout pour les cartes (dos, faces, icônes) ; textures des cases, icônes de viande, frise et marqueurs sont déjà faits ; HUD, écrans et annonces plus tard | Répartition de la 2D | Production |
+| 18/12/2026 | 3D restante : Jojo les tuiles d'Évènements et la viande, LW les objets d'Évènements, Luffy les dinosaures | Selon les spécialités de chacun | Production |
+| 18/12/2026 | Nouveau sous-onglet Évènements sur l'île : histoire, règle, animation d'arrivée, effet sur une Jeep et fin de chaque Évènement, avec les modèles 3D utilisés | L'équipe sait ce qui se passe sur le plateau pour chaque Évènement | Évènements sur l'île, Production |
 | 17/12/2026 | Version de Unity du nouveau projet : 6000.4.4f1, pour toute l'équipe | Tout le monde ouvre le projet avec la même version | Production |
 | 17/12/2026 | Le projet Unity repart de zéro : LW supprime le projet actuel et en crée un nouveau | Partir d'une base propre | Production |
 | 17/12/2026 | Plus de jeu physique : le projet devient uniquement un jeu de plateau en ligne, jouable dans un navigateur. Le GDD est réécrit en ce sens ; l'onglet Matériel est supprimé, Règles du jeu devient le résumé des règles du jeu en ligne, et le prototype physique n'est plus qu'une origine (Vision) | Toute l'équipe travaille sur la version web | Tous |

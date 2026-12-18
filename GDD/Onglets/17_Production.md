@@ -52,10 +52,10 @@ La version 1 est une partie **en ligne** complète, jouable dans un navigateur.
 
 | Personne | Rôle |
 |---|---|
-| **Albert** | Unity : intégration, programmation du jeu (règles, réseau, bots, caméra, interface) |
-| **Jojo** | 3D : les cases et les éléments de jeu posés sur le plateau |
-| **LW** | 3D : les 3 versions de l'île et leur chemin |
-| **Luffy** | 3D : les pions |
+| **Albert** | Unity : intégration, programmation du jeu (règles, réseau, bots, caméra, interface) ; choix et intégration des sons |
+| **Jojo** | 3D : les cases, les éléments de jeu posés sur le plateau, les tuiles d'Évènements et la viande |
+| **LW** | 3D : les 3 versions de l'île et leur chemin, les objets d'Évènements |
+| **Luffy** | 3D : les pions et les dinosaures ; 2D : tout pour les cartes (dos, faces, icônes) |
 
 ## Éléments 3D
 
@@ -75,10 +75,10 @@ La version 1 est une partie **en ligne** complète, jouable dans un navigateur.
 | **Jeep** | Un modèle, en 6 couleurs, à la taille d'une case : plusieurs Jeeps s'entassent sur une case, ou s'y mettent à moitié | Luffy |
 | **Marqueurs J1 à J6** | Au-dessus de chaque Jeep | Luffy |
 | **Pion blocage** | Un tronc couché sur le chemin | Luffy |
-| Tuiles des Évènements de zone | 11 tuiles, posées sur les cases touchées : coulée de lave (4 cases), zone de raptor (3), troupeau de stégosaures (10), nid de tricératops (5), nid de ptérodactyles (4), pont effondré (2), geyser (3), buffet de brachiosaure (4), cimetière de dinosaures (3), œufs de dino (2), rivière en crue (3) | À répartir |
-| Viande | Steak, Entrecôte, Méga Cuisse de Dino, pour les animations de gain et de perte | À répartir |
-| Dinosaures | Vélociraptor, stégosaure, ptérodactyle, brachiosaure, tricératops, T-rex, dodo | À répartir |
-| Objets d'Évènements et de cartes | Avion écrasé, hélicoptère, radio, caisse de ravitaillement, étal du marchand | À répartir |
+| Tuiles des Évènements de zone | 11 tuiles, posées sur les cases touchées : coulée de lave (4 cases), zone de raptor (3), troupeau de stégosaures (10), nid de tricératops (5), nid de ptérodactyles (4), pont effondré (2), geyser (3), buffet de brachiosaure (4), cimetière de dinosaures (3), œufs de dino (2), rivière en crue (3) | Jojo |
+| Viande | Steak, Entrecôte, Méga Cuisse de Dino, pour les animations de gain et de perte | Jojo |
+| Dinosaures | Vélociraptor, stégosaure, ptérodactyle, brachiosaure, tricératops, T-rex, dodo, bébés dinos | Luffy |
+| Objets d'Évènements et de cartes | Avion écrasé, hélicoptère, radio, caisse avec parachute, bateau et étal du marchand, squelettes et caisses du cimetière, trophée (voir Évènements sur l'île) | LW |
 
 La frise des tours et son pion ne sont pas en 3D : ils sont dans le HUD (voir Interface et HUD).
 
@@ -98,26 +98,26 @@ Ordre conseillé : cases, chemin, Jeep, marqueurs, dés et matériel de cartes d
 
 ## Éléments 2D
 
-L'équipe refait une grande partie des visuels 2D, et améliore ceux qu'elle garde.
+L'équipe refait une grande partie des visuels 2D, et améliore ceux qu'elle garde. « Fait » : déjà réalisé. « Plus tard » : HUD, écrans et annonces seront répartis plus tard.
 
 | Élément | Détail | Qui |
 |---|---|---|
-| Dos des cartes | Action, Évènement, Mort : à reprendre à partir des dos du prototype | À répartir |
-| Faces Action | 21 cartes différentes (20 existent déjà, plus le pneu crevé) | À répartir |
-| Faces Évènement | 23 cartes différentes (9 existent déjà, 14 nouvelles) | À répartir |
-| Faces Mort | 6 cartes | À répartir |
-| Icônes des familles Action | Steak, empreintes de pas, cartes | À répartir |
-| Textures des cases | Symboles de valeur (+1, +2, +3, -1, -2), crâne, flèche du Départ, numéros D1 à D6 | À répartir |
-| HUD | Cadre de la main, compteur de viande, effets en cours, sens de jeu, classement, pioche et cartes face visible | À répartir |
-| Icônes de viande | Steak, Entrecôte, Méga Cuisse de Dino | À répartir |
-| Frise des tours | Tours 1 à 11, 3 phases, fins de phase, emplacements des cartes Évènement, pion du tour en cours | À répartir |
-| Marqueurs J1 à J6 | Les numéros et les couleurs des joueurs, sur les marqueurs des Jeeps | À répartir |
-| Écrans | Titre avec le logo, créer ou rejoindre un salon avec code, réglage des bots, fin de partie | À répartir |
-| Annonces | Fin de phase, élimination, Steak en or, affrontement, victoire | À répartir |
+| Dos des cartes | Action, Évènement, Mort : à reprendre à partir des dos du prototype | Luffy |
+| Faces Action | 21 cartes différentes (20 existent déjà, plus le pneu crevé) | Luffy |
+| Faces Évènement | 23 cartes différentes (9 existent déjà, 14 nouvelles) | Luffy |
+| Faces Mort | 6 cartes | Luffy |
+| Icônes des familles Action | Steak, empreintes de pas, cartes | Luffy |
+| Textures des cases | Symboles de valeur (+1, +2, +3, -1, -2), crâne, flèche du Départ, numéros D1 à D6 | Fait |
+| HUD | Cadre de la main, compteur de viande, effets en cours, sens de jeu, classement, pioche et cartes face visible | Plus tard |
+| Icônes de viande | Steak, Entrecôte, Méga Cuisse de Dino | Fait |
+| Frise des tours | Tours 1 à 11, 3 phases, fins de phase, emplacements des cartes Évènement, pion du tour en cours | Fait |
+| Marqueurs J1 à J6 | Les numéros et les couleurs des joueurs, sur les marqueurs des Jeeps | Fait |
+| Écrans | Titre avec le logo, créer ou rejoindre un salon avec code, réglage des bots, fin de partie | Plus tard |
+| Annonces | Fin de phase, élimination, Steak en or, affrontement, victoire | Plus tard |
 
 ## Son
 
-Les musiques et les bruitages viennent de **banques gratuites et libres de droits**. Une personne les choisit et les range dans le projet (à répartir).
+Les musiques et les bruitages viennent de **banques gratuites et libres de droits**. **Albert** les choisit, les range dans le projet et les branche dans Unity.
 
 | Son | Moments |
 |---|---|

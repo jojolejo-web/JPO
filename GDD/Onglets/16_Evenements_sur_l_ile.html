@@ -1,0 +1,251 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Évènements sur l'île</title>
+<style>body{font-family:Arial,sans-serif;max-width:800px;margin:24px auto;padding:0 16px;color:#000;background:#fff;line-height:1.4}
+table{border-collapse:collapse;margin:8px 0}td{border:1px solid #999;padding:4px 8px;vertical-align:top}</style></head>
+<body><h1>Évènements sur l'île</h1>
+<p>Pour chacun des 23 Évènements : ce qui arrive dans l'histoire, la règle, et ce que l'on voit sur l'île. Les textes des cartes et le nombre d'exemplaires sont dans Cartes Évènement ; ce que le joueur choisit est dans Cartes à l'écran.</p>
+<h2>Comment un Évènement se joue</h2>
+<ol>
+<li>En fin de tour de table, la caméra fait un plan orbital autour de l'île et la frise s'affiche (voir Interface et HUD).
+</li>
+<li>Le pion de la frise avance. S'il arrive sur une carte Évènement, elle <b>se retourne</b> et s'agrandit au centre de l'écran, le temps de lire son texte.
+</li>
+<li>La frise disparaît et la caméra va sur l'endroit touché : la zone pour un Évènement de zone, une vue large de l'île pour un Évènement ponctuel.
+</li>
+<li>L'<b>animation d'arrivée</b> se joue, puis l'effet s'applique.
+</li>
+<li>Le tour de table suivant commence par le joueur de D1.
+</li></ol>
+<table><tr><td><b>Type</b></td><td><b>Ce qui reste visible</b></td><td><b>Quand ça s'arrête</b></td></tr><tr><td><b>Évènement de zone</b></td><td>La tuile 3D sur les cases touchées, et le décor changé autour</td><td>À la fin de la phase : animation de départ, puis les cases redeviennent normales</td></tr><tr><td><b>Évènement ponctuel</b></td><td>Rien, sauf pour ceux qui durent un tour de table : une ambiance et une icône dans le HUD</td><td>Au prochain tour de table, l'ambiance disparaît</td></tr></table>
+<p>Quand une Jeep <b>s'arrête</b> sur une case de zone, une petite animation montre l'effet sur elle (voir chaque Évènement).</p>
+<h2>Évènements de zone</h2>
+<h3>Coulée de lave</h3>
+<ul>
+<li><b>Histoire</b> : le volcan se réveille et une coulée de lave descend sur le chemin.
+</li>
+<li><b>Règle</b> : 4 cases ; qui s'y arrête perd 4 Steaks.
+</li>
+<li><b>Arrivée</b> : le volcan gronde et crache de la fumée, puis la lave descend ses flancs jusqu'aux 4 cases, qui deviennent rouges et fumantes.
+</li>
+<li><b>Arrêt d'une Jeep</b> : les steaks de la Jeep prennent feu et partent en fumée.
+</li>
+<li><b>Fin</b> : la lave refroidit en roche noire, puis disparaît.
+</li></ul>
+<h3>Zone de raptor</h3>
+<ul>
+<li><b>Histoire</b> : des vélociraptors rôdent dans les buissons, prêts à voler la viande.
+</li>
+<li><b>Règle</b> : 3 cases ; qui s'y arrête perd 3 Steaks.
+</li>
+<li><b>Arrivée</b> : les buissons au bord des 3 cases s'agitent, des yeux brillent, des traces de griffes apparaissent sur le chemin.
+</li>
+<li><b>Arrêt d'une Jeep</b> : un raptor bondit hors des buissons, attrape le sac de viande et repart en courant.
+</li>
+<li><b>Fin</b> : les raptors s'enfuient dans la jungle.
+</li></ul>
+<h3>Troupeau de stégosaures</h3>
+<ul>
+<li><b>Histoire</b> : un troupeau traverse et bloque le chemin.
+</li>
+<li><b>Règle</b> : 10 cases infranchissables ; on s'arrête juste avant. Une Jeep déjà dans la zone est poussée à la case libre la plus proche.
+</li>
+<li><b>Arrivée</b> : le sol tremble, le troupeau sort de la jungle et s'installe sur les 10 cases. Les Jeeps prises dedans sont poussées hors de la zone.
+</li>
+<li><b>Arrêt d'une Jeep</b> : la Jeep pile devant le troupeau et klaxonne ; un stégosaure tourne la tête.
+</li>
+<li><b>Fin</b> : le troupeau repart dans la jungle.
+</li></ul>
+<h3>Nid de tricératops</h3>
+<ul>
+<li><b>Histoire</b> : un nid de tricératops est repéré, la chasse sera bonne.
+</li>
+<li><b>Règle</b> : 5 cases ; qui s'y arrête gagne 3 Steaks.
+</li>
+<li><b>Arrivée</b> : des tricératops arrivent et broutent au bord des 5 cases ; de la viande apparaît sur le chemin.
+</li>
+<li><b>Arrêt d'une Jeep</b> : le chasseur charge 3 steaks dans la Jeep.
+</li>
+<li><b>Fin</b> : les tricératops s'éloignent.
+</li></ul>
+<h3>Nid de ptérodactyles</h3>
+<ul>
+<li><b>Histoire</b> : des ptérodactyles nichent au-dessus du chemin et enlèvent les Jeeps.
+</li>
+<li><b>Règle</b> : 4 cases ; qui s'y arrête recule de 5 cases, sans activer la case d'arrivée.
+</li>
+<li><b>Arrivée</b> : des ptérodactyles tournent dans le ciel et se posent sur un nid perché au-dessus des 4 cases.
+</li>
+<li><b>Arrêt d'une Jeep</b> : un ptérodactyle attrape la Jeep, s'envole et la lâche 5 cases en arrière.
+</li>
+<li><b>Fin</b> : les ptérodactyles s'envolent au loin.
+</li></ul>
+<h3>Pont effondré</h3>
+<ul>
+<li><b>Histoire</b> : le vieux pont de lianes cède.
+</li>
+<li><b>Règle</b> : 2 cases infranchissables, comme le troupeau.
+</li>
+<li><b>Arrivée</b> : les lianes craquent et le chemin s'effondre sur 2 cases, laissant un trou. Les Jeeps prises dedans sont poussées hors de la zone.
+</li>
+<li><b>Arrêt d'une Jeep</b> : la Jeep pile au bord du trou.
+</li>
+<li><b>Fin</b> : des planches neuves réparent le passage.
+</li></ul>
+<h3>Geyser</h3>
+<ul>
+<li><b>Histoire</b> : des geysers jaillissent sous le chemin.
+</li>
+<li><b>Règle</b> : 3 cases ; qui s'y arrête avance de 4 cases, et la case d'arrivée <b>s'active</b>.
+</li>
+<li><b>Arrivée</b> : le sol se fend, des jets de vapeur sortent des 3 cases.
+</li>
+<li><b>Arrêt d'une Jeep</b> : un jet d'eau propulse la Jeep 4 cases plus loin ; elle retombe et la case s'active.
+</li>
+<li><b>Fin</b> : les fissures se referment.
+</li></ul>
+<h3>Buffet de brachiosaure</h3>
+<ul>
+<li><b>Histoire</b> : un brachiosaure s'est endormi au bord du chemin.
+</li>
+<li><b>Règle</b> : 4 cases ; qui s'y arrête gagne 2 Steaks.
+</li>
+<li><b>Arrivée</b> : un brachiosaure se couche le long des 4 cases et s'endort (bulles de sommeil).
+</li>
+<li><b>Arrêt d'une Jeep</b> : le chasseur se sert discrètement ; le brachiosaure ronfle.
+</li>
+<li><b>Fin</b> : le brachiosaure se réveille et s'en va.
+</li></ul>
+<h3>Cimetière de dinosaures</h3>
+<ul>
+<li><b>Histoire</b> : d'anciens chasseurs ont laissé leur matériel parmi les squelettes.
+</li>
+<li><b>Règle</b> : 3 cases ; qui s'y arrête pioche 1 carte Action au hasard.
+</li>
+<li><b>Arrivée</b> : des squelettes de dinosaures et des caisses abandonnées sortent du sol le long des 3 cases.
+</li>
+<li><b>Arrêt d'une Jeep</b> : le chasseur fouille une caisse ; une carte vole jusqu'à sa main.
+</li>
+<li><b>Fin</b> : les squelettes s'enfoncent dans le sol.
+</li></ul>
+<h3>Œufs de dino</h3>
+<ul>
+<li><b>Histoire</b> : une couvée laissée sans surveillance.
+</li>
+<li><b>Règle</b> : 2 cases ; qui s'y arrête gagne 4 Steaks.
+</li>
+<li><b>Arrivée</b> : un nid d'œufs géants apparaît sur les 2 cases.
+</li>
+<li><b>Arrêt d'une Jeep</b> : le chasseur ramasse un œuf, transformé en 4 steaks.
+</li>
+<li><b>Fin</b> : les œufs éclosent et les bébés dinos partent en courant.
+</li></ul>
+<h3>Rivière en crue</h3>
+<ul>
+<li><b>Histoire</b> : la rivière déborde sur le chemin.
+</li>
+<li><b>Règle</b> : 3 cases ; qui s'y arrête perd 1 carte au hasard.
+</li>
+<li><b>Arrivée</b> : l'eau monte et recouvre les 3 cases.
+</li>
+<li><b>Arrêt d'une Jeep</b> : la Jeep s'enfonce dans l'eau, une carte s'échappe et part avec le courant.
+</li>
+<li><b>Fin</b> : l'eau redescend.
+</li></ul>
+<h2>Évènements ponctuels</h2>
+<h3>Tempête</h3>
+<ul>
+<li><b>Histoire</b> : une tempête balaie l'île.
+</li>
+<li><b>Règle</b> : toutes les Jeeps reculent de 7 cases.
+</li>
+<li><b>Sur l'île</b> : le ciel s'assombrit, le vent courbe les palmiers, la pluie tombe ; les Jeeps glissent en arrière de 7 cases, en même temps. Puis le ciel se dégage.
+</li></ul>
+<h3>Invasion de dinosaures</h3>
+<ul>
+<li><b>Histoire</b> : les dinosaures envahissent l'île ; la chasse est intense mais dangereuse.
+</li>
+<li><b>Règle</b> : tous les gains et toutes les pertes de Steaks sont doublés pendant le tour de table.
+</li>
+<li><b>Sur l'île</b> : des dinosaures de toutes sortes courent à travers la jungle. Pendant le tour de table, on en voit passer au loin, et une icône « x2 » s'affiche dans le HUD.
+</li></ul>
+<h3>Attaque de dinos</h3>
+<ul>
+<li><b>Histoire</b> : une attaque oblige les chasseurs à réagir tout de suite.
+</li>
+<li><b>Règle</b> : chaque joueur doit jouer 1 carte de sa main, dans l'ordre des Départs.
+</li>
+<li><b>Sur l'île</b> : des dinosaures chargent vers les Jeeps ; la caméra passe d'une Jeep à l'autre pendant que chacun joue sa carte. Les dinosaures repartent ensuite.
+</li></ul>
+<h3>Apéro</h3>
+<ul>
+<li><b>Histoire</b> : c'est l'heure de l'apéro, il est temps de décompresser.
+</li>
+<li><b>Règle</b> : chaque joueur pioche 1 carte.
+</li>
+<li><b>Sur l'île</b> : les chasseurs sortent de leurs Jeeps et trinquent ; une carte vole de la pioche, sur la petite île, jusqu'à chaque joueur.
+</li></ul>
+<h3>Avion écrasé</h3>
+<ul>
+<li><b>Histoire</b> : un avion s'écrase au centre de l'île, avec du nouvel équipement.
+</li>
+<li><b>Règle</b> : les 4 cartes face visible sont défaussées et remplacées.
+</li>
+<li><b>Sur l'île</b> : un avion traverse le ciel en fumant et s'écrase près du volcan. Sur la petite île, les 4 cartes face visible s'envolent et 4 nouvelles se posent.
+</li></ul>
+<h3>Panne de radio</h3>
+<ul>
+<li><b>Histoire</b> : plus aucun contact avec le camp.
+</li>
+<li><b>Règle</b> : personne ne peut jouer de carte Action pendant le tour de table.
+</li>
+<li><b>Sur l'île</b> : une radio grésille puis s'éteint. Pendant le tour de table, les mains de tous les joueurs sont grisées, avec une icône de radio coupée.
+</li></ul>
+<h3>Ravitaillement</h3>
+<ul>
+<li><b>Histoire</b> : les organisateurs aident le plus faible… pour le spectacle.
+</li>
+<li><b>Règle</b> : le joueur qui a le moins de viande gagne 5 Steaks.
+</li>
+<li><b>Sur l'île</b> : une caisse descend en parachute et atterrit à côté de la Jeep du dernier ; elle s'ouvre sur 5 steaks.
+</li></ul>
+<h3>Marché noir</h3>
+<ul>
+<li><b>Histoire</b> : un marchand louche passe sur l'île.
+</li>
+<li><b>Règle</b> : chaque joueur peut échanger 1 carte de sa main contre 1 carte face visible, ou passer.
+</li>
+<li><b>Sur l'île</b> : un bateau accoste la petite île et le marchand installe son étal à côté des cartes face visible. Les joueurs échangent l'un après l'autre, puis le marchand repart.
+</li></ul>
+<h3>Nuit noire</h3>
+<ul>
+<li><b>Histoire</b> : la nuit tombe, on n'y voit rien, on roule au pas.
+</li>
+<li><b>Règle</b> : tous les lancers de dés ont -2 pendant le tour de table.
+</li>
+<li><b>Sur l'île</b> : la lumière baisse jusqu'à la nuit ; les phares des Jeeps s'allument. Une icône « -2 » s'affiche sur les dés. Le jour revient au tour de table suivant.
+</li></ul>
+<h3>Rugissement du T-rex</h3>
+<ul>
+<li><b>Histoire</b> : un rugissement fait trembler l'île.
+</li>
+<li><b>Règle</b> : chaque joueur lance 1 dé ; le plus petit résultat perd 3 Steaks.
+</li>
+<li><b>Sur l'île</b> : un T-rex apparaît derrière le volcan et rugit ; l'île tremble. Chaque joueur lance son dé ; le T-rex se tourne vers le perdant, qui perd 3 steaks, puis disparaît.
+</li></ul>
+<h3>Séisme</h3>
+<ul>
+<li><b>Histoire</b> : la terre tremble.
+</li>
+<li><b>Règle</b> : chaque joueur avance ou recule de 2 cases, au choix ; la case d'arrivée <b>s'active</b>.
+</li>
+<li><b>Sur l'île</b> : l'île tremble et des fissures parcourent le sol. Chaque joueur choisit son sens, sa Jeep bouge de 2 cases, et sa case s'active.
+</li></ul>
+<h3>Grande chasse</h3>
+<ul>
+<li><b>Histoire</b> : le gibier abonde.
+</li>
+<li><b>Règle</b> : à la fin du tour de table, le joueur qui a gagné le plus de Steaks pendant ce tour de table en gagne 2 de plus.
+</li>
+<li><b>Sur l'île</b> : des dodos et du petit gibier courent partout pendant le tour de table, avec une icône de grande chasse dans le HUD. À la fin, un trophée apparaît au-dessus de la Jeep du meilleur chasseur, qui gagne 2 steaks.
+</li></ul>
+<h2>Modèles 3D utilisés</h2>
+<table><tr><td><b>Évènement</b></td><td><b>Modèles</b></td></tr><tr><td>Coulée de lave</td><td>Tuile lave, volcan (déjà sur l'île)</td></tr><tr><td>Zone de raptor</td><td>Tuile raptor, vélociraptor</td></tr><tr><td>Troupeau de stégosaures</td><td>Stégosaure</td></tr><tr><td>Nid de tricératops</td><td>Tuile nid, tricératops, viande</td></tr><tr><td>Nid de ptérodactyles</td><td>Tuile nid perché, ptérodactyle</td></tr><tr><td>Pont effondré</td><td>Tuile chemin effondré</td></tr><tr><td>Geyser</td><td>Tuile geyser</td></tr><tr><td>Buffet de brachiosaure</td><td>Brachiosaure</td></tr><tr><td>Cimetière de dinosaures</td><td>Squelettes, caisses</td></tr><tr><td>Œufs de dino</td><td>Tuile œufs, bébés dinos</td></tr><tr><td>Rivière en crue</td><td>Tuile eau</td></tr><tr><td>Invasion, attaque</td><td>Les dinosaures ci-dessus</td></tr><tr><td>Avion écrasé</td><td>Avion écrasé</td></tr><tr><td>Panne de radio</td><td>Radio</td></tr><tr><td>Ravitaillement</td><td>Caisse avec parachute, viande</td></tr><tr><td>Marché noir</td><td>Bateau, étal du marchand</td></tr><tr><td>Rugissement du T-rex</td><td>T-rex</td></tr><tr><td>Grande chasse</td><td>Dodo, trophée</td></tr><tr><td>Tempête, nuit noire, séisme</td><td>Effets de lumière, de pluie et de tremblement, faits dans Unity</td></tr></table></body></html>
