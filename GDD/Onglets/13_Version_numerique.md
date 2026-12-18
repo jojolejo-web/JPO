@@ -89,9 +89,12 @@ Chaque Évènement de zone a une **taille** fixe : le nombre de cases qu'il touc
 Le détail de chaque Évènement est dans Cartes Évènement.
 
 1. Au début de la partie, le jeu tire les cartes Évènement de la partie et les place sur la frise, prêtes à être retournées.
-2. Pendant ce tirage, chaque Évènement de zone reçoit ses cases : une suite de cases **côte à côte**, placée au hasard sur la boucle.
-3. Une zone ne couvre **jamais une case Départ**. Comme il y a 12 cases de jeu entre deux Départs, toutes les zones y tiennent, même les 10 cases du troupeau.
-4. Deux zones ne se **chevauchent jamais** : chaque case n'a qu'un effet de zone à la fois.
+2. Pendant ce tirage, chaque Évènement de zone reçoit ses cases : une suite de cases **qui se suivent**, placée au hasard sur la boucle. Elles restent cachées jusqu'au retournement de la carte.
+3. Les cases **Départ** et **Crâne** sont **immunisées** : une zone peut passer par-dessus, mais elles gardent leur effet et ne comptent pas dans la taille de la zone.
+4. Les zones **infranchissables** (troupeau, pont) ne contiennent jamais de Départ ni de Crâne. Comme il y a 12 cases de jeu entre deux Départs, même les 10 cases du troupeau y tiennent.
+5. Deux zones ne se **chevauchent jamais** : chaque case n'a qu'un effet de zone à la fois.
+
+Ce que l'on voit sur le chemin (animation, cases d'Évènement) est décrit dans Évènements sur l'île.
 
 ### Cases infranchissables (troupeau de stégosaures, pont effondré)
 

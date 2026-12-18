@@ -4,6 +4,7 @@ Chaque décision tranchée, avec sa date et sa raison, de la plus récente à la
 
 | Date | Décision | Raison | Onglet |
 |---|---|---|---|
+| 18/12/2026 | Zones d'Évènement : cases tirées en début de partie et cachées jusqu'au retournement ; une grande tuile par Évènement (modélisée droite, courbée par Unity) joue l'animation, puis disparaît et toutes les cases de la zone deviennent des cases d'Évènement en même temps, jusqu'à la fin de la phase ; Départs et Crânes immunisés (la zone passe par-dessus sans les compter), jamais dans une zone infranchissable | Suivre les virages du chemin, garder les cases spéciales lisibles | Évènements sur l'île, Version numérique, Cartes Évènement, Plateau et cases |
 | 18/12/2026 | Durée d'une partie et équilibrage : vérifiés plus tard, à l'étape Finitions | Priorité au jeu jouable | Production |
 | 18/12/2026 | Albert choisit et intègre les sons | Il les branche dans Unity | Production |
 | 18/12/2026 | 2D : Luffy fait tout pour les cartes (dos, faces, icônes) ; textures des cases, icônes de viande, frise et marqueurs sont déjà faits ; HUD, écrans et annonces plus tard | Répartition de la 2D | Production |

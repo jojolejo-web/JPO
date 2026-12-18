@@ -53,7 +53,7 @@ La version 1 est une partie **en ligne** complète, jouable dans un navigateur.
 | Personne | Rôle |
 |---|---|
 | **Albert** | Unity : intégration, programmation du jeu (règles, réseau, bots, caméra, interface) ; choix et intégration des sons |
-| **Jojo** | 3D : les cases, les éléments de jeu posés sur le plateau, les tuiles d'Évènements et la viande |
+| **Jojo** | 3D : les cases (dont les 11 cases d'Évènement), les éléments de jeu posés sur le plateau, les grandes tuiles d'Évènements et la viande |
 | **LW** | 3D : les 3 versions de l'île et leur chemin, les objets d'Évènements |
 | **Luffy** | 3D : les pions et les dinosaures ; 2D : tout pour les cartes (dos, faces, icônes) |
 
@@ -75,7 +75,7 @@ La version 1 est une partie **en ligne** complète, jouable dans un navigateur.
 | **Jeep** | Un modèle, en 6 couleurs, à la taille d'une case : plusieurs Jeeps s'entassent sur une case, ou s'y mettent à moitié | Luffy |
 | **Marqueurs J1 à J6** | Au-dessus de chaque Jeep | Luffy |
 | **Pion blocage** | Un tronc couché sur le chemin | Luffy |
-| Tuiles des Évènements de zone | 11 tuiles, posées sur les cases touchées : coulée de lave (4 cases), zone de raptor (3), troupeau de stégosaures (10), nid de tricératops (5), nid de ptérodactyles (4), pont effondré (2), geyser (3), buffet de brachiosaure (4), cimetière de dinosaures (3), œufs de dino (2), rivière en crue (3) | Jojo |
+| Grandes tuiles et cases d'Évènement | Pour chacun des 11 Évènements de zone : une grande tuile pour l'animation d'arrivée (modélisée droite, courbée par Unity le long du chemin) et une case d'Évènement qui remplace les cases touchées : coulée de lave (4 cases), zone de raptor (3), troupeau de stégosaures (10), nid de tricératops (5), nid de ptérodactyles (4), pont effondré (2), geyser (3), buffet de brachiosaure (4), cimetière de dinosaures (3), œufs de dino (2), rivière en crue (3) | Jojo |
 | Viande | Steak, Entrecôte, Méga Cuisse de Dino, pour les animations de gain et de perte | Jojo |
 | Dinosaures | Vélociraptor, stégosaure, ptérodactyle, brachiosaure, tricératops, T-rex, dodo, bébés dinos | Luffy |
 | Objets d'Évènements et de cartes | Avion écrasé, hélicoptère, radio, caisse avec parachute, bateau et étal du marchand, squelettes et caisses du cimetière, trophée (voir Évènements sur l'île) | LW |

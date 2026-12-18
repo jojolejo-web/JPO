@@ -12,7 +12,7 @@ Le plateau est un **chemin en boucle** sur une île en 3D, avec un tronçon par 
 | Steak (-1, -2) | Le joueur perd autant de Steaks |
 | Départ (D1 à D6) | Le joueur gagne 5 Steaks (seulement s'il s'y arrête, pas en passant dessus) |
 | Crâne | Mini-jeu immédiat : le joueur lance 1 dé ; sous 5, il perd 3 Steaks (perte moyenne : 2) |
-| Case touchée par un Évènement | L'effet de l'Évènement remplace le bonus ou le malus de la case. Si l'Évènement tombe sur la case d'un joueur, il s'applique aussi à lui. |
+| Case d'Évènement | Une case de jeu touchée par un Évènement de zone devient une case d'Évènement : son effet remplace celui de la case. Si l'Évènement tombe sur la case d'un joueur, il s'applique aussi à lui. Les Départs et les Crânes ne sont jamais remplacés. |
 | Case occupée par un autre joueur | Les deux joueurs font un **Affrontement** (voir Viande et affrontements) |
 
 Les couleurs aident à lire le parcours : rose pour les gains (plus foncé pour +3), jaune pour les pertes, bleu pour les Départs, noir pour les Crânes.

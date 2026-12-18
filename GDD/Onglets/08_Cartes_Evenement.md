@@ -1,12 +1,12 @@
 # Cartes Évènement
 
-Posées face cachée sur la frise, retournées quand le pion de la frise arrive sur leur tour. Les cases touchées par un Évènement de zone sont **tirées au hasard à chaque partie**. Une **tuile spéciale** en 3D marque ces cases sur l'île.
+Posées face cachée sur la frise, retournées quand le pion de la frise arrive sur leur tour. Les cases touchées par un Évènement de zone sont **tirées au hasard à chaque partie**. Ces cases deviennent des **cases d'Évènement** jusqu'à la fin de la phase (voir Évènements sur l'île).
 
 ## Durée selon le type
 
 | Type | Durée |
 |---|---|
-| **Évènement de zone** (il touche des cases précises) | Actif jusqu'à la fin de la phase. La tuile spéciale reste sur l'île, puis disparaît. |
+| **Évènement de zone** (il touche des cases précises) | Actif jusqu'à la fin de la phase. Les cases d'Évènement restent sur le chemin, puis les cases de jeu reviennent. |
 | **Évènement ponctuel** (il touche tous les joueurs) | S'applique une seule fois, au moment où la carte est retournée. |
 
 Exceptions : l'invasion de dinosaures, la panne de radio, la nuit noire et la grande chasse sont ponctuelles mais durent un tour de table entier, jusqu'au prochain cran de la frise.
@@ -15,7 +15,7 @@ Une **case infranchissable** (troupeau de stégosaures, pont effondré) : un jou
 
 ## Placement des zones
 
-Les zones changent à chaque partie : le jeu tire leurs cases au hasard en début de partie. Les cases côte à côte d'une zone ne couvrent jamais de Départ, et deux zones ne se chevauchent pas (voir Version numérique).
+Les zones changent à chaque partie : le jeu tire leurs cases au hasard en début de partie. Les cases Départ et Crâne sont immunisées : une zone peut passer par-dessus sans les changer. Deux zones ne se chevauchent pas (voir Version numérique).
 
 ## Exemplaires
 
@@ -23,7 +23,7 @@ Chaque Évènement a 1, 2 ou 3 exemplaires dans le paquet : 2 pour les Évèneme
 
 ## Évènements de zone
 
-| Texte | Taille | Effet | Tuile | Exemplaires |
+| Texte | Taille | Effet | Case d'Évènement | Exemplaires |
 |---|---|---|---|---|
 | Une coulée de lave se déclare, votre viande risque de brûler. | 4 cases | -4 steaks sur ces cases | Coulée de lave | 3 |
 | Un vélociraptor vous vole votre sac de viande pendant la nuit. | 3 cases | -3 steaks sur ces cases | Zone de raptor | 2 |

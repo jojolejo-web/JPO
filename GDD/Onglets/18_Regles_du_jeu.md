@@ -38,7 +38,7 @@ Une partie dure 11 tours de table, en 3 phases : tours 1 à 5, 6 à 8, puis 9 à
 
 - Quand tous les chasseurs ont joué, le pion de la frise avance d'un tour.
 - S'il arrive sur une carte Évènement, elle se retourne et s'applique.
-  - **Évènement de zone** : il touche quelques cases côte à côte du chemin, jusqu'à la fin de la phase.
+  - **Évènement de zone** : quelques cases qui se suivent deviennent des cases d'Évènement, jusqu'à la fin de la phase.
   - **Évènement ponctuel** : il s'applique une seule fois. L'invasion de dinosaures, la panne de radio, la nuit noire et la grande chasse durent tout le tour de table.
 
 ## Les cases
@@ -49,7 +49,7 @@ Une partie dure 11 tours de table, en 3 phases : tours 1 à 5, 6 à 8, puis 9 à
 | Steak (-1, -2) | Perdez autant de Steaks |
 | Départ | Gagnez 5 Steaks |
 | Crâne | Lancez 1 dé : sur 1, 2, 3 ou 4, perdez 3 Steaks |
-| Case touchée par un Évènement | L'effet de l'Évènement remplace celui de la case |
+| Case d'Évènement | L'effet de l'Évènement remplace celui de la case ; les Départs et les Crânes ne changent jamais |
 | Case occupée par un autre chasseur | Affrontement |
 
 ## Activation des cases

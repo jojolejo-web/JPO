@@ -43,12 +43,15 @@ table{border-collapse:collapse;margin:8px 0}td{border:1px solid #999;padding:4px
 <ol>
 <li>Au début de la partie, le jeu tire les cartes Évènement de la partie et les place sur la frise, prêtes à être retournées.
 </li>
-<li>Pendant ce tirage, chaque Évènement de zone reçoit ses cases : une suite de cases <b>côte à côte</b>, placée au hasard sur la boucle.
+<li>Pendant ce tirage, chaque Évènement de zone reçoit ses cases : une suite de cases <b>qui se suivent</b>, placée au hasard sur la boucle. Elles restent cachées jusqu'au retournement de la carte.
 </li>
-<li>Une zone ne couvre <b>jamais une case Départ</b>. Comme il y a 12 cases de jeu entre deux Départs, toutes les zones y tiennent, même les 10 cases du troupeau.
+<li>Les cases <b>Départ</b> et <b>Crâne</b> sont <b>immunisées</b> : une zone peut passer par-dessus, mais elles gardent leur effet et ne comptent pas dans la taille de la zone.
+</li>
+<li>Les zones <b>infranchissables</b> (troupeau, pont) ne contiennent jamais de Départ ni de Crâne. Comme il y a 12 cases de jeu entre deux Départs, même les 10 cases du troupeau y tiennent.
 </li>
 <li>Deux zones ne se <b>chevauchent jamais</b> : chaque case n'a qu'un effet de zone à la fois.
 </li></ol>
+<p>Ce que l'on voit sur le chemin (animation, cases d'Évènement) est décrit dans Évènements sur l'île.</p>
 <h3>Cases infranchissables (troupeau de stégosaures, pont effondré)</h3>
 <ul>
 <li>Un joueur dont le déplacement traverserait la zone <b>s'arrête sur la case juste avant</b>. Cette case s'active normalement.

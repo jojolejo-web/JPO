@@ -25,4 +25,5 @@ Les mots du jeu et leur sens exact. Les autres onglets écrivent ces mots en **g
 | **Mode de jeu** | Équilibré, Chaotique ou N'importe quoi ; il fixe le nombre d'Évènements par tour. |
 | **Cartes face visible** | Les 4 cartes Action retournées à côté de la pioche, sur la petite île, que l'on peut piocher. |
 | **Pion blocage** | Le tronc posé sur une case par la carte « tronc » pour la rendre infranchissable. |
-| **Tuile spéciale** | Le décor 3D posé sur les cases d'un Évènement de zone pour les marquer (11 sortes, voir Cartes Évènement). |
+| **Case d'Évènement** | La case qui remplace une case de jeu touchée par un Évènement de zone, jusqu'à la fin de la phase. Les Départs et les Crânes ne sont jamais remplacés. |
+| **Grande tuile** | Le modèle 3D qui joue l'animation d'arrivée d'un Évènement de zone le long du chemin, puis disparaît. |

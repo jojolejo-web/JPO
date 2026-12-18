@@ -12,11 +12,39 @@ Pour chacun des 23 Évènements : ce qui arrive dans l'histoire, la règle, et c
 
 | Type | Ce qui reste visible | Quand ça s'arrête |
 |---|---|---|
-| **Évènement de zone** | La tuile 3D sur les cases touchées, et le décor changé autour | À la fin de la phase : animation de départ, puis les cases redeviennent normales |
+| **Évènement de zone** | Les cases d'Évènement, à la place des cases de jeu touchées | À la fin de la phase : courte animation de départ, puis les cases de jeu reviennent |
 | **Évènement ponctuel** | Rien, sauf pour ceux qui durent un tour de table : une ambiance et une icône dans le HUD | Au prochain tour de table, l'ambiance disparaît |
 
 Quand une Jeep **s'arrête** sur une case de zone, une petite animation montre l'effet sur elle (voir chaque Évènement).
 
+## Les zones sur le chemin
+
+### Les cases d'une zone
+
+- Une zone compte un nombre fixe de **cases d'Évènement** : 4 pour la lave, 10 pour le troupeau… (voir Version numérique).
+- Ces cases se suivent sur le chemin. Le jeu les tire au hasard en début de partie ; elles restent **cachées** jusqu'au retournement de la carte : c'est une surprise.
+- Les cases **Départ** et **Crâne** sont **immunisées** : une zone peut passer par-dessus, mais elles gardent leur effet et ne comptent pas dans la taille de la zone. Exemple : une coulée de lave qui tombe sur un Crâne couvre 4 cases de lave, plus le Crâne au milieu, qui reste un Crâne.
+- Exception : les zones **infranchissables** (troupeau de stégosaures, pont effondré) ne contiennent jamais de Départ ni de Crâne, pour qu'aucune Jeep ne reste coincée au milieu.
+- Deux zones ne se chevauchent jamais.
+
+### L'arrivée d'une zone
+
+1. La caméra va sur la zone.
+2. La **grande tuile** de l'Évènement joue son animation le long du chemin : la lave coule, le troupeau arrive, l'eau monte…
+3. L'animation disparaît, et **toutes les cases de la zone changent en même temps** : elles deviennent des cases d'Évènement.
+4. Une Jeep déjà sur une case de la zone subit l'effet tout de suite ; sur une zone infranchissable, elle est poussée à la case libre la plus proche.
+
+### La case d'Évènement
+
+- Elle **remplace** la case de jeu (sa valeur ne compte plus) jusqu'à la fin de la phase.
+- Chaque Évènement de zone a sa case : la couleur et l'icône de l'Évènement, et un bord qui dit l'effet : **rouge** pour une perte, **vert** pour un gain, **gris** pour une case infranchissable, **bleu** pour un déplacement ou une carte.
+- Quand une Jeep s'y arrête, une petite animation montre l'effet (voir chaque Évènement plus bas).
+- **À la fin de la phase**, les cases d'Évènement redeviennent les cases de jeu d'origine, avec une courte animation de départ.
+
+### La grande tuile
+
+- C'est un modèle 3D par Évènement, qui sert **seulement à l'animation d'arrivée**.
+- Elle est modélisée **droite**, puis Unity la **courbe et l'étire** pour suivre le chemin, de la première à la dernière case de la zone.
 ## Évènements de zone
 
 ### Coulée de lave
@@ -183,19 +211,16 @@ Quand une Jeep **s'arrête** sur une case de zone, une petite animation montre l
 
 ## Modèles 3D utilisés
 
-| Évènement | Modèles |
+| Évènement | Modèles (en plus de la grande tuile et de la case d'Évènement de chaque zone) |
 |---|---|
-| Coulée de lave | Tuile lave, volcan (déjà sur l'île) |
-| Zone de raptor | Tuile raptor, vélociraptor |
+| Coulée de lave | Volcan (déjà sur l'île) |
+| Zone de raptor | Vélociraptor |
 | Troupeau de stégosaures | Stégosaure |
-| Nid de tricératops | Tuile nid, tricératops, viande |
-| Nid de ptérodactyles | Tuile nid perché, ptérodactyle |
-| Pont effondré | Tuile chemin effondré |
-| Geyser | Tuile geyser |
+| Nid de tricératops | Tricératops, viande |
+| Nid de ptérodactyles | Ptérodactyle, nid perché |
 | Buffet de brachiosaure | Brachiosaure |
 | Cimetière de dinosaures | Squelettes, caisses |
-| Œufs de dino | Tuile œufs, bébés dinos |
-| Rivière en crue | Tuile eau |
+| Œufs de dino | Bébés dinos |
 | Invasion, attaque | Les dinosaures ci-dessus |
 | Avion écrasé | Avion écrasé |
 | Panne de radio | Radio |

@@ -15,8 +15,47 @@ table{border-collapse:collapse;margin:8px 0}td{border:1px solid #999;padding:4px
 </li>
 <li>Le tour de table suivant commence par le joueur de D1.
 </li></ol>
-<table><tr><td><b>Type</b></td><td><b>Ce qui reste visible</b></td><td><b>Quand ça s'arrête</b></td></tr><tr><td><b>Évènement de zone</b></td><td>La tuile 3D sur les cases touchées, et le décor changé autour</td><td>À la fin de la phase : animation de départ, puis les cases redeviennent normales</td></tr><tr><td><b>Évènement ponctuel</b></td><td>Rien, sauf pour ceux qui durent un tour de table : une ambiance et une icône dans le HUD</td><td>Au prochain tour de table, l'ambiance disparaît</td></tr></table>
+<table><tr><td><b>Type</b></td><td><b>Ce qui reste visible</b></td><td><b>Quand ça s'arrête</b></td></tr><tr><td><b>Évènement de zone</b></td><td>Les cases d'Évènement, à la place des cases de jeu touchées</td><td>À la fin de la phase : courte animation de départ, puis les cases de jeu reviennent</td></tr><tr><td><b>Évènement ponctuel</b></td><td>Rien, sauf pour ceux qui durent un tour de table : une ambiance et une icône dans le HUD</td><td>Au prochain tour de table, l'ambiance disparaît</td></tr></table>
 <p>Quand une Jeep <b>s'arrête</b> sur une case de zone, une petite animation montre l'effet sur elle (voir chaque Évènement).</p>
+<h2>Les zones sur le chemin</h2>
+<h3>Les cases d'une zone</h3>
+<ul>
+<li>Une zone compte un nombre fixe de <b>cases d'Évènement</b> : 4 pour la lave, 10 pour le troupeau… (voir Version numérique).
+</li>
+<li>Ces cases se suivent sur le chemin. Le jeu les tire au hasard en début de partie ; elles restent <b>cachées</b> jusqu'au retournement de la carte : c'est une surprise.
+</li>
+<li>Les cases <b>Départ</b> et <b>Crâne</b> sont <b>immunisées</b> : une zone peut passer par-dessus, mais elles gardent leur effet et ne comptent pas dans la taille de la zone. Exemple : une coulée de lave qui tombe sur un Crâne couvre 4 cases de lave, plus le Crâne au milieu, qui reste un Crâne.
+</li>
+<li>Exception : les zones <b>infranchissables</b> (troupeau de stégosaures, pont effondré) ne contiennent jamais de Départ ni de Crâne, pour qu'aucune Jeep ne reste coincée au milieu.
+</li>
+<li>Deux zones ne se chevauchent jamais.
+</li></ul>
+<h3>L'arrivée d'une zone</h3>
+<ol>
+<li>La caméra va sur la zone.
+</li>
+<li>La <b>grande tuile</b> de l'Évènement joue son animation le long du chemin : la lave coule, le troupeau arrive, l'eau monte…
+</li>
+<li>L'animation disparaît, et <b>toutes les cases de la zone changent en même temps</b> : elles deviennent des cases d'Évènement.
+</li>
+<li>Une Jeep déjà sur une case de la zone subit l'effet tout de suite ; sur une zone infranchissable, elle est poussée à la case libre la plus proche.
+</li></ol>
+<h3>La case d'Évènement</h3>
+<ul>
+<li>Elle <b>remplace</b> la case de jeu (sa valeur ne compte plus) jusqu'à la fin de la phase.
+</li>
+<li>Chaque Évènement de zone a sa case : la couleur et l'icône de l'Évènement, et un bord qui dit l'effet : <b>rouge</b> pour une perte, <b>vert</b> pour un gain, <b>gris</b> pour une case infranchissable, <b>bleu</b> pour un déplacement ou une carte.
+</li>
+<li>Quand une Jeep s'y arrête, une petite animation montre l'effet (voir chaque Évènement plus bas).
+</li>
+<li><b>À la fin de la phase</b>, les cases d'Évènement redeviennent les cases de jeu d'origine, avec une courte animation de départ.
+</li></ul>
+<h3>La grande tuile</h3>
+<ul>
+<li>C'est un modèle 3D par Évènement, qui sert <b>seulement à l'animation d'arrivée</b>.
+</li>
+<li>Elle est modélisée <b>droite</b>, puis Unity la <b>courbe et l'étire</b> pour suivre le chemin, de la première à la dernière case de la zone.
+</li></ul>
 <h2>Évènements de zone</h2>
 <h3>Coulée de lave</h3>
 <ul>
@@ -248,4 +287,4 @@ table{border-collapse:collapse;margin:8px 0}td{border:1px solid #999;padding:4px
 <li><b>Sur l'île</b> : des dodos et du petit gibier courent partout pendant le tour de table, avec une icône de grande chasse dans le HUD. À la fin, un trophée apparaît au-dessus de la Jeep du meilleur chasseur, qui gagne 2 steaks.
 </li></ul>
 <h2>Modèles 3D utilisés</h2>
-<table><tr><td><b>Évènement</b></td><td><b>Modèles</b></td></tr><tr><td>Coulée de lave</td><td>Tuile lave, volcan (déjà sur l'île)</td></tr><tr><td>Zone de raptor</td><td>Tuile raptor, vélociraptor</td></tr><tr><td>Troupeau de stégosaures</td><td>Stégosaure</td></tr><tr><td>Nid de tricératops</td><td>Tuile nid, tricératops, viande</td></tr><tr><td>Nid de ptérodactyles</td><td>Tuile nid perché, ptérodactyle</td></tr><tr><td>Pont effondré</td><td>Tuile chemin effondré</td></tr><tr><td>Geyser</td><td>Tuile geyser</td></tr><tr><td>Buffet de brachiosaure</td><td>Brachiosaure</td></tr><tr><td>Cimetière de dinosaures</td><td>Squelettes, caisses</td></tr><tr><td>Œufs de dino</td><td>Tuile œufs, bébés dinos</td></tr><tr><td>Rivière en crue</td><td>Tuile eau</td></tr><tr><td>Invasion, attaque</td><td>Les dinosaures ci-dessus</td></tr><tr><td>Avion écrasé</td><td>Avion écrasé</td></tr><tr><td>Panne de radio</td><td>Radio</td></tr><tr><td>Ravitaillement</td><td>Caisse avec parachute, viande</td></tr><tr><td>Marché noir</td><td>Bateau, étal du marchand</td></tr><tr><td>Rugissement du T-rex</td><td>T-rex</td></tr><tr><td>Grande chasse</td><td>Dodo, trophée</td></tr><tr><td>Tempête, nuit noire, séisme</td><td>Effets de lumière, de pluie et de tremblement, faits dans Unity</td></tr></table></body></html>
+<table><tr><td><b>Évènement</b></td><td><b>Modèles (en plus de la grande tuile et de la case d'Évènement de chaque zone)</b></td></tr><tr><td>Coulée de lave</td><td>Volcan (déjà sur l'île)</td></tr><tr><td>Zone de raptor</td><td>Vélociraptor</td></tr><tr><td>Troupeau de stégosaures</td><td>Stégosaure</td></tr><tr><td>Nid de tricératops</td><td>Tricératops, viande</td></tr><tr><td>Nid de ptérodactyles</td><td>Ptérodactyle, nid perché</td></tr><tr><td>Buffet de brachiosaure</td><td>Brachiosaure</td></tr><tr><td>Cimetière de dinosaures</td><td>Squelettes, caisses</td></tr><tr><td>Œufs de dino</td><td>Bébés dinos</td></tr><tr><td>Invasion, attaque</td><td>Les dinosaures ci-dessus</td></tr><tr><td>Avion écrasé</td><td>Avion écrasé</td></tr><tr><td>Panne de radio</td><td>Radio</td></tr><tr><td>Ravitaillement</td><td>Caisse avec parachute, viande</td></tr><tr><td>Marché noir</td><td>Bateau, étal du marchand</td></tr><tr><td>Rugissement du T-rex</td><td>T-rex</td></tr><tr><td>Grande chasse</td><td>Dodo, trophée</td></tr><tr><td>Tempête, nuit noire, séisme</td><td>Effets de lumière, de pluie et de tremblement, faits dans Unity</td></tr></table></body></html>
