@@ -1,6 +1,6 @@
 # Cartes Action
 
-Trois familles, reconnaissables à l'icône dans les coins : steak, empreintes de pas ou cartes. Textes et nombres d'exemplaires relevés sur les cartes imprimées de l'équipe (photos du 14/12/2026).
+Trois familles, reconnaissables à l'icône dans les coins : steak, empreintes de pas ou cartes. Textes repris des cartes du prototype de l'équipe.
 
 ## Cartes Steak
 
@@ -17,10 +17,10 @@ Trois familles, reconnaissables à l'icône dans les coins : steak, empreintes d
 | Texte | Effet | Exemplaires |
 |---|---|---|
 | Le moteur de la jeep explose. | Choisissez un joueur qui ne peut pas se déplacer durant ce tour | 2 |
-| Le pneu avant droit de la jeep crève. | Le joueur a -2 sur son prochain lancer | 2 en numérique seulement (pas dans le jeu physique) |
+| Le pneu avant droit de la jeep crève. | Le joueur a -2 sur son prochain lancer | 2 |
 | Oups, mauvais chemin. | Changez la direction du joueur choisi | 2 |
 | Vous avez tous oublié vos munitions. | Tous les joueurs retournent au point de départ le plus proche de leur position, sans pouvoir être arrêtés | 2 |
-| Un tronc bloque le chemin, impossible de passer par-dessus. | Choisissez une case à bloquer pendant un tour (pion blocage) | 2 |
+| Un tronc bloque le chemin, impossible de passer par-dessus. | Choisissez une case libre (sans Jeep, pas un Départ) à bloquer jusqu'au début de votre prochain tour (pion blocage) | 2 |
 | Mince, la marche arrière était enclenchée. | La valeur du prochain lancer de dé est inversée : le joueur recule du nombre de cases indiqué | 1 |
 | Un concurrent est repéré au loin, pied au plancher pour le rattraper. | Vous avancez jusqu'au joueur le plus proche, sans pouvoir être arrêté, pour lancer un affrontement | 2 |
 | Les boussoles sont des contrefaçons, tout le monde s'est trompé de sens. | Changez la direction de tous les joueurs | 2 |
@@ -43,12 +43,16 @@ Trois familles, reconnaissables à l'icône dans les coins : steak, empreintes d
 | Famille | Cartes différentes | Exemplaires |
 |---|---|---|
 | Steak | 5 | 11 |
-| Déplacement | 10 imprimées (+ le pneu crevé, numérique) | 17 (19 en numérique) |
+| Déplacement | 11 | 19 |
 | Pioche | 5 | 10 |
-| **Total** | **20 imprimées** (21 en numérique) | **38** (40 en numérique) |
+| **Total** | **21** | **40** |
 
 ## Règles précisées par les cartes
 
 - **Jeep volée** : l'échange de position **active les cases** d'arrivée des deux joueurs. C'est une exception à la règle d'activation (voir Plateau et cases).
 - **Munitions oubliées**, **concurrent repéré** : rien n'arrête ce déplacement, ni un joueur, ni une case infranchissable (stégosaures, pont effondré), ni un pion blocage. Il est fait par une carte, donc la case d'arrivée ne s'active pas, et le Départ ne rapporte pas ses 5 points.
 - **Trou dans le sac** et **sac trop lourd** visent un joueur choisi, pas forcément soi-même.
+- **Sac trop lourd** : la carte à défausser est choisie **à l'aveugle**, parmi les cartes de dos du joueur visé.
+- **Jeep volée** et **c'est pas mon sac** : on choisit deux joueurs, soi-même compris ; on peut aussi faire échanger deux adversaires.
+- Cartes de lancer : **6ᵉ vitesse** et **terrain dégagé** jouent sur soi, pour le lancer de ce tour ; **pneu crevé** et **marche arrière** visent un joueur choisi, pour son prochain lancer.
+- **Concurrent repéré** : le joueur le plus proche est cherché devant soi, dans son sens de jeu.

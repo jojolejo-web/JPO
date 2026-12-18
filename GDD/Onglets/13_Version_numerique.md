@@ -1,6 +1,6 @@
 # Version numérique
 
-Jurassic Hunter existe en deux versions : le **prototype physique** (plateau imprimé, 4 joueurs) et la **version numérique**, développée avec Unity. La version numérique reprend les règles du jeu physique et les étend.
+Jurassic Hunter est un jeu de plateau **en ligne**, jouable dans un navigateur, développé avec Unity. Il est né d'un prototype de jeu de plateau physique (voir Vision, section Origine) ; seule la version numérique est développée.
 
 ## Fiche
 
@@ -10,20 +10,12 @@ Jurassic Hunter existe en deux versions : le **prototype physique** (plateau imp
 | Plateformes | Web (navigateur) pour la version 1 ; PC et Mobile plus tard (voir Production) |
 | Joueurs | 4 à 6 chasseurs par partie |
 | Modes | En ligne, par **salon avec code** ; des **bots** complètent la table s'il manque des joueurs humains |
+| Réseau | Export web de Unity ; **Unity Netcode** pour la partie en ligne, avec **Relay**, qui fournit le code de salon et marche dans le navigateur |
 | Modes de jeu | Équilibré, Chaotique, N'importe quoi (rythme des Évènements) ; la version 1 n'a que le mode Équilibré |
-
-## Ce qui change par rapport au jeu physique
-
-| Sujet | Jeu physique | Version numérique |
-|---|---|---|
-| Nombre de joueurs | 4 | 4 à 6, bots compris |
-| Plateau | Boucle de 52 cases : 4 Départs et 48 cases de jeu, valeurs fixes | Une île par nombre de joueurs : un Départ par joueur, suivi de 12 cases de jeu aux valeurs tirées au hasard (voir plus bas) |
-| Phases | 3 phases (5 / 3 / 3 tours), 1 éliminé par fin de phase | Mêmes phases ; à 5 ou 6 joueurs, certaines fins de phase éliminent 2 joueurs |
-| Évènements | Rythme fixe de la frise | 3 modes de jeu au choix |
-| Cartes | 38 Action, 38 Évènement, 6 Mort | 40 Action (2 pneus crevés en plus), 38 Évènement, 6 Mort ; de nouvelles cartes s'ajouteront |
-| Comptage de la viande | Jetons Steak, Entrecôte, Méga Cuisse | Compteur automatique |
-| Frise des tours | Imprimée sur le plateau | Écran du HUD, affiché en fin de tour de table (voir Interface et HUD) |
-| Ordre de jeu | Sens horaire autour de la table, à partir du joueur de D1 | Dans l'ordre des Départs : D1, D2, D3… |
+| Cartes | 40 Action, 38 Évènement, 6 Mort ; de nouvelles cartes s'ajouteront |
+| Viande | Compteur automatique, en Steaks |
+| Frise des tours | Écran du HUD, affiché en fin de tour de table (voir Interface et HUD) |
+| Ordre de jeu | Dans l'ordre des Départs : D1, D2, D3… |
 
 ## Éliminations selon le nombre de joueurs
 
@@ -43,11 +35,11 @@ Le mode fixe le nombre d'Évènements retournés à chaque tour de table. Les to
 
 | Mode | Rythme | Tours avec Évènement | Évènements par partie |
 |---|---|---|---|
-| **Équilibré** | Un tour sur deux, puis à chaque tour dans la dernière phase (rythme du jeu physique) | 2, 4, 6, 8, 9, 10, 11 | 7 |
+| **Équilibré** | Un tour sur deux, puis à chaque tour dans la dernière phase | 2, 4, 6, 8, 9, 10, 11 | 7 |
 | **Chaotique** | Un Évènement à chaque tour de table | 1 à 11 | 11 |
 | **N'importe quoi** | Un Évènement à chaque tour, plus un 2ᵉ Évènement un tour sur deux | 1 à 11, et un 2ᵉ aux tours 2, 4, 6, 8, 10 | 16 |
 
-Le paquet compte 38 cartes Évènement : même en mode N'importe quoi, on n'en voit qu'une partie à chaque partie. Le jeu physique se joue seulement en mode Équilibré.
+Le paquet compte 38 cartes Évènement : même en mode N'importe quoi, on n'en voit qu'une partie à chaque partie.
 
 ## Génération du plateau
 
@@ -123,5 +115,4 @@ Le détail de chaque Évènement est dans Cartes Évènement.
 
 ## Interface
 
-Le HUD, le plateau et la caméra sont décrits dans le sous-onglet Interface et HUD.
-
+Le HUD, l'île et la caméra sont décrits dans le sous-onglet Interface et HUD. Ce que le joueur choisit et voit pour chaque carte est dans le sous-onglet Cartes à l'écran.

@@ -4,7 +4,7 @@
 
 - **Cartoon**, couleurs franches, ombres en aplats plus foncés et reflets en aplats plus clairs, **sans dégradé**.
 - Couleur principale : **vert foncé** (jungle). Beige sable pour les titres.
-- Police : **Comic Sans** pour les textes du plateau et des cartes.
+- Police : **Comic Sans** pour les textes du jeu et des cartes.
 - Logo : un cercle vert foncé texturé de feuillage, « Jurassic Hunter » en beige sable, un crâne de T-rex en bas.
 
 ## Codes couleur
@@ -19,9 +19,9 @@
 | Cases Départ | Bleu, avec flèche du sens de départ |
 | Cases Crâne | Noir, crâne rouge |
 
-## Visuels existants
+## Visuels du prototype
 
-Tous dans le dossier « Visuels plateau physique ».
+Les visuels du prototype physique, dans le dossier « Visuels plateau physique ». Ils servent de référence : l'équipe en refait une grande partie et améliore ceux qu'elle garde (voir Production).
 
 | Fichier | Contenu |
 |---|---|

@@ -2,16 +2,18 @@
 
 ## Les points de viande
 
-| Jeton | Valeur | Dans la boîte |
-|---|---|---|
-| **Steak** | 1 point | 16 |
-| **Entrecôte** | 5 points | 16 |
-| **Méga Cuisse de Dino** | 25 points | 8 |
-
-- Les jetons servent de monnaie : on fait la monnaie avec la réserve (5 Steaks = 1 Entrecôte, 5 Entrecôtes = 1 Méga Cuisse).
+- La viande d'un joueur est un **nombre de Steaks** : 1 Steak = 1 point. Le jeu la compte tout seul.
 - Chaque joueur commence avec 1 Steak.
-- Si un joueur doit perdre des points alors que sa **banque** est à 0, il ne perd rien.
+- Si un joueur doit perdre des Steaks alors que sa **banque** est à 0, il ne perd rien.
 - « Steak » sur une case ou une carte veut dire 1 point de viande.
+
+Pour l'affichage et les animations, la viande peut se montrer avec 3 icônes :
+
+| Icône | Valeur |
+|---|---|
+| **Steak** | 1 point |
+| **Entrecôte** | 5 points |
+| **Méga Cuisse de Dino** | 25 points |
 
 ## Affrontements
 
