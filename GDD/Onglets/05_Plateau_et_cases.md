@@ -19,11 +19,10 @@ Les couleurs aident à lire le parcours : rose pour les gains (plus foncé pour 
 
 ## Activation des cases
 
-- Une case ne s'active que si le joueur s'y **arrête** après un déplacement fait **avec les dés**.
-- Le joueur doit vraiment se déplacer pour activer une case.
-- Les déplacements causés par une carte Action, qui ne font pas avancer le pion case par case, n'activent pas la case.
-- Une case sur laquelle un joueur reste plusieurs tours ne se déclenche pas de nouveau.
-- Exceptions écrites sur les cartes : la carte Action « jeep volée » (échange de position) et les Évènements « geyser » et « séisme » activent la case d'arrivée.
+- **Tout déplacement active la case où la Jeep s'arrête** : avec les dés, avec une carte Action, une carte Mort ou un Évènement.
+- Seule exception : un déplacement dont le texte dit qu'il **n'active pas** la case. C'est le cas de munitions oubliées, concurrent repéré, nid de ptérodactyles, et de la Jeep poussée hors d'une zone infranchissable.
+- Le joueur doit vraiment se déplacer pour activer une case. Une case sur laquelle un joueur reste plusieurs tours ne se déclenche pas de nouveau.
+- Les effets **s'enchaînent** : une Jeep envoyée sur une case qui la déplace encore (geyser) repart, et la case suivante s'active à son tour, et ainsi de suite.
 
 ## La frise des tours
 

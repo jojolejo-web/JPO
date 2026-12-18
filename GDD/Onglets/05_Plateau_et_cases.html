@@ -9,15 +9,13 @@ table{border-collapse:collapse;margin:8px 0}td{border:1px solid #999;padding:4px
 <p>Les couleurs aident à lire le parcours : rose pour les gains (plus foncé pour +3), jaune pour les pertes, bleu pour les Départs, noir pour les Crânes.</p>
 <h2>Activation des cases</h2>
 <ul>
-<li>Une case ne s'active que si le joueur s'y <b>arrête</b> après un déplacement fait <b>avec les dés</b>.
+<li><b>Tout déplacement active la case où la Jeep s'arrête</b> : avec les dés, avec une carte Action, une carte Mort ou un Évènement.
 </li>
-<li>Le joueur doit vraiment se déplacer pour activer une case.
+<li>Seule exception : un déplacement dont le texte dit qu'il <b>n'active pas</b> la case. C'est le cas de munitions oubliées, concurrent repéré, nid de ptérodactyles, et de la Jeep poussée hors d'une zone infranchissable.
 </li>
-<li>Les déplacements causés par une carte Action, qui ne font pas avancer le pion case par case, n'activent pas la case.
+<li>Le joueur doit vraiment se déplacer pour activer une case. Une case sur laquelle un joueur reste plusieurs tours ne se déclenche pas de nouveau.
 </li>
-<li>Une case sur laquelle un joueur reste plusieurs tours ne se déclenche pas de nouveau.
-</li>
-<li>Exceptions écrites sur les cartes : la carte Action « jeep volée » (échange de position) et les Évènements « geyser » et « séisme » activent la case d'arrivée.
+<li>Les effets <b>s'enchaînent</b> : une Jeep envoyée sur une case qui la déplace encore (geyser) repart, et la case suivante s'active à son tour, et ainsi de suite.
 </li></ul>
 <h2>La frise des tours</h2>
 <p>La frise est un écran du HUD (voir Interface et HUD). Voici les tours qui reçoivent une carte Évènement en mode <b>Équilibré</b>, le seul mode de la version 1 :</p>

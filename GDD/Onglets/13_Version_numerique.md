@@ -99,7 +99,7 @@ Ce que l'on voit sur le chemin (animation, cases d'Évènement) est décrit dans
 ### Cases infranchissables (troupeau de stégosaures, pont effondré)
 
 - Un joueur dont le déplacement traverserait la zone **s'arrête sur la case juste avant**. Cette case s'active normalement.
-- Un joueur qui se trouve déjà dans la zone quand elle apparaît est **poussé jusqu'à la case libre la plus proche**. Ce déplacement n'active pas la case (il n'est pas fait avec les dés).
+- Un joueur qui se trouve déjà dans la zone quand elle apparaît est **poussé jusqu'à la case libre la plus proche**, devant ou derrière la zone (derrière en cas d'égalité). Ce déplacement n'active pas la case.
 
 ## Partie en ligne
 

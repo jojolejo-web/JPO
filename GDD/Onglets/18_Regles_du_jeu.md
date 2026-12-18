@@ -54,8 +54,8 @@ Une partie dure 11 tours de table, en 3 phases : tours 1 à 5, 6 à 8, puis 9 à
 
 ## Activation des cases
 
-- Une case s'active seulement si vous vous y **arrêtez** après un déplacement fait **avec les dés**.
-- Les déplacements causés par une carte n'activent pas la case, sauf si la carte le dit (jeep volée, geyser, séisme).
+- Une case s'active quand vous vous y **arrêtez** après un déplacement, quel qu'il soit, sauf si la carte dit qu'elle n'active pas la case.
+- Les effets s'enchaînent : un geyser qui vous envoie sur un autre geyser vous fait repartir.
 - Une case sur laquelle vous restez plusieurs tours ne s'active pas de nouveau.
 - **Cases infranchissables** (troupeau de stégosaures, pont effondré, tronc) : votre déplacement s'arrête juste avant. Seules les cartes « sans pouvoir être arrêté » les traversent.
 

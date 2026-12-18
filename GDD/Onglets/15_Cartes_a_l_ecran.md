@@ -52,9 +52,9 @@ Les Évènements sont retournés en fin de tour de table (voir Interface et HUD)
 | Évènement | Choix | Effet à l'écran |
 |---|---|---|
 | Évènements de zone (lave, raptor, stégosaures, tricératops, ptérodactyles, pont, geyser, brachiosaure, cimetière, œufs, rivière) | Aucun | La caméra va sur la zone, la grande tuile joue son animation, puis les cases deviennent des cases d'Évènement |
-| Tempête | Aucun | Toutes les Jeeps reculent de 7 cases |
+| Tempête | Aucun | Toutes les Jeeps reculent de 7 cases, puis leurs cases s'activent dans l'ordre des Départs |
 | Invasion de dinosaures | Aucun | Icône « x2 » pour tous jusqu'au prochain tour de table |
-| Attaque de dinos | Chaque joueur joue 1 carte de sa main | Chacun joue une carte, comme à son tour ; un joueur sans carte ne fait rien |
+| Attaque de dinos | Chaque joueur joue 1 carte de sa main | Chacun joue une carte, comme à son tour ; un joueur sans carte perd 2 steaks |
 | Apéro | Aucun | Chaque joueur reçoit 1 carte |
 | Avion écrasé | Aucun | Les 4 cartes face visible sont remplacées |
 | Panne de radio | Aucun | Les mains sont grisées jusqu'au prochain tour de table |

@@ -126,6 +126,10 @@ Les musiques et les bruitages viennent de **banques gratuites et libres de droit
 | Évènements | Un son par Évènement : lave, rugissement, geyser, orage… |
 | Annonces | Fin de phase, élimination, victoire |
 
+## Modèles provisoires
+
+Tant qu'un modèle 3D n'est pas fait, Unity utilise une **forme provisoire de couleur** (cube, cylindre…) à sa place. Elle est remplacée quand le modèle arrive, sans changer le code.
+
 ## Ordre de travail
 
 Pas de planning semaine par semaine : l'équipe suit cet ordre, jusqu'au rendu du 31/01/2027.

@@ -15,7 +15,7 @@ Les mots du jeu et leur sens exact. Les autres onglets écrivent ces mots en **g
 | **Fin de phase** | Le moment où le joueur qui a le moins de viande est éliminé. |
 | **Steak en or** | Le mini-jeu qui départage les joueurs à égalité en fin de phase. |
 | **Affrontement** | Un duel de dés entre deux joueurs qui se retrouvent sur la même case. |
-| **Activation** | L'effet d'une case, déclenché quand un joueur y termine un déplacement fait avec les dés. |
+| **Activation** | L'effet d'une case, déclenché quand un joueur y termine un déplacement, sauf si le déplacement dit qu'il n'active pas la case. |
 | **Case Départ** | Une case par joueur (D1 à D6), où commencent les joueurs. Elle rapporte 5 points. |
 | **Case Crâne** | Une case piège : on lance 1 dé, et sur un résultat inférieur à 5, on perd 3 steaks. |
 | **Tronçon** | 1 case Départ + 12 cases de jeu, soit 13 cases. Le plateau compte un tronçon par joueur : 52 cases à 4 joueurs, 65 à 5, 78 à 6. |

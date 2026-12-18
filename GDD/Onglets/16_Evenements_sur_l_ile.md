@@ -98,7 +98,7 @@ Quand une Jeep **s'arrête** sur une case de zone, une petite animation montre l
 ### Geyser
 
 - **Histoire** : des geysers jaillissent sous le chemin.
-- **Règle** : 3 cases ; qui s'y arrête avance de 4 cases, et la case d'arrivée **s'active**.
+- **Règle** : 3 cases ; qui s'y arrête avance de 4 cases, et la case d'arrivée **s'active**. Si c'est encore un geyser, la Jeep repart. Une zone infranchissable sur le trajet arrête la Jeep juste avant.
 - **Arrivée** : le sol se fend, des jets de vapeur sortent des 3 cases.
 - **Arrêt d'une Jeep** : un jet d'eau propulse la Jeep 4 cases plus loin ; elle retombe et la case s'active.
 - **Fin** : les fissures se referment.
@@ -141,7 +141,7 @@ Quand une Jeep **s'arrête** sur une case de zone, une petite animation montre l
 
 - **Histoire** : une tempête balaie l'île.
 - **Règle** : toutes les Jeeps reculent de 7 cases.
-- **Sur l'île** : le ciel s'assombrit, le vent courbe les palmiers, la pluie tombe ; les Jeeps glissent en arrière de 7 cases, en même temps. Puis le ciel se dégage.
+- **Sur l'île** : le ciel s'assombrit, le vent courbe les palmiers, la pluie tombe ; les Jeeps glissent en arrière de 7 cases, en même temps. Puis le ciel se dégage, et la case de chaque Jeep s'active, une Jeep après l'autre dans l'ordre des Départs.
 
 ### Invasion de dinosaures
 
@@ -152,7 +152,7 @@ Quand une Jeep **s'arrête** sur une case de zone, une petite animation montre l
 ### Attaque de dinos
 
 - **Histoire** : une attaque oblige les chasseurs à réagir tout de suite.
-- **Règle** : chaque joueur doit jouer 1 carte de sa main, dans l'ordre des Départs.
+- **Règle** : chaque joueur doit jouer 1 carte de sa main, dans l'ordre des Départs. Un joueur sans carte, ou pendant une panne de radio, perd 2 steaks à la place.
 - **Sur l'île** : des dinosaures chargent vers les Jeeps ; la caméra passe d'une Jeep à l'autre pendant que chacun joue sa carte. Les dinosaures repartent ensuite.
 
 ### Apéro
@@ -176,7 +176,7 @@ Quand une Jeep **s'arrête** sur une case de zone, une petite animation montre l
 ### Ravitaillement
 
 - **Histoire** : les organisateurs aident le plus faible… pour le spectacle.
-- **Règle** : le joueur qui a le moins de viande gagne 5 Steaks.
+- **Règle** : le joueur qui a le moins de viande gagne 5 Steaks ; en cas d'égalité, tous les ex-aequo les gagnent.
 - **Sur l'île** : une caisse descend en parachute et atterrit à côté de la Jeep du dernier ; elle s'ouvre sur 5 steaks.
 
 ### Marché noir
@@ -188,13 +188,13 @@ Quand une Jeep **s'arrête** sur une case de zone, une petite animation montre l
 ### Nuit noire
 
 - **Histoire** : la nuit tombe, on n'y voit rien, on roule au pas.
-- **Règle** : tous les lancers de dés ont -2 pendant le tour de table.
+- **Règle** : tous les lancers de dés ont -2 pendant le tour de table ; le résultat peut tomber à 0 (la Jeep reste sur place).
 - **Sur l'île** : la lumière baisse jusqu'à la nuit ; les phares des Jeeps s'allument. Une icône « -2 » s'affiche sur les dés. Le jour revient au tour de table suivant.
 
 ### Rugissement du T-rex
 
 - **Histoire** : un rugissement fait trembler l'île.
-- **Règle** : chaque joueur lance 1 dé ; le plus petit résultat perd 3 Steaks.
+- **Règle** : chaque joueur lance 1 dé ; le plus petit résultat perd 3 Steaks, et tous les ex-aequo aussi.
 - **Sur l'île** : un T-rex apparaît derrière le volcan et rugit ; l'île tremble. Chaque joueur lance son dé ; le T-rex se tourne vers le perdant, qui perd 3 steaks, puis disparaît.
 
 ### Séisme
@@ -206,7 +206,7 @@ Quand une Jeep **s'arrête** sur une case de zone, une petite animation montre l
 ### Grande chasse
 
 - **Histoire** : le gibier abonde.
-- **Règle** : à la fin du tour de table, le joueur qui a gagné le plus de Steaks pendant ce tour de table en gagne 2 de plus.
+- **Règle** : à la fin du tour de table, le joueur qui a gagné le plus de Steaks pendant ce tour de table en gagne 2 de plus ; en cas d'égalité, tous les ex-aequo.
 - **Sur l'île** : des dodos et du petit gibier courent partout pendant le tour de table, avec une icône de grande chasse dans le HUD. À la fin, un trophée apparaît au-dessus de la Jeep du meilleur chasseur, qui gagne 2 steaks.
 
 ## Modèles 3D utilisés

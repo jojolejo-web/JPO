@@ -49,8 +49,8 @@ Trois familles, reconnaissables à l'icône dans les coins : steak, empreintes d
 
 ## Règles précisées par les cartes
 
-- **Jeep volée** : l'échange de position **active les cases** d'arrivée des deux joueurs. C'est une exception à la règle d'activation (voir Plateau et cases).
-- **Munitions oubliées**, **concurrent repéré** : rien n'arrête ce déplacement, ni un joueur, ni une case infranchissable (stégosaures, pont effondré), ni un pion blocage. Il est fait par une carte, donc la case d'arrivée ne s'active pas, et le Départ ne rapporte pas ses 5 points.
+- **Jeep volée** : l'échange de position **active les cases** d'arrivée des deux joueurs, comme tout déplacement (voir Plateau et cases).
+- **Munitions oubliées**, **concurrent repéré** : rien n'arrête ce déplacement, ni un joueur, ni une case infranchissable (stégosaures, pont effondré), ni un pion blocage. Ces deux cartes disent qu'elles **n'activent pas** la case d'arrivée : le Départ ne rapporte pas ses 5 points.
 - **Trou dans le sac** et **sac trop lourd** visent un joueur choisi, pas forcément soi-même.
 - **Sac trop lourd** : la carte à défausser est choisie **à l'aveugle**, parmi les cartes de dos du joueur visé.
 - **Jeep volée** et **c'est pas mon sac** : on choisit deux joueurs, soi-même compris ; on peut aussi faire échanger deux adversaires.

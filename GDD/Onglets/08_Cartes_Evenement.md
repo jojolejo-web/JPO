@@ -11,7 +11,7 @@ Posées face cachée sur la frise, retournées quand le pion de la frise arrive 
 
 Exceptions : l'invasion de dinosaures, la panne de radio, la nuit noire et la grande chasse sont ponctuelles mais durent un tour de table entier, jusqu'au prochain cran de la frise.
 
-Une **case infranchissable** (troupeau de stégosaures, pont effondré) : un joueur dont le déplacement la traverserait s'arrête sur la case juste avant, qui s'active normalement. Un joueur qui s'y trouve déjà quand elle apparaît est poussé jusqu'à la case libre la plus proche, sans activer la case. Seuls les déplacements « sans pouvoir être arrêté » des cartes Action (munitions oubliées, concurrent repéré) la traversent.
+Une **case infranchissable** (troupeau de stégosaures, pont effondré) : un joueur dont le déplacement la traverserait (dés, geyser, séisme…) s'arrête sur la case juste avant, qui s'active normalement. Un joueur qui s'y trouve déjà quand elle apparaît est poussé jusqu'à la case libre la plus proche, devant ou derrière la zone (derrière en cas d'égalité), sans activer la case. Seuls les déplacements « sans pouvoir être arrêté » des cartes Action (munitions oubliées, concurrent repéré) la traversent.
 
 ## Placement des zones
 
@@ -28,7 +28,7 @@ Chaque Évènement a 1, 2 ou 3 exemplaires dans le paquet : 2 pour les Évèneme
 | Une coulée de lave se déclare, votre viande risque de brûler. | 4 cases | -4 steaks sur ces cases | Coulée de lave | 3 |
 | Un vélociraptor vous vole votre sac de viande pendant la nuit. | 3 cases | -3 steaks sur ces cases | Zone de raptor | 2 |
 | Un troupeau de stégosaures bloque le chemin. | 10 cases | Cases infranchissables | Troupeau de stégosaures | 1 |
-| Un nid de tricératops est repéré. | 5 cases | +3 steaks sur ces cases | Bonus de viandes | 1 |
+| Un nid de tricératops est repéré. | 5 cases | +3 steaks sur ces cases | Nid de tricératops | 1 |
 | Un ptérodactyle soulève votre jeep ! | 4 cases | Qui s'arrête dessus recule de 5 cases, sans activer la case d'arrivée | Nid de ptérodactyles | 1 (fort) |
 | Le vieux pont de lianes cède. | 2 cases | Cases infranchissables | Pont effondré | 2 |
 | Un geyser vous propulse en avant ! | 3 cases | Qui s'arrête dessus avance de 4 cases ; la case d'arrivée **s'active** | Geyser | 2 |
@@ -53,6 +53,18 @@ Chaque Évènement a 1, 2 ou 3 exemplaires dans le paquet : 2 pour les Évèneme
 | Un rugissement fait trembler l'île. | Chaque joueur lance 1 dé ; le plus petit résultat perd 3 steaks | 2 |
 | La terre tremble ! Séisme. | Chaque joueur avance ou recule de 2 cases, au choix ; la case d'arrivée **s'active** | 1 (fort) |
 | Le gibier abonde : grande chasse. | Le joueur qui gagne le plus de steaks pendant ce tour de table gagne 2 steaks de plus, à la fin du tour de table | 2 |
+
+## Cas particuliers
+
+| Cas | Règle |
+|---|---|
+| **Activation** | Tout déplacement d'Évènement active la case d'arrivée, sauf s'il dit le contraire (nid de ptérodactyles, poussée hors d'une zone infranchissable). La tempête active donc les cases, une Jeep après l'autre, dans l'ordre des Départs. |
+| **Enchaînements** | Les effets s'enchaînent sans limite : un geyser qui envoie sur un autre geyser fait repartir la Jeep ; un séisme qui envoie sur une coulée de lave fait perdre 4 steaks. |
+| **Nuit noire** | Le résultat des dés peut descendre à 0 : la Jeep reste sur place et ne réactive pas sa case. Le -2 compte aussi pour le rugissement du T-rex. |
+| **Égalités** | Ravitaillement, rugissement du T-rex, grande chasse : tous les joueurs à égalité sont concernés (chacun gagne 5 steaks, perd 3 steaks, ou gagne 2 steaks). |
+| **Attaque de dinos** | Un joueur sans carte perd 2 steaks à la place. Pendant une panne de radio, personne ne peut jouer de carte : tout le monde perd 2 steaks. |
+| **Pioche Action vide** | Cimetière de dinosaures, apéro, marché noir… : on mélange la défausse pour refaire la pioche. |
+| **Même Évènement deux fois** | Deux cartes du même Évènement de zone ont chacune leur zone, tirée en début de partie. |
 
 L'invasion de dinosaures remplace la « migration » du Google Doc : elle double aussi les pertes.
 
